@@ -881,7 +881,7 @@ td.vc-wait{padding:.8rem .45rem!important}
         <button type="button" data-btc-toggle="ev" aria-pressed="false">Events</button>
         <button type="button" data-btc-toggle="cyc" aria-pressed="false">Cycles</button>
         <button type="button" data-btc-toggle="fg" aria-pressed="false">Fear &amp; Greed</button>
-        <button type="button" data-btc-toggle="lin" aria-pressed="false">Linear scale</button>
+        <button type="button" data-btc-toggle="log" aria-pressed="false">Log scale</button>
       </div>
     </div>
     <div class="vc-btc-evlist" data-draw="btcevlist" data-source="btcevents btcdaily" hidden></div>
@@ -892,6 +892,7 @@ td.vc-wait{padding:.8rem .45rem!important}
       </summary>
       <div class="vc-fold-body">
         <p><b>Prices.</b> From Jul 18, 2010, when trading began on Mt. Gox, to May 23, 2026: Coin Metrics’ daily US dollar price, which blends many exchanges. After that, Bitstamp’s close. A day runs midnight to midnight UTC.</p>
+        <p><b>Scale.</b> Prices sit on a plain dollar scale, as on most price charts, so a fall from $125K to $42K looks as big as it is. <b>Log scale</b> gives equal % moves equal height instead, which shows the early years better.</p>
         <p><b>Candles</b> show each day’s open, high, low and close on Bitstamp, from Jan 1, 2013 (trading before that was too thin to trust). None for Jan 6–8, 2015, when a hack shut Bitstamp. They show when a year or less is on screen, as weekly candles when days would be too thin to read.</p>
         <p><b>Checks.</b> Since 2013 the two sources differ by 0.06% to 0.3% on a typical day. Against this page’s own Bitcoin prices since Oct 2023, the gap is 0.06% on a typical day.</p>
         <p><b>New days.</b> Each morning and evening run adds the day before from Bitstamp’s minute-by-minute file on GitHub. If it can’t, the chart uses the runs’ own Bitcoin price for those days, marked “run price”. The newest point is always the latest run’s price.</p>

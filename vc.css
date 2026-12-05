@@ -141,6 +141,9 @@ h2 .vc-tipt,h3 .vc-tipt{text-decoration:none}
 .btc-pre text{font-size:11px;fill:var(--color-fg-muted)}
 .btc-tag rect{fill:var(--btc)}
 .btc-tag text{font-size:11px;font-weight:700;fill:#fff}
+.btc-rec line{stroke:var(--btc);stroke-opacity:.75;stroke-dasharray:4 4}
+.btc-rec circle{fill:var(--btc)}
+.btc-rec text{font-size:11px;font-weight:600;fill:var(--color-fg);paint-order:stroke;stroke:var(--color-panel);stroke-width:3px;stroke-linejoin:round}
 .btc-cross line{stroke:var(--color-fg);stroke-opacity:.45;stroke-width:1}
 .btc-cross circle{fill:var(--btc);stroke:var(--color-panel);stroke-width:2}
 .btc-ev .halv line{stroke:var(--color-fg);stroke-opacity:.35;stroke-dasharray:3 3}

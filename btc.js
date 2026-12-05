@@ -22,7 +22,7 @@
     get: () => { try { const v = localStorage.getItem('vc-btc-range'); return v === 'all' || SPAN[v] ? v : null; } catch (e) { return null; } },
     set: (v) => { try { localStorage.setItem('vc-btc-range', v); } catch (e) { /* storage off */ } },
   };
-  const S = { range: keep.get() || '5y', dom: null, lin: false, ev: false, cyc: false, fg: false, pin: null, homeY: 0 };
+  const S = { range: keep.get() || '5y', dom: null, log: false, ev: false, cyc: false, fg: false, pin: null, homeY: 0 };
   let V = null; // what the chart last drew: scales, rows on screen, marks
 
   // ---------------------------------------------------------------- formats
@@ -225,11 +225,11 @@
     if (!(lo < Infinity)) { lo = D.last.c * 0.9; hi = D.last.c * 1.1; }
     const plotTop = m.t, plotBot = H - m.b;
     let y;
-    if (S.lin) { const pad = (hi - lo) * 0.07 || hi * 0.05; y = d3.scaleLinear().domain([Math.max(0, lo - pad), hi + pad]).range([plotBot, plotTop]); }
+    if (!S.log) { const pad = (hi - lo) * 0.07 || hi * 0.05; y = d3.scaleLinear().domain([Math.max(0, lo - pad), hi + pad]).range([plotBot, plotTop]); }
     else { const pad = Math.max(0.015, (Math.log(hi) - Math.log(lo)) * 0.06); y = d3.scaleLog().domain([lo * Math.exp(-pad), hi * Math.exp(pad)]).range([plotBot, plotTop]); }
     const maxN = Math.max(3, Math.floor((plotBot - plotTop) / 38));
-    const yt = S.lin ? y.ticks(Math.min(6, maxN)) : logTicks(y.domain()[0], y.domain()[1], maxN);
-    const svg = svgIn(root.querySelector('.btc-plot'), W, H, 'Bitcoin price, ' + (mode === 'line' ? 'daily closes' : mode === 'day' ? 'daily candles' : 'weekly candles') + ', ' + fDay(new Date(Math.max(dom[0], MARKET))) + ' to ' + fDay(new Date(Math.min(dom[1], D.last.t))) + (S.lin ? '' : ', log scale'));
+    const yt = !S.log ? y.ticks(Math.min(6, maxN)) : logTicks(y.domain()[0], y.domain()[1], maxN);
+    const svg = svgIn(root.querySelector('.btc-plot'), W, H, 'Bitcoin price, ' + (mode === 'line' ? 'daily closes' : mode === 'day' ? 'daily candles' : 'weekly candles') + ', ' + fDay(new Date(Math.max(dom[0], MARKET))) + ' to ' + fDay(new Date(Math.min(dom[1], D.last.t))) + (S.log ? ', log scale' : ''));
     svg.classed('pan', !isFull(D, dom) && matchMedia('(pointer: fine)').matches);
     const X = (t) => x(t + DAY / 2);
     svg.append('defs').append('clipPath').attr('id', 'vc-btc-clip').append('rect').attr('x', m.l).attr('y', plotTop - 12).attr('width', plotW).attr('height', plotBot - plotTop + 12);
@@ -309,6 +309,19 @@
         marks.push({ e, x: ex, y: ey, node });
       }
     }
+    // the record close, from its day to today
+    if (D.rec.t <= dom[1]) {
+      const ry = y(D.rec.c);
+      if (ry >= plotTop - 1 && ry <= plotBot) {
+        const x0 = Math.max(m.l, X(D.rec.t)), down = (1 - D.last.c / D.rec.c) * 100;
+        const g = svg.append('g').attr('class', 'btc-rec');
+        g.append('line').attr('x1', x0).attr('x2', W - m.r).attr('y1', Math.round(ry) + 0.5).attr('y2', Math.round(ry) + 0.5);
+        const lab = 'Record ' + money(D.rec.c) + (down >= 1 ? ' · now −' + d3.format('.0f')(down) + '%' : '');
+        const left = x0 > m.l + (W - m.l - m.r) * 0.55;
+        g.append('text').attr('x', left ? x0 - 6 : x0 + 6).attr('y', ry - 6).attr('text-anchor', left ? 'end' : 'start').text(lab);
+        g.append('circle').attr('cx', x0).attr('cy', ry).attr('r', 3);
+      }
+    }
     // the last price
     let tagY = null;
     const out = m.r > 20; // wide screens: prices sit in a margin right of the plot
@@ -331,7 +344,7 @@
     const cap = root.querySelector('.btc-cap');
     const what = mode === 'line' ? 'Daily closes' : mode === 'day' ? 'Daily candles' : 'Weekly candles';
     const runNote = D.last.src === 'run' ? ' Last point: latest run price.' : '';
-    cap.textContent = what + ', ' + (S.lin ? 'linear' : 'log') + ' scale. ' + (isFull(D, dom) ? 'Pinch or pick a range to zoom.' : 'Pinch to zoom; tap or drag the strip to move.') + runNote;
+    cap.textContent = what + '. ' + (S.log ? 'Log scale: equal gaps are equal % moves. ' : '') + (isFull(D, dom) ? 'Pinch or pick a range to zoom.' : 'Pinch to zoom; tap or drag the strip to move.') + runNote;
     bindPointers(svg, D);
   };
 
@@ -405,14 +418,14 @@
     box.hidden = !show;
     if (!show) { NAV = null; return; }
     const full = fullDom(D);
-    if (!NAV || NAV.W !== W || NAV.D !== D || !NAV.g.node().isConnected) {
+    if (!NAV || NAV.W !== W || NAV.D !== D || NAV.log !== S.log || !NAV.g.node().isConnected) {
       const H = 44;
       const x = d3.scaleUtc().domain(full).range([m.l, W - m.r]);
       const thin = D.rows.filter((r, i) => i % 3 === 0 || i === D.rows.length - 1);
-      const y = d3.scaleLog().domain([d3.min(thin, (r) => r.c) * 0.8, D.rec.c * 1.25]).range([H - 4, 4]);
+      const y = S.log ? d3.scaleLog().domain([d3.min(thin, (r) => r.c) * 0.8, D.rec.c * 1.25]).range([H - 4, 4]) : d3.scaleLinear().domain([0, D.rec.c * 1.08]).range([H - 4, 4]);
       const svg = svgIn(box, W, H, 'Whole history; the box is the part shown above');
       svg.append('path').attr('class', 'area').attr('d', d3.area().x((r) => x(r.t)).y0(H - 4).y1((r) => y(r.c))(thin));
-      const nav = { W, D, x, svg, busy: false };
+      const nav = { W, D, x, svg, busy: false, log: S.log };
       const take = (ev) => {
         if (!ev.sourceEvent) return;
         if (!ev.selection) {
