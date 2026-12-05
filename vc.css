@@ -175,4 +175,8 @@ h2 .vc-tipt,h3 .vc-tipt{text-decoration:none}
 .vc-btc-about{margin-top:1rem}
 .vc-btc-about .vc-fold-body p+p{margin-top:.6rem}
 .vc-btc-about .vc-fold-body p{font-size:14px;line-height:1.55;max-width:46rem}
+.vc-btc-card.btc-bleed{border-radius:0;border-left:0;border-right:0;padding:.8rem .55rem .75rem}
+.vc-btc-card.btc-bleed .vc-btc-chips{padding:0 .25rem}
+.vc-btc-card.btc-bleed .btc-read,.vc-btc-card.btc-bleed .btc-cap{padding-left:.3rem;padding-right:.3rem}
+@media (max-width:420px){.vc-btc-ranges{gap:.3rem}.vc-btc-ranges button{min-width:0;flex:1;padding:.5rem .2rem}}
 @media (min-width:700px){.vc-btc-card{padding:1.1rem 1.2rem 1rem}.btc-read .b .v{font-size:1.6rem}}

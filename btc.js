@@ -13,12 +13,16 @@
   const MARKET = Date.UTC(2010, 6, 18);
   const HALVINGS = ['2012-11-28', '2016-07-09', '2020-05-11', '2024-04-20'];
   const CYC_COL = { 2012: '#9aa0a6', 2016: '#4c8dff', 2020: '#a259ff', 2024: '#f7931a' };
-  const SPAN = { '1m': 31, '6m': 183, '1y': 366, '4y': 1461 };
-  const RANGE_NAME = { '1m': 'Past month', '6m': 'Past 6 months', '1y': 'Past year', '4y': 'Past 4 years' };
+  const SPAN = { '1m': 31, '6m': 183, '1y': 366, '5y': 1827, '10y': 3653 };
+  const RANGE_NAME = { '1m': 'Past month', '6m': 'Past 6 months', '1y': 'Past year', '5y': 'Past 5 years', '10y': 'Past 10 years' };
   const MIN_SPAN = 14 * DAY;
   // Claude's Dashboard host reruns a drawing on dash.draw(name); the website's stand-in for it only registers drawings
   const IN_HOST = typeof dash.setLink === 'function' || typeof dash.params === 'function';
-  const S = { range: 'all', dom: null, lin: false, ev: false, cyc: false, fg: false, pin: null, homeY: 0 };
+  const keep = { // the range you last picked, for your next visit (this browser only)
+    get: () => { try { const v = localStorage.getItem('vc-btc-range'); return v === 'all' || SPAN[v] ? v : null; } catch (e) { return null; } },
+    set: (v) => { try { localStorage.setItem('vc-btc-range', v); } catch (e) { /* storage off */ } },
+  };
+  const S = { range: keep.get() || '5y', dom: null, lin: false, ev: false, cyc: false, fg: false, pin: null, homeY: 0 };
   let V = null; // what the chart last drew: scales, rows on screen, marks
 
   // ---------------------------------------------------------------- formats
@@ -189,7 +193,7 @@
     if (W < 120) return; // hidden: the resize watcher draws it once it has a width
     const small = W < 560;
     const H = small ? Math.round(Math.max(290, Math.min(380, W * 0.9))) : 430;
-    const m = { t: 10, r: S.cyc || small ? 6 : 58, b: 24, l: 6 };
+    const m = { t: 10, r: S.cyc || small ? 3 : 58, b: 24, l: small ? 3 : 6 };
     if (S.cyc) drawCycles(root, D, W, H, m, small);
     else drawPrice(root, D, W, H, m, small);
     drawNav(root, D, W, m);
@@ -325,10 +329,9 @@
     cross.append('circle').attr('r', 4.5);
     V = { kind: 'price', svg, x, y, X, dom, mode, vis, bars, marks, cross, W, H, m, plotTop, plotBot, D, plotW };
     const cap = root.querySelector('.btc-cap');
-    const what = mode === 'line' ? 'Daily closes' : mode === 'day' ? 'Daily candles (Bitstamp)' : 'Weekly candles (Bitstamp)';
-    const scale = S.lin ? 'linear scale' : 'log scale: each step up the grid is the same % rise';
-    const runNote = D.last.src === 'run' ? ' Newest point: the ' + fDay(new Date(D.last.t)) + ' run’s price.' : '';
-    cap.textContent = what + ' · ' + scale + '.' + (isFull(D, dom) ? ' Pinch or pick a range to zoom.' : ' Tap or drag the strip below to move.') + runNote;
+    const what = mode === 'line' ? 'Daily closes' : mode === 'day' ? 'Daily candles' : 'Weekly candles';
+    const runNote = D.last.src === 'run' ? ' Last point: latest run price.' : '';
+    cap.textContent = what + ', ' + (S.lin ? 'linear' : 'log') + ' scale. ' + (isFull(D, dom) ? 'Pinch or pick a range to zoom.' : 'Pinch to zoom; tap or drag the strip to move.') + runNote;
     bindPointers(svg, D);
   };
 
@@ -683,7 +686,7 @@
   document.addEventListener('click', (ev) => {
     const b = ev.target.closest && ev.target.closest('#bitcoin [data-btc-range], #bitcoin [data-btc-toggle], #bitcoin [data-btc-ev]');
     if (!b) return;
-    if (b.dataset.btcRange) { S.range = b.dataset.btcRange; S.dom = null; S.pin = null; }
+    if (b.dataset.btcRange) { S.range = b.dataset.btcRange; S.dom = null; S.pin = null; keep.set(S.range); }
     else if (b.dataset.btcToggle) { const k = b.dataset.btcToggle; S[k] = !S[k]; S.pin = null; }
     else if (b.dataset.btcEv) {
       const D = series();
@@ -698,6 +701,18 @@
     redraw();
   });
 
+  const bleed = () => { // on a phone the chart card runs from edge to edge of the screen
+    const page = document.getElementById('bitcoin');
+    if (!page || page.hidden) return;
+    const vw = document.documentElement.clientWidth, r = page.getBoundingClientRect(), on = vw < 600;
+    page.querySelectorAll('.vc-btc-card').forEach((card) => {
+      card.classList.toggle('btc-bleed', on);
+      card.style.marginLeft = on ? -Math.max(0, Math.round(r.left)) + 'px' : '';
+      card.style.marginRight = on ? -Math.max(0, Math.round(vw - r.right)) + 'px' : '';
+    });
+  };
+  window.addEventListener('resize', bleed);
+
   const route = () => {
     const page = document.getElementById('bitcoin'), home = document.getElementById('vc-home');
     if (!page || !home) return;
@@ -707,7 +722,7 @@
     page.hidden = !on;
     home.hidden = on;
     if (typeof dash.setLink === 'function') { try { dash.setLink(on ? 'bitcoin' : 'top'); } catch (e) { /* the host may not keep links */ } }
-    if (on) { window.scrollTo(0, 0); syncButtons(); if (!IN_HOST) requestAnimationFrame(drawAll); }
+    if (on) { window.scrollTo(0, 0); syncButtons(); bleed(); if (!IN_HOST) requestAnimationFrame(drawAll); }
     else requestAnimationFrame(() => window.scrollTo(0, S.homeY));
   };
   window.addEventListener('hashchange', route);
