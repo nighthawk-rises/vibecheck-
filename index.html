@@ -30,7 +30,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 <script>
 (() => {
   // what Claude's Dashboard host did for this page: hand out datasets, run each drawing, tell listeners about new data
-  const SETS = ["snapshot", "history", "basket", "summary", "growth", "picks", "evidence"];
+  const SETS = ["snapshot", "history", "basket", "summary", "growth", "picks", "evidence", "btcdaily", "btcevents"];
   const store = {}; SETS.forEach((n) => { store[n] = { status: 'loading', data: [] }; });
   const draws = {}, listeners = [];
   const runDraw = (el) => { const f = draws[el.dataset.draw]; if (!f) return; try { f(el); } catch (e) { console.error('draw ' + el.dataset.draw, e); } };
@@ -391,103 +391,10 @@ td.vc-wait{padding:.8rem .45rem!important}
 .vc-moon-body .lbl{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-fg-muted);margin-bottom:.1rem}
 .vc-moon-body .nxs{display:none;font-size:13px;font-weight:600}
 .vc-moon-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .9rem;font-size:12.5px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
-@media (max-width:560px){.vc-moon-head,.vc-moon>summary{grid-template-columns:1.3rem minmax(0,1fr) 3.4rem 3.9rem .9rem;column-gap:.5rem}.vc-moon .nx,.vc-moon-head .nx{display:none}.vc-moon-body{padding-left:.3rem}.vc-moon-body .nxs{display:block}.vc-moon-head{letter-spacing:.06em;font-size:10.5px}}
-.vc-long-item{border:1px solid var(--vc-hair);border-radius:14px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.45rem}
-.vc-long-item b{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
-.vc-long-item p{font-size:13.5px;line-height:1.5;margin:0}
-.vc-long-item .lbl{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-fg-muted);margin-bottom:.1rem}
-.vc-long-item .since{font-size:12px;color:var(--color-fg-muted)}
-.vc-long-head{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
-.vc-long-head b .tk{margin-left:.45rem;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:var(--color-fg-muted)}
-.vc-rh{display:inline-flex;align-items:center;gap:.25rem;flex:none;font-size:12px;font-weight:600;color:var(--color-fg-muted);text-decoration:none;padding:.18rem .55rem;border:1px solid var(--vc-hair);border-radius:999px}
-.vc-rh:hover{color:var(--color-fg);border-color:color-mix(in srgb,var(--color-fg) 25%,transparent)}
-.vc-rh:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
-.vc-long-big{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap;margin-top:.1rem}
-.vc-long-big .pct{font-size:2rem;font-weight:600;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
-.vc-long-big .sub{font-size:12.5px;color:var(--color-fg-muted)}
-.vc-long-stats{margin:.1rem 0 .15rem}
-.vc-long-stats.two{grid-template-columns:repeat(2,1fr)}
-.vc-score{margin:.35rem 0 1rem!important}
-.vc-score dd{font-size:1.45rem!important;letter-spacing:-.02em}
-.vc-score .sub{display:block;font-size:11.5px;color:var(--color-fg-muted);margin-top:.15rem;line-height:1.35}
-.vc-openpicks h3{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-fg-muted);margin:.2rem 0 .5rem}
-.vc-openpicks .vc-since-row{padding:.4rem 0;border-top:1px solid var(--vc-hair)}
-.vc-openpicks .vc-since-row:first-of-type{border-top:0}
-.vc-openpicks .rt{gap:.6rem!important}
-.vc-openpicks .v{min-width:3.6rem;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
-.vc-openpicks .due{font-size:12px;color:var(--color-fg-muted);min-width:5.6rem;text-align:right}
-@media (max-width:560px){.vc-openpicks .due{display:none}.vc-score{grid-template-columns:1fr!important}}
-.vc-long-stats dd.nx{font-size:13px;line-height:1.3}
-.vc-long-line{display:grid;grid-template-columns:4.6rem 1fr;column-gap:.4rem;align-items:baseline}
-.vc-long-line .lbl{margin:0!important}
-.vc-moonrec{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .55rem;margin-top:1rem;padding-top:.75rem;border-top:1px solid var(--vc-hair);font-size:13.5px}
-.vc-moonrec .lbl{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-fg-muted);margin-right:.15rem}
-.vc-moonrec .big{font-size:1.3rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.vc-moonrec .sub{color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
-.vc-moonrec .sub b{font-weight:600}
-#moonrec-context{margin-top:.35rem;border-top:0;padding-top:0}
-.vc-rec td.name .tk{margin-left:.4rem;font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--color-fg-muted)}
-.vc-rec td.name .left{display:block;font-size:11.5px;font-weight:500;color:var(--color-fg-muted)}
-.vc-rec td.mv span{display:block;font-variant-numeric:tabular-nums}
-.vc-rec td.mv .sp{font-size:11px;color:var(--color-fg-muted);white-space:nowrap}
-.vc-rec td.mv{white-space:nowrap}
-@media (max-width:560px){#moonrec-context .vc-rec td,#moonrec-context .vc-rec th{padding-left:.3rem;padding-right:.3rem}#moonrec-context .vc-rec td.name .tk{display:none}}
-h2 .vc-tipt,h3 .vc-tipt{text-decoration:none}
-.vc-more>summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.3rem;font-size:12.5px;font-weight:600;color:var(--color-fg-muted);border-radius:6px}
-.vc-more>summary::-webkit-details-marker{display:none}
-.vc-more>summary:hover{color:var(--color-fg)}
-.vc-more>summary:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
-.vc-more[open]>summary .vc-fold-chev{transform:rotate(180deg)}
-.vc-more p{margin-top:.55rem!important}
-.vc-dots{display:flex;flex-direction:column}
-.vc-dot{display:grid;grid-template-columns:10px 1fr;column-gap:.9rem;padding:.9rem 0;border-top:1px solid var(--vc-hair)}
-.vc-dot:first-child{border-top:0;padding-top:.5rem}
-.vc-dot:last-child{padding-bottom:0}
-.vc-dot>i{width:8px;height:8px;border-radius:50%;background:var(--color-fg);margin-top:.42rem}
-.vc-dot b{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:.2rem}
-.vc-dot p{font-size:14px;line-height:1.55;margin:0;max-width:54rem}
-.vc-dot .since{margin-left:.5rem;font-size:11.5px;font-weight:500;color:var(--color-fg-muted)}
-@media (max-width:560px){.vc-panel{padding:1.1rem}.vc-card{padding:1.1rem}.vc-big{font-size:2.05rem}.hide-s{display:none}.vc-board .sc i{display:none}.vc-board td.mk{white-space:nowrap}.vc-board td.mk .vc-icon{display:none}.vc-board td,.vc-board th{padding-left:.3rem;padding-right:.3rem}.vc-board td{font-size:14px}.vc-scale span:nth-child(3),.vc-scale span:nth-child(5){display:none}}
-@media (max-width:560px){.vc-rec th,.vc-basket th,.vc-test th{white-space:normal;vertical-align:bottom}.vc-test td .rose .n{display:none}.vc-rec td.date{white-space:nowrap}.vc-basket .vc-mult i{display:none}.vc-basket td,.vc-basket th{padding-left:.3rem;padding-right:.3rem}}
-@media (max-width:400px){.vc-board td.mk{white-space:normal;line-height:1.3}.vc-board .vc-chip{font-size:11px;padding:.18rem .5rem}.vc-board td{font-size:13.5px}.vc-basket table,.vc-rec{font-size:12.5px}.vc-basket th,.vc-rec th{letter-spacing:.06em}.vc-rec td,.vc-rec th{padding-left:.3rem;padding-right:.3rem}}
-/* 5- and 10-year change and the latest BANG, under a card's change tiles */
-.vc-longchg,.vc-bangflag{font-size:12.5px;line-height:1.45;color:var(--color-fg-muted);margin:-.3rem 0 0;font-variant-numeric:tabular-nums}
-.vc-longchg b,.vc-bangflag b{font-weight:600}
-.vc-longchg[hidden],.vc-bangflag[hidden]{display:none}
-.vc-longchg+.vc-bangflag{margin-top:-.55rem}
-/* Showtimes */
-.vc-shows[hidden]{display:none}
-.vc-showlist{display:flex;flex-direction:column;margin-top:.3rem}
-.vc-show{display:grid;grid-template-columns:7rem minmax(0,1fr);column-gap:1rem;padding:.75rem 0;border-top:1px solid var(--vc-hair)}
-.vc-show:first-child{border-top:0;padding-top:.45rem}
-.vc-show .when{display:flex;flex-direction:column;align-items:flex-start;gap:.3rem}
-.vc-show .when .vc-chip{color:var(--color-fg);background:var(--vc-soft);font-variant-numeric:tabular-nums}
-.vc-show .cd{font-size:12px;color:var(--color-fg-muted);white-space:nowrap;padding-left:.15rem}
-.vc-show .hd{display:flex;align-items:baseline;flex-wrap:wrap;gap:.15rem .55rem;margin-bottom:.15rem}
-.vc-show .hd b{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
-.vc-show .tch{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--color-fg-muted)}
-.vc-show .vc-src{display:inline-block;margin-top:.15rem;font-size:12.5px;font-weight:600;color:var(--color-fg-muted);text-decoration:underline;text-underline-offset:3px}
-.vc-show .vc-src:hover{color:var(--color-fg)}
-@media (max-width:560px){.vc-show{grid-template-columns:1fr;row-gap:.35rem}.vc-show .when{flex-direction:row;align-items:center;gap:.55rem}}
-/* Report card */
-.vc-report[hidden]{display:none}
-.vc-monthnav{display:flex;align-items:center;gap:.45rem;margin:.15rem 0 .55rem}
-.vc-monthnav .m{font-size:1.3rem;font-weight:600;letter-spacing:-.02em;min-width:9.5rem;text-align:center}
-.vc-monthnav button{font:inherit;font-size:13px;font-weight:700;width:2rem;height:2rem;border-radius:999px;border:1px solid var(--vc-hair);background:transparent;color:var(--color-fg);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0}
-.vc-monthnav button:hover:not(:disabled){background:var(--vc-soft)}
-.vc-monthnav button:disabled{opacity:.3;cursor:default}
-.vc-monthnav button:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
-.vc-replist{columns:2 16rem;column-gap:2.2rem}
-.vc-rep-row{display:flex;align-items:center;gap:.65rem;padding:.42rem 0;border-bottom:1px solid var(--vc-hair);break-inside:avoid;font-size:14px}
-.vc-rep-row .nm{flex:1;min-width:0;font-weight:600;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.vc-rep-row .v{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
-.vc-rep-row.yard .nm,.vc-rep-row.yard .v{color:var(--color-fg-muted)}
-.vc-grade{display:inline-flex;align-items:center;justify-content:center;min-width:1.65rem;height:1.65rem;padding:0 .3rem;box-sizing:border-box;border-radius:8px;font-size:12.5px;font-weight:800;background:var(--vc-soft);color:var(--color-fg-muted)}
-.vc-grade.yard{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-.vc-rep-more{margin-top:.8rem}
-.vc-rep-more p{margin:.45rem 0 0!important;font-size:13.5px;line-height:1.5}
 </style>
+<link rel="stylesheet" href="vc.css">
 <div class="vc">
+<section class="vc-home" id="vc-home">
 
   <header class="vc-head" id="top">
     <h1 class="vc-mark"><svg class="vc-mark-svg" viewBox="0 0 13075 1660" role="img" aria-label="VIBE CHECK" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vcMarkGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="13075" y2="1660"><stop offset=".08" stop-color="#0f9d58"/><stop offset=".5" stop-color="#f2a900"/><stop offset=".92" stop-color="#c8102e"/></linearGradient></defs><path fill="url(#vcMarkGrad)" stroke="currentColor" stroke-width="61" stroke-linejoin="round" paint-order="stroke" d="M578 1575H1046L1545 85H1156L955 740C909 899 863 1066 815 1243C765 1066 717 899 668 740L459 85H66Z M2087 85H1727V1575H2087Z M2361 1575H3026C3357 1575 3544 1401 3544 1154C3544 943 3401 807 3215 795V793C3383 756 3492 635 3492 463C3492 240 3312 85 2981 85H2361ZM2712 1299V952H2969C3098 952 3177 1020 3177 1128C3177 1235 3097 1299 2967 1299ZM2712 690V361H2947C3062 361 3133 425 3133 525C3133 626 3062 690 2947 690Z M3768 1575H4878V1269H4128V975H4821V678H4128V391H4878V85H3768Z M6281 1599C6645 1599 6909 1376 6954 1034H6592C6560 1192 6447 1285 6287 1285C6057 1285 5927 1114 5927 831C5927 547 6058 375 6287 375C6447 375 6561 469 6591 628H6954C6910 286 6645 61 6281 61C5872 61 5565 344 5565 831C5565 1314 5872 1599 6281 1599Z M7181 1575H7541V970H8108V1575H8468V85H8108V664H7541V85H7181Z M8742 1575H9852V1269H9102V975H9795V678H9102V391H9852V85H8742Z M10764 1599C11128 1599 11392 1376 11437 1034H11075C11043 1192 10930 1285 10770 1285C10540 1285 10410 1114 10410 831C10410 547 10541 375 10770 375C10930 375 11044 469 11074 628H11437C11393 286 11128 61 10764 61C10355 61 10048 344 10048 831C10048 1314 10355 1599 10764 1599Z M11664 1575H12024V1196L12213 970L12596 1575H13008L12448 727L12987 85H12564L12231 493C12162 579 12093 664 12024 750V85H11664Z"/></svg></h1>
@@ -495,6 +402,7 @@ h2 .vc-tipt,h3 .vc-tipt{text-decoration:none}
     <div class="vc-fresh" data-draw="fresh" data-source="snapshot summary basket history" role="group" aria-label="How fresh each source is"></div>
   </header>
   <p class="vc-take" data-draw="text" data-source="summary" data-field="text" data-where="kind=headline">—</p>
+  <a class="vc-btc-link" href="#bitcoin"><span class="vc-btc-coin" aria-hidden="true">₿</span>Bitcoin, every day since 2009<span class="vc-btc-go" aria-hidden="true">→</span></a>
 
   <section class="vc-panel vc-since" id="since">
     <header class="vc-panel-head"><h2>Since yesterday</h2></header>
@@ -948,6 +856,51 @@ h2 .vc-tipt,h3 .vc-tipt{text-decoration:none}
     </div>
   </details>
   </div>
+</section>
+
+  <section class="vc-btcpage" id="bitcoin" hidden aria-labelledby="btc-title">
+    <a class="vc-btc-back" href="#top">← VIBE CHECK</a>
+    <header class="vc-btc-head">
+      <div>
+        <h2 class="vc-btc-title" id="btc-title"><span class="vc-btc-coin" aria-hidden="true">₿</span>Bitcoin</h2>
+        <p class="vc-btc-since">Every day since the first block, Jan 3, 2009</p>
+      </div>
+      <div data-draw="btchead" data-source="btcdaily history">—</div>
+    </header>
+    <div class="vc-btc-card">
+      <div class="vc-btc-chips vc-btc-ranges" role="group" aria-label="Time range">
+        <button type="button" data-btc-range="1m" aria-pressed="false">1M</button>
+        <button type="button" data-btc-range="6m" aria-pressed="false">6M</button>
+        <button type="button" data-btc-range="1y" aria-pressed="false">1Y</button>
+        <button type="button" data-btc-range="4y" aria-pressed="false">4Y</button>
+        <button type="button" data-btc-range="all" aria-pressed="true">All</button>
+      </div>
+      <div data-draw="btcchart" data-source="btcdaily history btcevents"></div>
+      <div class="vc-btc-chips vc-btc-tools" role="group" aria-label="Add to the chart">
+        <button type="button" data-btc-toggle="ev" aria-pressed="false">Events</button>
+        <button type="button" data-btc-toggle="cyc" aria-pressed="false">Cycles</button>
+        <button type="button" data-btc-toggle="fg" aria-pressed="false">Fear &amp; Greed</button>
+        <button type="button" data-btc-toggle="lin" aria-pressed="false">Linear scale</button>
+      </div>
+    </div>
+    <div class="vc-btc-evlist" data-draw="btcevlist" data-source="btcevents btcdaily" hidden></div>
+    <details class="vc-fold vc-btc-about" id="btc-about">
+      <summary>
+        <span class="vc-fold-text"><span class="vc-fold-title">About this chart</span><span class="vc-fold-sub">Sources, checks, and what each button adds</span></span>
+        <svg class="vc-fold-chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </summary>
+      <div class="vc-fold-body">
+        <p><b>Prices.</b> From Jul 18, 2010, when trading began on Mt. Gox, to May 23, 2026: Coin Metrics’ daily US dollar price, which blends many exchanges. After that, Bitstamp’s close. A day runs midnight to midnight UTC.</p>
+        <p><b>Candles</b> show each day’s open, high, low and close on Bitstamp, from Jan 1, 2013 (trading before that was too thin to trust). None for Jan 6–8, 2015, when a hack shut Bitstamp. They show when a year or less is on screen, as weekly candles when days would be too thin to read.</p>
+        <p><b>Checks.</b> Since 2013 the two sources differ by 0.06% to 0.3% on a typical day. Against this page’s own Bitcoin prices since Oct 2023, the gap is 0.06% on a typical day.</p>
+        <p><b>New days.</b> Each morning and evening run adds the day before from Bitstamp’s minute-by-minute file on GitHub. If it can’t, the chart uses the runs’ own Bitcoin price for those days, marked “run price”. The newest point is always the latest run’s price.</p>
+        <p><b>Before Jul 2010</b> Bitcoin had no market price. <b>Events</b> marks the first block, the first payment, the first price (about $0.00076, Oct 5, 2009) and Pizza Day (about $0.004), then 38 more: halvings, tops and bottoms worked out from the closes, and the news that moved the price.</p>
+        <p><b>Fear &amp; Greed</b> is alternative.me’s daily crypto index: 0 is extreme fear, 100 extreme greed. This page has stored it since Oct 1, 2023.</p>
+        <p><b>Cycles</b> lines up the four halvings, the days the reward for mining a block was cut in half, so each cycle starts at 1×.</p>
+        <p class="vc-note">Sources: Coin Metrics (github.com/coinmetrics/data), Bitstamp minute data (github.com/ff137/bitstamp-btcusd-minute-data), alternative.me. Event dates are public record; the Dec 3, 2026 entry comes from Crypto Briefing and CryptoTicker reports that day.</p>
+      </div>
+    </details>
+  </section>
 </div>
 
 <script>
@@ -2949,6 +2902,7 @@ dash.draw('bands', (el) => {
   });
 });
 </script>
+<script src="btc.js"></script>
 
 </div>
 <noscript><p style="font-family:system-ui;padding:24px">VIBE CHECK needs JavaScript.</p></noscript>
