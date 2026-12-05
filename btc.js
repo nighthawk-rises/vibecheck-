@@ -16,6 +16,8 @@
   const SPAN = { '1m': 31, '6m': 183, '1y': 366, '4y': 1461 };
   const RANGE_NAME = { '1m': 'Past month', '6m': 'Past 6 months', '1y': 'Past year', '4y': 'Past 4 years' };
   const MIN_SPAN = 14 * DAY;
+  // Claude's Dashboard host reruns a drawing on dash.draw(name); the website's stand-in for it only registers drawings
+  const IN_HOST = typeof dash.setLink === 'function' || typeof dash.params === 'function';
   const S = { range: 'all', dom: null, lin: false, ev: false, cyc: false, fg: false, pin: null, homeY: 0 };
   let V = null; // what the chart last drew: scales, rows on screen, marks
 
@@ -132,7 +134,7 @@
     fg.hidden = true; nav.hidden = true;
     root.append(read, plot, fg, nav, cap);
     el.append(root);
-    if (typeof ResizeObserver === 'function') {
+    if (!IN_HOST && typeof ResizeObserver === 'function') { // the host reruns drawings when their width changes
       let w = 0, timer = 0;
       new ResizeObserver(() => {
         const nw = el.clientWidth;
@@ -616,7 +618,7 @@
   // ---------------------------------------------------------------- headline and event list drawings
   const drawHead = (el) => {
     const D = series();
-    if (!D.rows) { el.textContent = D.wait === 'error' ? '—' : ''; return; }
+    if (!D.rows) { el.textContent = '—'; return; }
     const L = D.last, box = mk('div', 'btc-now');
     box.append(mk('div', 'p', money(L.c)));
     const s = mk('div', 's');
@@ -663,6 +665,11 @@
     if (list) list.hidden = !(S.ev && !S.cyc);
   };
 
+  const redraw = () => {
+    if (!IN_HOST) { drawAll(); return; }
+    ['btchead', 'btcchart', 'btcevlist'].forEach((n) => { try { dash.draw(n); } catch (e) { /* a host without reruns */ } });
+  };
+
   const drawAll = () => {
     const page = document.getElementById('bitcoin');
     if (!page || page.hidden) return;
@@ -688,7 +695,7 @@
       if (chart && chart.scrollIntoView) chart.scrollIntoView({ block: 'start', behavior: motion() ? 'smooth' : 'auto' });
     }
     syncButtons();
-    drawAll();
+    redraw();
   });
 
   const route = () => {
@@ -700,7 +707,7 @@
     page.hidden = !on;
     home.hidden = on;
     if (typeof dash.setLink === 'function') { try { dash.setLink(on ? 'bitcoin' : 'top'); } catch (e) { /* the host may not keep links */ } }
-    if (on) { window.scrollTo(0, 0); syncButtons(); requestAnimationFrame(drawAll); }
+    if (on) { window.scrollTo(0, 0); syncButtons(); if (!IN_HOST) requestAnimationFrame(drawAll); }
     else requestAnimationFrame(() => window.scrollTo(0, S.homeY));
   };
   window.addEventListener('hashchange', route);
@@ -708,7 +715,6 @@
   dash.draw('btchead', (el) => drawHead(el));
   dash.draw('btcchart', () => drawChart());
   dash.draw('btcevlist', (el) => { if (!el.hidden) drawEvList(el); });
-  if (typeof dash.onData === 'function') dash.onData(() => { const p = document.getElementById('bitcoin'); if (p && !p.hidden) schedule(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { route(); syncButtons(); });
   else { route(); syncButtons(); }
 })();
