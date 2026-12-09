@@ -94,25 +94,34 @@ h2 .vc-tipt,h3 .vc-tipt{text-decoration:none}
 .vc-grade.yard{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .vc-rep-more{margin-top:.8rem}
 .vc-rep-more p{margin:.45rem 0 0!important;font-size:13.5px;line-height:1.5}
-/* VIBE CHECK · Bitcoin page styles (files/btc.css), Dec 5-6, 2026. Used with btc.js. */
+/* VIBE CHECK · chart page styles (files/btc.css), Dec 5-10, 2026: Bitcoin's page and the one other markets share. Used with btc.js. */
 .vc-btc-link{display:inline-flex;align-items:center;gap:.5rem;margin:0 0 1.1rem;padding:.5rem 1rem .5rem .5rem;border-radius:999px;border:1px solid var(--vc-hair);background:var(--color-panel);color:var(--color-fg);font-size:14px;font-weight:600;text-decoration:none;line-height:1.2}
 .vc-btc-link:hover,.vc-btc-link:focus-visible{border-color:color-mix(in srgb,#f7931a 60%,transparent)}
 .vc-btc-coin{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#f7931a;color:#fff;font-size:13px;font-weight:700;flex:none}
 .vc-btc-link .vc-btc-go{color:var(--color-fg-muted);font-weight:500}
-.vc-btcpage{padding:0 0 2.5rem;--btc:#f7931a;--btc-up:#1fae4b;--btc-down:#e5383b}
+.vc-btcpage{padding:0 0 2.5rem;--btc:#f7931a;--btc-ink:#fff;--btc-up:#1fae4b;--btc-down:#e5383b;--btc-wma:#6d7cff}
+.vc-mktpage{--btc:var(--color-fg);--btc-ink:var(--color-panel)}
 .vc-btc-bar{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.45rem 0 .6rem}
 .vc-btc-back{display:inline-flex;align-items:center;gap:.3rem;padding:.4rem 0;font-size:14px;font-weight:500;color:var(--color-fg-muted);text-decoration:none}
 .vc-btc-back:hover{color:var(--color-fg)}
 .vc-btc-title{display:flex;align-items:center;gap:.45rem;margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.015em;line-height:1}
 .vc-btc-title .vc-btc-coin{width:24px;height:24px;font-size:14px}
-.btc-up{color:var(--btc-up)}.btc-down{color:var(--btc-down)}
+.vc-btc-title .tk{margin-left:.15rem;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--color-fg-muted)}
+.btc-up{color:var(--btc-up)}.btc-down{color:var(--btc-down)}.btc-muted{color:var(--color-fg-muted);font-weight:500}
 .vc-btc-card{position:relative;background:var(--color-panel);border:1px solid var(--vc-hair);border-radius:var(--vc-r,20px);padding:.9rem .9rem .8rem}
 .vc-btc-full{position:absolute;top:.6rem;right:.6rem;z-index:3;width:40px;height:40px;padding:0;border-radius:50%;border:1px solid var(--vc-hair);background:var(--color-panel);color:var(--color-fg);font:inherit;font-size:19px;line-height:1;display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vc-btc-full[aria-pressed=true] .off,.vc-btc-full[aria-pressed=false] .on{display:none}
+/* the view: Price, Cycles, From the top. One at a time, above the chart */
+.vc-btc-views{display:inline-flex;gap:2px;padding:3px;margin:0 0 .55rem;border-radius:999px;background:var(--vc-soft);max-width:calc(100% - 52px);overflow-x:auto;scrollbar-width:none}
+.vc-btc-views::-webkit-scrollbar{display:none}
+.vc-btc-views button{flex:none;font:inherit;font-size:13px;font-weight:600;line-height:1;padding:.55rem .9rem;border:0;border-radius:999px;background:transparent;color:var(--color-fg-muted);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.vc-btc-views button[aria-pressed=true]{background:var(--color-panel);color:var(--color-fg);box-shadow:0 1px 2px rgb(0 0 0 / 10%),0 0 0 1px var(--vc-hair)}
+.vc-btc-views button:focus-visible{outline:2px solid var(--color-fg);outline-offset:1px}
 .vc-btc-chips{display:flex;flex-wrap:wrap;gap:.4rem}
 .vc-btc-chips button{font:inherit;font-size:13px;font-weight:600;line-height:1;padding:.55rem .8rem;border-radius:999px;border:1px solid var(--vc-hair);background:transparent;color:var(--color-fg);cursor:pointer;-webkit-tap-highlight-color:transparent}
 .vc-btc-chips button[aria-pressed=true]{background:var(--color-fg);border-color:var(--color-fg);color:var(--color-panel)}
 .vc-btc-chips button:disabled{opacity:.35;cursor:default}
+.vc-btc-chips[hidden]{display:none}
 .vc-btc-ranges{margin-top:.8rem}
 .vc-btc-ranges button{min-width:3rem}
 .vc-btc-tools{margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--vc-hair)}
@@ -120,7 +129,7 @@ h2 .vc-tipt,h3 .vc-tipt{text-decoration:none}
 .vc-btc-tools button::before{content:"+";margin-right:.35rem;font-weight:600;color:var(--color-fg-muted)}
 .vc-btc-tools button[aria-pressed=true]::before{content:"✓";color:inherit}
 .btc-chart{position:relative}
-.btc-read{min-height:5.5rem;padding:0 3.1rem .45rem .1rem;font-variant-numeric:tabular-nums}
+.btc-read{min-height:5.5rem;padding:0 .1rem .45rem;font-variant-numeric:tabular-nums}
 .btc-read .a{font-size:12.5px;color:var(--color-fg-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .btc-read .b{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .55rem;margin-top:.1rem}
 .btc-read .b .v{font-size:2rem;font-weight:700;letter-spacing:-.03em;line-height:1.1}
@@ -137,12 +146,19 @@ h2 .vc-tipt,h3 .vc-tipt{text-decoration:none}
 .btc-pre rect{fill:var(--vc-soft)}
 .btc-pre text{font-size:11px;fill:var(--color-fg-muted)}
 .btc-tag rect{fill:var(--btc)}
-.btc-tag text{font-size:11px;font-weight:700;fill:#fff}
+.btc-tag text{font-size:11px;font-weight:700;fill:var(--btc-ink,#fff)}
 .btc-rec line{stroke:var(--btc);stroke-opacity:.75;stroke-dasharray:4 4}
 .btc-rec circle{fill:var(--btc)}
 .btc-rec text{font-size:11px;font-weight:600;fill:var(--color-fg);paint-order:stroke;stroke:var(--color-panel);stroke-width:3px;stroke-linejoin:round}
 .btc-cross line{stroke:var(--color-fg);stroke-opacity:.45;stroke-width:1}
 .btc-cross circle{fill:var(--btc);stroke:var(--color-panel);stroke-width:2}
+.btc-wma path{fill:none;stroke:var(--btc-wma);stroke-width:1.6;stroke-linejoin:round}
+.btc-wma text{font-size:10.5px;font-weight:600;fill:var(--btc-wma);paint-order:stroke;stroke:var(--color-panel);stroke-width:3px;stroke-linejoin:round}
+.btc-next line{stroke:var(--color-fg);stroke-opacity:.4;stroke-dasharray:2 4}
+.btc-next text{font-size:10.5px;fill:var(--color-fg-muted)}
+.btc-top .zero{stroke:var(--color-fg);stroke-opacity:.35;stroke-dasharray:4 3}
+.btc-zlab{font-size:10.5px;fill:var(--color-fg-muted)}
+.btc-none{font-size:13px;fill:var(--color-fg-muted)}
 .btc-meas rect{fill:var(--color-fg);fill-opacity:.07}
 .btc-meas line{stroke:var(--color-fg);stroke-opacity:.5;stroke-width:1}
 .btc-meas circle{fill:var(--btc);stroke:var(--color-panel);stroke-width:2}
@@ -163,6 +179,10 @@ h2 .vc-tipt,h3 .vc-tipt{text-decoration:none}
 .btc-fg .lab{font-size:10.5px;fill:var(--color-fg-muted)}
 .btc-fg .band{fill:var(--vc-soft)}
 .btc-cap{margin:.5rem .1rem 0;font-size:12px;color:var(--color-fg-muted);line-height:1.4}
+.btc-cap .keys{display:flex;flex-wrap:wrap;gap:.2rem .8rem;margin-bottom:.3rem}
+.btc-cap .key{display:inline-flex;align-items:center;gap:.35rem;font-weight:600;color:var(--color-fg)}
+.btc-cap .key i{width:9px;height:9px;border-radius:50%;flex:none}
+.btc-cap .key.line i{width:16px;height:2.5px;border-radius:2px}
 .btc-wait{display:grid;place-items:center;min-height:300px;font-size:14px;color:var(--color-fg-muted)}
 .vc-btc-evlist{margin-top:1rem}
 .btc-evs{list-style:none;margin:0;padding:0;background:var(--color-panel);border:1px solid var(--vc-hair);border-radius:var(--vc-r,20px);overflow:hidden}
@@ -195,9 +215,16 @@ h2 .vc-tipt,h3 .vc-tipt{text-decoration:none}
 .btc-full .btc-plot svg{position:absolute;left:0;top:0}
 .btc-full .btc-nav,.btc-full .btc-fg{flex:none;margin-left:0!important;margin-right:0!important}
 .btc-full .btc-cap{display:none}
+.btc-full .vc-btc-views{flex:none;margin-bottom:.35rem}
 .btc-full .btc-read{flex:none;min-height:0;padding-bottom:.25rem}
 .btc-full .btc-read .b .v{font-size:1.55rem}
 .btc-full .vc-btc-controls{display:flex;align-items:center;gap:1rem;flex:none;margin-top:.45rem;overflow-x:auto}
 .btc-full .vc-btc-ranges,.btc-full .vc-btc-tools{margin:0;padding:0;border:0;flex-wrap:nowrap}
 .btc-full .vc-btc-ranges button{min-width:2.7rem;flex:none}
 .btc-full .vc-btc-tools button{white-space:nowrap}
+/* a price card's 90-day chart opens the market's full chart */
+.vc-sparklink{display:block;position:relative;color:inherit;text-decoration:none;border-radius:8px;-webkit-tap-highlight-color:transparent}
+.vc-sparklink::after{content:"⤢";position:absolute;top:-4px;right:-2px;font-size:13px;line-height:1;color:var(--color-fg-muted);opacity:.75}
+.vc-sparklink:hover::after{opacity:1;color:var(--color-fg)}
+.vc-sparklink:focus-visible{outline:2px solid var(--color-fg);outline-offset:3px}
+.vc-k10open{margin-left:.5rem;font-weight:600;color:var(--color-fg);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
