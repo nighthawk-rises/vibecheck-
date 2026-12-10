@@ -3,126 +3,134 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Tue, Dec 1 · data as of 5:33 PM ET · stocks at Tuesday's close"
+   "text": "Thu, Dec 10 · data as of 8:40 AM ET · stocks at Wednesday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Chip stocks led a higher day and Tesla closed at $424.46, while crypto Fear & Greed fell to 12."
+   "text": "The Fed raised rates and hinted at more; Tesla fell 4.3% as SpaceX merger talks ended, and Bitcoin slipped 3.4% to $48,074."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Nvidia rose 2.8% to $156.67 as chip stocks rallied.",
-   "text": "Chip and AI stocks led a higher day on talk of a US government stake in Nvidia, which rose 2.8% to $156.67. VOO, the S&P 500 fund, gained 0.96%. Constellation rose 5.7% and Coinbase 5.5%. Tesla closed at $424.46, its highest since July. Crypto Fear & Greed fell to 12, Extreme Fear; stock Fear & Greed rose to 35."
+   "short": "Tesla fell 4.3% Wednesday after it and SpaceX ended merger talks.",
+   "text": "The Fed raised rates a quarter point to 4.00%-4.25% Wednesday and signaled more hikes in 2027. Tesla fell 4.3% to $349.02 after it and SpaceX said merger talks had ended; SpaceX rose 2.1% to $137.98. NVIDIA rose 2.5% to $132.98 after filing its late quarterly report, which warned of possible fines over Taiwan deliveries. Coinbase jumped 8.8% to $107.39."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "Bitcoin $60,653, up 2.4% in a day but down 22.0% in a month.",
-   "text": "Bitcoin is $60,653, up 2.4% in a day but down 22.0% in a month; Solana is $73.26, up 3.5%. Crypto Fear & Greed holds at 19, Extreme Fear. Coinbase fell 3.5% to $103.91. Friday brings the jobs report, and the Fed meets Dec 9."
+   "short": "Bitcoin −3.4% to $48,074; crypto Fear & Greed stuck at 5.",
+   "text": "Bitcoin fell 3.4% to $48,074 and Solana 3.7% to $60.16, giving back Wednesday's gains. Crypto Fear & Greed held at 5. CNN's stock gauge stayed at 29, Fear."
   },
   {
    "kind": "para",
    "n": 3,
-   "short": "Coinbase (11) and Bitcoin (19) are the only Very low readings.",
-   "text": "Coinbase (11) and Bitcoin (19) are the only markets at Very low, the readings that held up in tests. Google climbed from 23 to 35, still Low; Tesla and Amazon sit at High, which showed little edge. Moon shot Summit Therapeutics jumped 92.0% on a lung cancer trial win."
+   "short": "Bitcoin, Solana, Coinbase and NVIDIA rate Very low; the rest sit in the middle.",
+   "text": "Bitcoin, Solana, Coinbase and NVIDIA rate Very low, the band that held up in the tests; the Low and Normal ratings elsewhere carry little edge. Clay Fighter Sculptors Cut (N64) boxed fell 27.9% to $4,191; its own page confirms it, on about 4 sales a year. In the movers sweep, the Temporal Forces Build & Battle display box rose 25% to $500.28."
   },
   {
    "kind": "buy",
    "n": 1,
    "group": "markets",
-   "name": "Coinbase · score 14",
-   "short": "RSI 36 · 35.9% under its 200-day average · near its 1-year low",
-   "text": "Coinbase closed Tuesday at $109.59, up 5.5% on the day but down 23.7% in a month and 57.8% in a year. It sits near the bottom of its one-year range, 35.9% under its 200-day average, with RSI 36. Very low stock readings came before above-average 30-day gains. Caution: it tends to follow Bitcoin, which is still in a long slide."
+   "name": "Bitcoin · score 5",
+   "short": "Fear & Greed 5 · down 35.2% in a month · down 47.8% in a year",
+   "text": "Crypto Fear & Greed sits at 5, Extreme Fear, after Bitcoin fell 35.2% in a month and 47.8% in a year. In the tests, Bitcoin rose in the next 30 days after 54 of 71 days with the gauge at 13 or under."
   },
   {
    "kind": "buy",
    "n": 2,
    "group": "markets",
-   "name": "Bitcoin · score 19",
-   "short": "Fear & Greed 12 · down 22.0% in a month · down 29.7% in a year",
-   "text": "Crypto Fear & Greed fell 7 points to 12, Extreme Fear. Bitcoin's score of 19 is this morning's, at $60,653, down 22.0% in a month and 29.7% in a year; no fresh price came tonight. Caution: the Fed meets Dec 9."
+   "name": "NVIDIA · score 14",
+   "short": "RSI 34 · 33.8% under its 200-day average · near its 1-year low",
+   "text": "NVIDIA is 33.8% under its 200-day average, near its 1-year low, with RSI 34, after falling 25.6% in a month. Very low stock readings came before above-average 30-day gains in the tests. Caution: its late report names probes by the SEC and the Justice and Commerce departments and possible fines it can't yet size."
   },
   {
    "kind": "buy",
    "n": 3,
    "group": "collectibles",
-   "name": "Mario Party 3 (N64), loose · $45.00",
-   "short": "17.3% under its 12-month average · down 12.9% in a month · down 10.0% in a year",
-   "text": "17.3% under its 12-month average, down 12.9% in a month and 10.0% in a year, at the bottom of its one-year range. It sells about once a day. Games this far under their usual price rose the next month about two times in three."
+   "name": "Pokémon Snap (N64), boxed · $87.94",
+   "short": "17.8% under its 12-month average · down 12.1% in a month · down 7.4% in a year",
+   "text": "Boxed Pokémon Snap is 17.8% under its 12-month average after falling 12.1% in a month and 7.4% in a year, on about 0.4 sales a day. Games this far under their usual price rose the next month about two times in three."
   },
   {
    "kind": "buy",
    "n": 4,
    "group": "collectibles",
-   "name": "Majora's Mask (N64), loose · $74.11",
-   "short": "15.8% under its 12-month average · down 25.3% in a month · up 13.9% in a year",
-   "text": "15.8% under its 12-month average and down 25.3% in a month, though up 13.9% in a year. It sells about twice a day. Caution: its newest sales mix cheap carts with pricier holo-label copies, so the drop may reflect cheaper listings more than a real slide."
+   "name": "Castlevania Legacy of Darkness (N64), loose · $135.00",
+   "short": "17.5% under its 12-month average · down 18.2% in a month · down 3.6% in a year",
+   "text": "Loose Castlevania Legacy of Darkness is 17.5% under its 12-month average after falling 18.2% in a month, on about 1 sale a day. Games this far under their usual price rose the next month about two times in three."
   },
   {
    "kind": "buy",
    "n": 5,
    "group": "collectibles",
-   "name": "Mario Golf (N64), loose · $30.74",
-   "short": "15.4% under its 12-month average · down 12.1% in a month · down 9.2% in a year",
-   "text": "15.4% under its 12-month average, down 12.1% in a month and 9.2% in a year, at the bottom of its one-year range. It sells about once a day."
+   "name": "Star Fox Adventures (GameCube), boxed · $41.68",
+   "short": "17.3% under its 12-month average · down 16.5% in a month · up 15.8% in a year",
+   "text": "Boxed Star Fox Adventures is 17.3% under its 12-month average after falling 16.5% in a month, though still up 15.8% in a year, on about 1 sale a day. New to the list today."
   },
   {
    "kind": "sell",
    "n": 1,
    "group": "collectibles",
-   "name": "Resident Evil (GameCube), loose · $34.49",
-   "short": "32.5% over its 12-month average · up 23.2% in a month · up 91.7% in a year",
-   "text": "Up 23.2% in a month to 32.5% over its 12-month average, at the top of its one-year range, and up 91.7% in a year. It sells about three times a week. Games this stretched fell the next month about two times in three."
+   "name": "Resident Evil (GameCube), loose · $35.42",
+   "short": "36.1% over its 12-month average · up 17.8% in a month · up 96.9% in a year",
+   "text": "Loose Resident Evil is 36.1% over its 12-month average after rising 17.8% in a month and 96.9% in a year, on about 0.4 sales a day. Games this far over their usual price fell the next month about two times in three."
   },
   {
    "kind": "sell",
    "n": 2,
    "group": "collectibles",
-   "name": "South Park (N64), boxed · $99.51",
-   "short": "21.7% over its 12-month average · up 14.8% in a month · up 43.2% in a year",
-   "text": "Up 14.8% in a month to 21.7% over its 12-month average, at the top of its one-year range, and up 43.2% in a year. It sells about three times a week."
+   "name": "Zelda Four Swords Adventures (GameCube), loose · $71.49",
+   "short": "30.9% over its 12-month average · up 17.2% in a month · up 40.9% in a year",
+   "text": "Loose Four Swords Adventures is 30.9% over its 12-month average after rising 17.2% in a month and 40.9% in a year, on about 0.4 sales a day. Games this far over their usual price fell the next month about two times in three."
   },
   {
    "kind": "sell",
    "n": 3,
    "group": "collectibles",
-   "name": "Super Mario 64 (N64), loose · $45.00",
-   "short": "20.6% over its 12-month average · up 12.5% in a month · up 39.5% in a year",
-   "text": "Up 12.5% in a month to 20.6% over its 12-month average, at the top of its one-year range, and up 39.5% in a year. It sells about five times a day, so its price is well tested."
+   "name": "South Park (N64), boxed · $102.41",
+   "short": "25.3% over its 12-month average · up 32.2% in a month · up 47.4% in a year",
+   "text": "Boxed South Park is 25.3% over its 12-month average after rising 32.2% in a month and 47.4% in a year, on about 0.4 sales a day. Games this far over their usual price fell the next month about two times in three."
   },
   {
    "kind": "dot",
    "n": 1,
-   "name": "Eight down weeks for Bitcoin",
-   "short": "Bitcoin's Sunday price fell 8 weeks running, from $86,480 to $59,578.",
-   "text": "Bitcoin's Sunday price has fallen eight weeks in a row, from $86,480 on Oct 4 to $59,578 on Nov 29, the longest run in the daily data since Oct 2023. Checked on the daily Bitcoin rows in history.json.",
-   "since": "Nov 9, 2026"
+   "name": "Fear for 27 days straight",
+   "short": "Crypto Fear & Greed has stayed under 20 for 27 days, second-longest since 2023.",
+   "text": "The gauge has read under 20 every day since Nov 14. Only the 32-day run from Feb 1 to Mar 4, 2026 lasted longer (checked on the stored daily readings back to 2023).",
+   "since": "Dec 5, 2026"
   },
   {
    "kind": "dot",
    "n": 2,
-   "name": "Both fear gauges low at once",
-   "short": "24 of 27 past days with both gauges this low, the S&P 500 fund rose in 30 days.",
-   "text": "CNN's stock gauge read 25 or under and crypto Fear & Greed 15 or under on 35 days since Oct 2023, most recently Nov 18 to 27. The S&P 500 fund was higher 30 days later after 24 of the 27 that can be judged, by 5.0% on average, against 72% and 1.5% for all days; they bunch into a few spells. Checked on the daily rows in history.json.",
-   "since": "Nov 18, 2026"
-  },
-  {
-   "kind": "dot",
-   "n": 3,
    "name": "Extreme fear has come before gains",
    "short": "Bitcoin rose in 30 days after 54 of 71 past days with Fear & Greed at 13 or under.",
-   "text": "After past days with crypto Fear & Greed at 13 or under, Bitcoin was higher 30 days later 54 times in 71, by 5.2% on average, against 57% of all days and 3.3% on average since Oct 2023. Those days bunch into a few spells, so the count overstates the evidence. Checked on the fng and btc rows in history.json.",
+   "text": "Of 71 days since 2023 with the gauge at 13 or under and a price 30 days later, Bitcoin was higher 30 days on after 54 (checked on the stored history).",
    "since": "Nov 14, 2026"
   },
   {
    "kind": "dot",
+   "n": 3,
+   "name": "Nine down weeks for Bitcoin",
+   "short": "Bitcoin's Sunday price fell 9 weeks running, from $86,480 to $45,773.",
+   "text": "Each Sunday price from Oct 4 ($86,480) to Dec 6 ($45,773) was lower than the one before (checked on the stored daily closes).",
+   "since": "Nov 9, 2026"
+  },
+  {
+   "kind": "dot",
    "n": 4,
-   "name": "NVIDIA's best day",
-   "short": "NVIDIA's 31.3% jump was its best day since Oct 2023; it has lost 7.8% since.",
-   "text": "The 31.3% rise on Nov 23 beat NVIDIA's next-best day in the daily data since Oct 2023, 18.7% on Apr 9, 2025. Since that $165.19 close it has slipped to $152.37, though it rose 1.6% Monday. Checked on the nvda rows in history.json.",
+   "name": "NVIDIA's best day undone",
+   "short": "NVIDIA is 19.5% under its Nov 23 close, the day of its 31.3% jump.",
+   "text": "NVIDIA jumped 31.3% to $165.19 on Nov 23, its best day since 2023, and now sits at $132.98 (checked on the stored closes).",
    "since": "Nov 24, 2026"
+  },
+  {
+   "kind": "dot",
+   "n": 5,
+   "name": "Tesla's sharpest drop since July",
+   "short": "Tesla fell 17.8% in four sessions, from $424.76 to $349.02.",
+   "text": "Tesla fell four days running after Dec 3. Its only worse four-day drop since 2023 came in late July 2026 (−18.4%), plus three in early 2025 (checked on the stored closes).",
+   "since": "Dec 10, 2026"
   },
   {
    "kind": "moonshot",
@@ -130,12 +138,12 @@
    "name": "Intuit",
    "ticker": "INTU",
    "link": "https://robinhood.com/us/en/stocks/INTU/",
-   "price": 270.54,
-   "price_date": "2026-11-30",
+   "price": 284.44,
+   "price_date": "2026-12-09",
    "high": 807.39,
    "high_date": "2025-07",
    "text": "Q1 beat; selling Mailchimp for $3.68B to fund buybacks",
-   "risk": "Fell 12.8% Friday after its outlook; AI fears for software",
+   "risk": "Fell 12.8% Dec 4 after its outlook; AI fears for software",
    "more_for": "Fiscal Q1 revenue rose 12% to $4.35B and adjusted EPS of $2.91 beat the $2.46 estimate. It agreed to sell Mailchimp to Bending Spoons for $3.68B in cash and stock and plans to use the cash for buybacks. Its fiscal 2027 profit guide midpoint came in slightly above the estimate.",
    "more_against": "Shares fell about 13% after hours on Nov 19 despite the beat, after a 53% drop this year. The top of the revenue guide only came close to the $23.4B estimate, and TurboTax revenue rose just 1%. Investors fear AI tools will erode its software.",
    "spot_price": 354.77,
@@ -147,8 +155,8 @@
    "name": "Netflix",
    "ticker": "NFLX",
    "link": "https://robinhood.com/us/en/stocks/NFLX/",
-   "price": 61.58,
-   "price_date": "2026-11-30",
+   "price": 59.94,
+   "price_date": "2026-12-09",
    "high": 134.12,
    "high_date": "2025-06",
    "text": "About 19x earnings, 12-13% sales growth, buying back stock fast",
@@ -164,8 +172,8 @@
    "name": "PDD Holdings",
    "ticker": "PDD",
    "link": "https://robinhood.com/us/en/stocks/PDD/",
-   "price": 88.16,
-   "price_date": "2026-11-30",
+   "price": 89.12,
+   "price_date": "2026-12-09",
    "high": 157.57,
    "high_date": "2024-05",
    "text": "Q3 operating profit up 25%; EPS $3.14 beat $2.71; cheap on earnings",
@@ -181,12 +189,12 @@
    "name": "AppLovin",
    "ticker": "APP",
    "link": "https://robinhood.com/us/en/stocks/APP/",
-   "price": 408.9,
-   "price_date": "2026-11-30",
+   "price": 437.0,
+   "price_date": "2026-12-09",
    "high": 745.61,
    "high_date": "2025-09",
    "text": "Q3 sales up 55%, about 19x forward earnings, half its 2025 high",
-   "risk": "SEC data probe report, class action; already up 79% since spotted",
+   "risk": "SEC data probe report, class action; already up 90% since spotted",
    "more_for": "Q3 2026 revenue rose 55% to $2.18B, beating the $2.07B estimate, and EPS of $4.30 beat $4.03. Free cash flow was $1.4B in the quarter, and several banks raised targets (RBC $520, Evercore $540, Goldman $445). Even after a 31% jump on Nov 5, it trades near 19x forward earnings and about 48% below its 2025 closing high.",
    "more_against": "The stock is up about 71% from $228.50 in under a week, so a good part of the gain may already be in. A shareholder class action is open (lead-plaintiff deadline Nov 16), and short-seller claims about its data use, plus a 2025 report of an SEC probe, still hang over it. Trailing P/E is now about 24, above the under-20x bar in the original case.",
    "since": "Oct 31, 2026",
@@ -198,8 +206,8 @@
    "name": "Reddit",
    "ticker": "RDDT",
    "link": "https://robinhood.com/us/en/stocks/RDDT/",
-   "price": 95.6,
-   "price_date": "2026-11-30",
+   "price": 96.29,
+   "price_date": "2026-12-09",
    "high": 270.71,
    "high_date": "2025-09",
    "text": "Sales up 62%, about 15x forward earnings, 65% under its 2025 high",
@@ -215,8 +223,8 @@
    "name": "Alnylam Pharmaceuticals",
    "ticker": "ALNY",
    "link": "https://robinhood.com/us/en/stocks/ALNY/",
-   "price": 162.63,
-   "price_date": "2026-11-30",
+   "price": 179.55,
+   "price_date": "2026-12-09",
    "high": 491.22,
    "high_date": "2025-10",
    "text": "Product sales up 52%, new $1B buyback, 68% below its 2025 high",
@@ -232,8 +240,8 @@
    "name": "Boston Scientific",
    "ticker": "BSX",
    "link": "https://robinhood.com/us/en/stocks/BSX/",
-   "price": 44.8,
-   "price_date": "2026-11-30",
+   "price": 43.85,
+   "price_date": "2026-12-09",
    "high": 108.14,
    "high_date": "2025-09",
    "text": "About 14.5x forward earnings, 60% below its 2025 high",
@@ -249,8 +257,8 @@
    "name": "Mineralys Therapeutics",
    "ticker": "MLYS",
    "link": "https://robinhood.com/us/en/stocks/MLYS/",
-   "price": 15.85,
-   "price_date": "2026-11-30",
+   "price": 13.99,
+   "price_date": "2026-12-09",
    "high": 47.33,
    "high_date": "2025-11",
    "next": "FDA ruling Dec 22",
@@ -267,13 +275,13 @@
    "name": "Oracle",
    "ticker": "ORCL",
    "link": "https://robinhood.com/us/en/stocks/ORCL/",
-   "price": 110.4,
-   "price_date": "2026-11-30",
+   "price": 99.44,
+   "price_date": "2026-12-09",
    "high": 328.33,
    "high_date": "2025-09",
-   "next": "Earnings ~Dec 9",
+   "next": "Earnings ~Dec 14",
    "text": "Sales up 22%, about 13.5x forward earnings, 65% below its 2025 high",
-   "risk": "$169B debt, negative cash flow; fell 5.1% Wednesday to $103.82",
+   "risk": "$169B debt, negative cash flow; fell 9.6% on Dec 4",
    "more_for": "Trailing revenue is $71.8B, up 21.6%, and net income rose 52%. At $116.10 it trades near 13.5x forward earnings, versus a five-year average near 21x. Management forecasts positive free cash flow in the second half of fiscal 2028 and over $30B in fiscal 2029.",
    "more_against": "Total debt including leases reached $169.1B and free cash flow was negative $23.7B in fiscal 2026. S&P cut it to BBB-, one notch above junk, and it is selling $10B of stock and $10B of notes on top of $19.9B of stock sold earlier this year. A report said it dropped a $7B Tencent chip-leasing deal, and the stock fell 6.9% on Nov 5, near its 52-week low of $111.66.",
    "spot_price": 115.19,
@@ -285,52 +293,44 @@
    "name": "Summit Therapeutics",
    "ticker": "SMMT",
    "link": "https://robinhood.com/us/en/stocks/SMMT/",
-   "price": 20.41,
-   "price_date": "2026-11-30",
+   "price": 25.7,
+   "price_date": "2026-12-09",
    "high": 36.91,
    "high_date": "2025-04",
-   "text": "Phase III win over Keytruda in lung cancer; stock up 92% Monday",
-   "risk": "Survival gain only a trend so far; now above AstraZeneca's buy-in",
+   "text": "Phase III win over Keytruda in squamous lung cancer",
+   "risk": "Survival gain only a trend so far; no sales yet",
    "more_for": "Summit said ivonescimab with chemo beat Merck's Keytruda with chemo in the squamous group of the HARMONi-3 Phase III trial, cutting the risk of the cancer worsening or death by 30% and adding 4.0 months before it worsened. The stock closed Monday at $20.41, up 92.0%.",
    "more_against": "Overall survival showed only a favorable trend so far. The FDA turned down ivonescimab with chemo for one kind of lung cancer on Nov 15, and Summit has no sales yet. At $20.41 the stock now trades above AstraZeneca's $18.36 buy-in.",
    "since": "Oct 31, 2026",
    "spot_price": 16.03
   },
   {
-   "kind": "alert",
+   "kind": "showtime",
    "n": 1,
-   "section": "method",
-   "text": "The big-move watch read 0 of 2 coin prices at 8:08 PM Monday, its sixth evening in a row with no fresh coin prices."
-  },
-  {
-   "kind": "alert",
-   "n": 2,
-   "section": "baskets",
-   "text": "Celebrations ETB still shows $148.72: PriceCharting's sales for it mix in 30th Celebration boxes, so its price looks wrong."
-  },
-  {
-   "kind": "alert",
-   "n": 3,
-   "section": "method",
-   "text": "Bitcoin, Solana and silver (SLV) have no evening price: CoinGecko's pages showed old prices, and Stock Analysis turned the silver page away four times. They keep this morning's numbers."
+   "date": "2026-12-16",
+   "date_text": "No earlier than Dec 16",
+   "name": "Starship Flight 16",
+   "touches": "SpaceX",
+   "short": "SpaceX's next Starship flight, the first since Flight 15.",
+   "text": "An air-traffic planning slide lists Starship Flight 16 for no earlier than Dec 16; SpaceX has not confirmed it. A clean flight or a failure could move SpaceX's shares.",
+   "link": "https://teslanorth.com/2026/12/03/starship-flight-16-december-16-target"
   },
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-01T16:20:00-05:00",
-   "missing": [
-    "BTC-USD",
-    "SOL-USD",
-    "CEG",
-    "GLD",
-    "SLV",
-    "CPER"
-   ],
-   "mode": "full",
-   "of": 13,
-   "read": 7,
+   "at": "2026-12-09T20:10:07-05:00",
+   "missing": [],
+   "mode": "coins",
+   "of": 2,
+   "read": 2,
    "stale": [],
-   "stocks_dated": "2026-12-01"
+   "stocks_dated": "2026-12-09"
+  },
+  {
+   "kind": "idea",
+   "n": 0,
+   "short": "Public.com price tables repeat a date; drop the extra row before scoring.",
+   "text": "Every Public.com stock table today listed Dec 7 twice with two different closes (Tesla $368.12 and $407.24). The script should drop any repeated date in \"recent\" and keep the one that matches the stored close, so a stray row can't slip into history."
   }
  ]
 }
