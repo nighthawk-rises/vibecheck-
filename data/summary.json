@@ -3,18 +3,18 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Thu, Dec 10 · data as of 8:40 AM ET · stocks at Wednesday's close"
+   "text": "Thu, Dec 10 · data as of 5:19 PM ET · stocks at Thursday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "The Fed raised rates and hinted at more; Tesla fell 4.3% as SpaceX merger talks ended, and Bitcoin slipped 3.4% to $48,074."
+   "text": "Stocks, silver and Bitcoin fell hard a day after the Fed raised rates: the Dow lost 3.1% and NVIDIA closed at $125.57."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Tesla fell 4.3% Wednesday after it and SpaceX ended merger talks.",
-   "text": "The Fed raised rates a quarter point to 4.00%-4.25% Wednesday and signaled more hikes in 2027. Tesla fell 4.3% to $349.02 after it and SpaceX said merger talks had ended; SpaceX rose 2.1% to $137.98. NVIDIA rose 2.5% to $132.98 after filing its late quarterly report, which warned of possible fines over Taiwan deliveries. Coinbase jumped 8.8% to $107.39."
+   "short": "Dow fell 3.1%; NVIDIA closed at $125.57, lowest since May 2025.",
+   "text": "The Dow fell 3.1% and the Nasdaq 3.0% a day after the Fed raised rates and signaled two more hikes in 2027; November inflation held at 3.7%. NVIDIA fell 5.6% to $125.57, its lowest since May 2025. Silver fund SLV fell 7.6% to $39.27, Coinbase 6.3% to $100.59, Google 3.7% to $271.98. Bitcoin fell 4.8% to $47,407."
   },
   {
    "kind": "para",
@@ -33,16 +33,16 @@
    "n": 1,
    "group": "markets",
    "name": "Bitcoin · score 5",
-   "short": "Fear & Greed 5 · down 35.2% in a month · down 47.8% in a year",
-   "text": "Crypto Fear & Greed sits at 5, Extreme Fear, after Bitcoin fell 35.2% in a month and 47.8% in a year. In the tests, Bitcoin rose in the next 30 days after 54 of 71 days with the gauge at 13 or under."
+   "short": "Fear & Greed 5 · down 36.1% in a month · down 48.5% in a year",
+   "text": "Crypto Fear & Greed sits at 5, Extreme Fear, after Bitcoin fell 36.1% in a month and 48.5% in a year. In the tests, Bitcoin rose in the next 30 days after 54 of 71 days with the gauge at 13 or under."
   },
   {
    "kind": "buy",
    "n": 2,
    "group": "markets",
-   "name": "NVIDIA · score 14",
-   "short": "RSI 34 · 33.8% under its 200-day average · near its 1-year low",
-   "text": "NVIDIA is 33.8% under its 200-day average, near its 1-year low, with RSI 34, after falling 25.6% in a month. Very low stock readings came before above-average 30-day gains in the tests. Caution: its late report names probes by the SEC and the Justice and Commerce departments and possible fines it can't yet size."
+   "name": "NVIDIA · score 11",
+   "short": "RSI 31 · 37.4% under its 200-day average · at its 1-year low",
+   "text": "NVIDIA closed at $125.57, 37.4% under its 200-day average and at its 1-year low, with RSI 31, after falling 25.6% in a month. Very low stock readings came before above-average 30-day gains in the tests. Caution: its late report names probes by the SEC and the Justice and Commerce departments and possible fines it can't yet size."
   },
   {
    "kind": "buy",
@@ -318,19 +318,30 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-09T20:10:07-05:00",
-   "missing": [],
-   "mode": "coins",
-   "of": 2,
-   "read": 2,
+   "at": "2026-12-10T16:12:00-05:00",
+   "missing": [
+    "GLD",
+    "SLV",
+    "CPER"
+   ],
+   "mode": "full",
+   "of": 13,
+   "read": 10,
    "stale": [],
-   "stocks_dated": "2026-12-09"
+   "stocks_dated": "2026-12-10"
   },
   {
    "kind": "idea",
    "n": 0,
    "short": "Public.com price tables repeat a date; drop the extra row before scoring.",
    "text": "Every Public.com stock table today listed Dec 7 twice with two different closes (Tesla $368.12 and $407.24). The script should drop any repeated date in \"recent\" and keep the one that matches the stored close, so a stray row can't slip into history."
+  },
+  {
+   "kind": "alert",
+   "n": 1,
+   "section": "method",
+   "short": "No Thursday close for Amazon, Constellation, GLD, CPER and VOO.",
+   "text": "Amazon, Constellation, GLD, CPER and VOO have no Thursday close: each page read gave an old copy or no price. They keep Wednesday's close. CNN's Fear & Greed also keeps Wednesday's 29."
   }
  ]
 }
