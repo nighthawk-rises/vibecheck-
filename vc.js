@@ -267,8 +267,8 @@ const vcFreshChips = () => {
   const ust = missed <= 0 ? 'ok' : missed === 1 ? 'warn' : 'bad';
   out.push({ key: 'update', label: 'Update', st: ust, word: ust === 'ok' ? 'on time' : 'late',
     text: days <= 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days old',
-    tip: ['Morning update', 'Last build: ' + (asofRow && asofRow.text ? String(asofRow.text) : vcDay(runDate)) + '.',
-      missed <= 0 ? 'A new one runs each morning at 8:40 AM New York time.' : missed === 1 ? "Today's update hasn't come in yet. It runs at 8:40 AM New York time." : 'No new update for ' + days + ' days.'] });
+    tip: ['Page updates', 'Last build: ' + (asofRow && asofRow.text ? String(asofRow.text) : vcDay(runDate)) + '.',
+      missed <= 0 ? 'Updates run at 8:40 AM and 4:30 PM New York time.' : missed === 1 ? "This morning's update hasn't come in yet. It runs at 8:40 AM New York time." : 'No new update for ' + days + ' days.'] });
   const sessionText = 'Fresh means the close on ' + vcDayT(E) + ', the last trading day before this build.';
   dated('stocks', 'Stocks', 'Stock prices', [['tsla', 'Tesla'], ['googl', 'Google'], ['spcx', 'SpaceX'], ['amzn', 'Amazon'], ['coin', 'Coinbase'], ['nvda', 'NVIDIA'], ['ceg', 'Constellation']].map(([id, name]) => ({ name, date: (row(id) || {}).asof })), E, 'trading day', sessionText);
   const hist = vcHist(), FUNDS = [['voo', 'S&P 500 (VOO)'], ['gold', 'Gold (GLD)'], ['silver', 'Silver (SLV)'], ['copper', 'Copper (CPER)']];
@@ -998,7 +998,7 @@ dash.draw('bcount', (el) => { const n = vcBasketCount(el.dataset.market); if (n)
 const VC_TEXT = {
   ratinghdr: ['Rating', 'The band the score falls in: Very low 0 to 19, Low 20 to 39, Normal 40 to 59, High 60 to 79, Very high 80 to 100.', "Green leans buy and red leans sell. In the tests only the two ends meant much. Hover a market's rating for what it means there."],
   score: ['Score', "Out of 100: how stretched a market is against its usual level. Higher is hotter. Hover a market's score to see what goes into it."],
-  rsi: ['RSI, the Relative Strength Index', "J. Welles Wilder's 1978 gauge of how hard a price has moved. It compares the average size of up days with down days over the last 14 days, on a 0 to 100 scale: under 30 means a sharp fall, over 70 a fast climb.", "Where it comes from: Claude's script works it out each morning from stored daily closes (Yahoo Finance for the past, then Public.com for stocks and CoinGecko for crypto)."],
+  rsi: ['RSI, the Relative Strength Index', "J. Welles Wilder's 1978 gauge of how hard a price has moved. It compares the average size of up days with down days over the last 14 days, on a 0 to 100 scale: under 30 means a sharp fall, over 70 a fast climb.", "Where it comes from: Claude's script works it out each morning from stored daily closes (Yahoo Finance for the past, then Public.com for stocks and Coinbase or CoinGecko for crypto)."],
   range: ['Place in the one-year range', "Where today's price sits between the past year's lowest close (0%) and highest close (100%)."],
   range_ipo: ['Place in the range since the IPO', "Where today's price sits between the lowest close (0%) and highest close (100%) since SpaceX listed in June."],
   ma: ['Gap to the 200-day average', "How far today's price sits over or under its average close of the last 200 trading days (for crypto, the last 200 days)."],
