@@ -232,6 +232,15 @@ const vcISO = (t) => t.toISOString().slice(0, 10);
 const vcOpenDay = (t) => { const w = t.getUTCDay(); return w !== 0 && w !== 6 && !VC_NYSE_SHUT.has(vcISO(t)); };
 // the last trading day before the build day: the build runs before the open
 const vcLastSession = (d) => { let t = new Date(+vcDate(d) - 864e5); for (let i = 0; i < 10 && !vcOpenDay(t); i++) t = new Date(+t - 864e5); return t; };
+// the close the stock prices should carry: the build day's own close when the build ran after the 4 PM close on a
+// trading day (the 4:30 PM evening update), else the last trading day before the build. The build time comes from
+// the summary's as-of line ("... data as of 4:41 PM ET ...").
+const vcAfterClose = () => {
+  const s = vcData('summary'), r = s.status === 'ok' && Array.isArray(s.data) ? s.data.find((x) => x && x.kind === 'asof') : null;
+  const m = r ? String(r.text || '').match(/data as of (\d{1,2}):(\d{2})\s*(AM|PM)/i) : null;
+  return !!m && ((+m[1]) % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + (+m[2]) >= 16 * 60 + 15;
+};
+const vcStockExpect = (d) => (vcOpenDay(vcDate(d)) && vcAfterClose() ? vcDate(d) : vcLastSession(d));
 // trading days a price date sits behind the one expected (0 when on time or newer)
 const vcSessionsBehind = (d, exp) => { let t = vcDate(d), n = 0; if (isNaN(t)) return Infinity; while (t < exp && n < 60) { t = new Date(+t + 864e5); if (vcOpenDay(t)) n++; } return n; };
 const vcDaysBehind = (d, exp) => { const t = vcDate(d); return isNaN(t) ? Infinity : Math.max(0, Math.round((exp - t) / 864e5)); };
@@ -245,7 +254,7 @@ const vcFreshChips = () => {
   const S = snap.data, row = (id) => S.find((r) => r && r.id === id) || null;
   const runDate = S.map((r) => r && r.asof).filter(Boolean).sort().pop();
   if (!runDate) return [];
-  const R = vcDate(runDate), E = vcLastSession(runDate), out = [];
+  const R = vcDate(runDate), E = vcStockExpect(runDate), out = [];
   const lvl = (n) => (n <= 0 ? 'ok' : n === 1 ? 'warn' : 'bad');
   const late = (n, unit) => (n === 1 ? 'one ' + unit + ' behind' : n + ' ' + unit + 's behind');
   const noteText = (r) => String(r.note).replace(/\d{4}-\d{2}-\d{2}/g, (x) => vcShortDate(vcDate(x))).replace(/\.?\s*$/, '.');
@@ -269,7 +278,7 @@ const vcFreshChips = () => {
     text: days <= 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days old',
     tip: ['Page updates', 'Last build: ' + (asofRow && asofRow.text ? String(asofRow.text) : vcDay(runDate)) + '.',
       missed <= 0 ? 'Updates run at 8:40 AM and 4:30 PM New York time.' : missed === 1 ? "This morning's update hasn't come in yet. It runs at 8:40 AM New York time." : 'No new update for ' + days + ' days.'] });
-  const sessionText = 'Fresh means the close on ' + vcDayT(E) + ', the last trading day before this build.';
+  const sessionText = 'Fresh means the close on ' + vcDayT(E) + (+E === +R ? ', since this build ran after the 4 PM close.' : ', the last trading day before this build.');
   dated('stocks', 'Stocks', 'Stock prices', [['tsla', 'Tesla'], ['googl', 'Google'], ['spcx', 'SpaceX'], ['amzn', 'Amazon'], ['coin', 'Coinbase'], ['nvda', 'NVIDIA'], ['ceg', 'Constellation']].map(([id, name]) => ({ name, date: (row(id) || {}).asof })), E, 'trading day', sessionText);
   const hist = vcHist(), FUNDS = [['voo', 'S&P 500 (VOO)'], ['gold', 'Gold (GLD)'], ['silver', 'Silver (SLV)'], ['copper', 'Copper (CPER)']];
   if (hist) dated('funds', 'Funds', 'Fund prices', FUNDS.map(([id, name]) => { const s = hist.get(id) || []; return { name, date: s.length ? vcISO(s[s.length - 1].t) : null }; }), E, 'trading day', sessionText);
@@ -357,7 +366,7 @@ const vcStale = (r) => {
   const what = VC_GAUGE.has(r.id) ? 'reading' : VC_SCORED.has(r.id) ? 'score' : 'price';
   if (vcNum(r.value) == null) return { lvl: 'missing', what, text: 'No ' + what + ' today' };
   if (!r.asof) return null;
-  const n = VC_DAILY.has(r.id) ? vcDaysBehind(r.asof, vcDate(run)) : vcSessionsBehind(r.asof, vcLastSession(run));
+  const n = VC_DAILY.has(r.id) ? vcDaysBehind(r.asof, vcDate(run)) : vcSessionsBehind(r.asof, vcStockExpect(run));
   return n > 0 ? { lvl: 'old', what, date: String(r.asof).slice(0, 10), text: 'Old ' + what + ' · ' + vcDay(r.asof) } : null;
 };
 dash.draw('stale', (el) => {
@@ -382,7 +391,7 @@ const vcStaleLine = (el) => {
   const old = new Map(), miss = [];
   const add = (d, name) => { if (!old.has(d)) old.set(d, []); old.get(d).push(name); };
   S.forEach((r) => { const st = vcStale(r); if (st) { if (st.lvl === 'missing') miss.push(r.name); else add(st.date, r.name); } });
-  const hist = vcHist(), E = vcLastSession(run);
+  const hist = vcHist(), E = vcStockExpect(run);
   if (hist) VC_FUND_NAMES.forEach(([id, name]) => {
     const s = hist.get(id) || [];
     if (!s.length) { miss.push(name); return; }
