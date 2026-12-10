@@ -339,8 +339,66 @@ const vcFresh = (el) => {
   });
 };
 dash.draw('fresh', vcFresh);
-// the update chip ages with the clock, so it is checked again every ten minutes while the page is open
-setInterval(() => document.querySelectorAll('[data-draw="fresh"]').forEach((el) => vcFresh(el)), 6e5);
+
+// ---------------------------------------------------------------- old or missing numbers, marked where they show
+// The owner's rule (Dec 10, 2026): nothing old or missing passes for today's. A number is old when its date is older than
+// the fresh chips expect: the build day for the coins, the crypto gauge and the collectible scores; the last trading day
+// before the build for the stocks and CNN's gauge. Each card says so under its number, At a glance dates it, and one line
+// under the chips lists them all.
+const VC_DAILY = new Set(['btc', 'sol', 'fng', 'retro', 'pokemon']);
+const VC_SESSION = new Set(['tsla', 'spcx', 'googl', 'amzn', 'coin', 'nvda', 'ceg', 'cnnfg']);
+const VC_GAUGE = new Set(['fng', 'cnnfg']), VC_SCORED = new Set(['retro', 'pokemon']);
+const VC_FUND_NAMES = [['voo', 'S&P 500'], ['gold', 'Gold'], ['silver', 'Silver'], ['copper', 'Copper']];
+const vcSnapRows = () => { const d = vcData('snapshot'); return d.status === 'ok' && Array.isArray(d.data) ? d.data : null; };
+const vcRunDay = () => { const S = vcSnapRows(); return S ? S.map((r) => r && r.asof).filter(Boolean).sort().pop() || null : null; };
+const vcStale = (r) => {
+  const run = vcRunDay();
+  if (!r || !run || !(VC_DAILY.has(r.id) || VC_SESSION.has(r.id))) return null;
+  const what = VC_GAUGE.has(r.id) ? 'reading' : VC_SCORED.has(r.id) ? 'score' : 'price';
+  if (vcNum(r.value) == null) return { lvl: 'missing', what, text: 'No ' + what + ' today' };
+  if (!r.asof) return null;
+  const n = VC_DAILY.has(r.id) ? vcDaysBehind(r.asof, vcDate(run)) : vcSessionsBehind(r.asof, vcLastSession(run));
+  return n > 0 ? { lvl: 'old', what, date: String(r.asof).slice(0, 10), text: 'Old ' + what + ' · ' + vcDay(r.asof) } : null;
+};
+dash.draw('stale', (el) => {
+  const S = vcSnapRows(), r = S ? S.find((x) => x && x.id === el.dataset.mk) || null : null, st = vcStale(r);
+  el.textContent = st ? st.text : '';
+  el.hidden = !st;
+  el.classList.toggle('miss', !!st && st.lvl === 'missing');
+  if (st) el.setAttribute('aria-label', st.text + '. Tap for where the prices come from.'); else el.removeAttribute('aria-label');
+  const card = el.closest('.vc-card');
+  if (card && card.classList.contains('vc-isold') !== !!st) card.classList.toggle('vc-isold', !!st);
+});
+// one line under the chips, only when something is off: a late build, a failed load, or old and missing numbers
+const vcStaleLine = (el) => {
+  const say = (text, bad) => { el.textContent = text; el.hidden = false; el.classList.toggle('bad', !!bad); };
+  const snap = vcData('snapshot');
+  if (snap.status === 'error') { say('Today\u2019s prices didn\u2019t load. Try again in a minute.', true); return; }
+  const S = vcSnapRows(), run = vcRunDay();
+  if (!S || !run) { el.textContent = ''; el.hidden = true; return; }
+  // the whole build late, by the update chip's own rule (a new one is due each morning)
+  const ny = vcNYParts(new Date()), days = Math.round((vcDate(ny.date) - vcDate(run)) / 864e5), missed = days - (ny.hour < 11 ? 1 : 0);
+  if (missed >= 1) { say('No update since ' + vcDay(run) + '. Every number below is from then.', missed >= 2); return; }
+  const old = new Map(), miss = [];
+  const add = (d, name) => { if (!old.has(d)) old.set(d, []); old.get(d).push(name); };
+  S.forEach((r) => { const st = vcStale(r); if (st) { if (st.lvl === 'missing') miss.push(r.name); else add(st.date, r.name); } });
+  const hist = vcHist(), E = vcLastSession(run);
+  if (hist) VC_FUND_NAMES.forEach(([id, name]) => {
+    const s = hist.get(id) || [];
+    if (!s.length) { miss.push(name); return; }
+    const d = vcISO(s[s.length - 1].t);
+    if (vcSessionsBehind(d, E) > 0) add(d, name);
+  });
+  if (!old.size && !miss.length) { el.textContent = ''; el.hidden = true; el.classList.remove('bad'); return; }
+  const parts = [...old.entries()].sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0)).map(([d, names]) => vcList(names) + ' (' + vcDay(d) + ')');
+  say((parts.length ? 'Old today: ' + parts.join('; ') + '. ' : '') + (miss.length ? 'Missing: ' + vcList(miss) + '. ' : '') + 'Marked where they show.', miss.length > 0);
+};
+dash.draw('staleline', vcStaleLine);
+// the update chip and the line under it age with the clock, so they are checked again every ten minutes while the page is open
+setInterval(() => {
+  document.querySelectorAll('[data-draw="fresh"]').forEach((el) => vcFresh(el));
+  document.querySelectorAll('[data-draw="staleline"]').forEach((el) => vcStaleLine(el));
+}, 6e5);
 // pointer position in a chart's own units, from its box on screen: right under the page zoom too, where d3.pointer drifts
 const vcPointer = (ev, W, H) => { const r = ev.currentTarget.getBoundingClientRect(); return [(ev.clientX - r.left) * W / (r.width || W), (ev.clientY - r.top) * H / (r.height || H)]; };
 // while a dataset is still on its way, a quiet line instead of an empty state that would read as "none"
@@ -467,11 +525,20 @@ const vcBoard = (tb) => {
           td.className = 'mk';
           td.appendChild(vcIcon(r.id, 16));
           const a = document.createElement('a'); a.href = '#card-' + r.id; a.textContent = r.name; td.appendChild(a);
-        } else if (f === 'value') { td.className = 'r val'; td.textContent = vcValue(r); }
+        } else if (f === 'value') {
+          td.className = 'r val'; td.textContent = vcValue(r);
+          const st = vcStale(r);
+          if (st) {
+            td.classList.add('isold');
+            const o = document.createElement('span'); o.className = 'vc-oldd' + (st.lvl === 'missing' ? ' miss' : '');
+            o.textContent = st.lvl === 'missing' ? 'missing' : 'old · ' + vcShortDate(vcDate(st.date)); td.appendChild(o);
+          }
+        }
         else if (f === 'chg1d') {
           const usd = VC_UNIT[r.id] === 'usd', n = vcNum(r.chg1d), v = n == null ? null : vcRound(n, usd ? 1 : 0);
           td.className = 'r hide-s ' + (v == null ? 'flat' : v > 0 ? 'up' : v < 0 ? 'down' : 'flat');
           td.textContent = v == null ? '—' : (v > 0 ? '+' : '') + (usd ? vcF('.1f')(v) + '%' : vcF('.0f')(v) + ' pts');
+          if (vcStale(r)) td.classList.add('isold');
         } else if (f === 'bang') {
           td.className = 'r hide-s bg';
           const c = VC_BANG[r.id] ? vcBangCell(r.id) : null;
@@ -491,6 +558,8 @@ const vcBoard = (tb) => {
           if (r.rating) { c.dataset.tip = 'rating'; c.dataset.id = r.id; c.tabIndex = 0; }
           vcChipStyle(c, r.rating); td.appendChild(c);
         } else td.textContent = r[f] ?? '—';
+        // a score or rating worked out from an old or missing price is dimmed with it
+        if ((f === 'heat' || f === 'rating') && vcStale(r)) td.classList.add('isold');
         tr.appendChild(td);
       });
       tb.appendChild(tr);
@@ -1901,6 +1970,7 @@ dash.draw('pickchart', vcPickChart);
 dash.onData(() => {
   vcK10Redraw();
   document.querySelectorAll('[data-draw="fresh"]').forEach((el) => vcFresh(el));
+  document.querySelectorAll('[data-draw="staleline"]').forEach((el) => vcStaleLine(el));
   document.querySelectorAll('[data-draw="board"]').forEach((el) => vcBoard(el));
   document.querySelectorAll('[data-draw="since"]').forEach((el) => vcSince(el));
   document.querySelectorAll('[data-draw="pickchart"]').forEach((el) => vcPickChart(el));

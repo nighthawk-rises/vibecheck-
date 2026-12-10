@@ -203,6 +203,18 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 .vc-heatbar .dot{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--color-panel);border:2.5px solid var(--vc-c,var(--color-fg));box-sizing:border-box}
 .vc-heatnum{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;min-width:1.6rem;text-align:right}
 .vc-why{font-size:12.5px;line-height:1.55;color:var(--color-fg-muted)}
+/* old or missing numbers (owner, Dec 10, 2026): said in words, never passed off as today's */
+.vc-stale{margin:-.45rem 0 0;font-size:12px;font-weight:600;line-height:1.35;color:color-mix(in srgb,var(--vc-norm) var(--vc-chipink),var(--color-fg));cursor:help}
+.vc-stale::before{content:"";display:inline-block;width:.42rem;height:.42rem;border-radius:50%;background:var(--vc-norm);margin-right:.4rem;vertical-align:.08em}
+.vc-stale.miss{color:var(--color-bad)}.vc-stale.miss::before{background:var(--color-bad)}
+.vc-card.vc-isold .vc-big,.vc-card.vc-isold .vc-chg dd,.vc-card.vc-isold .vc-heat,.vc-card.vc-isold .vc-chip{opacity:.45}
+.vc-board td.isold:not(.val){opacity:.45}
+.vc-board td.val.isold{color:var(--color-fg-muted)}
+.vc-oldd{display:block;font-size:11px;font-weight:600;line-height:1.3;color:color-mix(in srgb,var(--vc-norm) var(--vc-chipink),var(--color-fg))}
+.vc-oldd.miss{color:var(--color-bad)}
+.vc-staleline{flex-basis:100%;margin:.15rem 0 0!important;font-size:12.5px;font-weight:600;line-height:1.4;text-align:right;color:color-mix(in srgb,var(--vc-norm) var(--vc-chipink),var(--color-fg))}
+.vc-staleline.bad{color:var(--color-bad)}
+@media (max-width:900px){.vc-staleline{text-align:left}}
 .vc-cardnote{margin:0 0 .35rem;font-size:12.5px;line-height:1.45;color:var(--color-fg)}
 .vc-cardnote::before{content:"";display:inline-block;width:.45rem;height:.45rem;border-radius:50%;background:var(--color-bad);margin-right:.4rem;vertical-align:.08em}
 .vc-why b{color:var(--color-fg);font-weight:600;font-variant-numeric:tabular-nums}
@@ -400,6 +412,7 @@ td.vc-wait{padding:.8rem .45rem!important}
     <h1 class="vc-mark"><svg class="vc-mark-svg" viewBox="0 0 13075 1660" role="img" aria-label="VIBE CHECK" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="vcMarkGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="13075" y2="1660"><stop offset=".08" stop-color="#0f9d58"/><stop offset=".5" stop-color="#f2a900"/><stop offset=".92" stop-color="#c8102e"/></linearGradient></defs><path fill="url(#vcMarkGrad)" stroke="currentColor" stroke-width="61" stroke-linejoin="round" paint-order="stroke" d="M578 1575H1046L1545 85H1156L955 740C909 899 863 1066 815 1243C765 1066 717 899 668 740L459 85H66Z M2087 85H1727V1575H2087Z M2361 1575H3026C3357 1575 3544 1401 3544 1154C3544 943 3401 807 3215 795V793C3383 756 3492 635 3492 463C3492 240 3312 85 2981 85H2361ZM2712 1299V952H2969C3098 952 3177 1020 3177 1128C3177 1235 3097 1299 2967 1299ZM2712 690V361H2947C3062 361 3133 425 3133 525C3133 626 3062 690 2947 690Z M3768 1575H4878V1269H4128V975H4821V678H4128V391H4878V85H3768Z M6281 1599C6645 1599 6909 1376 6954 1034H6592C6560 1192 6447 1285 6287 1285C6057 1285 5927 1114 5927 831C5927 547 6058 375 6287 375C6447 375 6561 469 6591 628H6954C6910 286 6645 61 6281 61C5872 61 5565 344 5565 831C5565 1314 5872 1599 6281 1599Z M7181 1575H7541V970H8108V1575H8468V85H8108V664H7541V85H7181Z M8742 1575H9852V1269H9102V975H9795V678H9102V391H9852V85H8742Z M10764 1599C11128 1599 11392 1376 11437 1034H11075C11043 1192 10930 1285 10770 1285C10540 1285 10410 1114 10410 831C10410 547 10541 375 10770 375C10930 375 11044 469 11074 628H11437C11393 286 11128 61 10764 61C10355 61 10048 344 10048 831C10048 1314 10355 1599 10764 1599Z M11664 1575H12024V1196L12213 970L12596 1575H13008L12448 727L12987 85H12564L12231 493C12162 579 12093 664 12024 750V85H11664Z"/></svg></h1>
     <p class="vc-asof" data-draw="text" data-source="summary" data-field="text" data-where="kind=asof">—</p>
     <div class="vc-fresh" data-draw="fresh" data-source="snapshot summary basket history" role="group" aria-label="How fresh each source is"></div>
+    <p class="vc-staleline" data-draw="staleline" data-source="snapshot summary history" role="status" hidden></p>
   </header>
   <p class="vc-take" data-draw="text" data-source="summary" data-field="text" data-where="kind=headline">—</p>
   <a class="vc-btc-link" href="#bitcoin"><span class="vc-btc-coin" aria-hidden="true">₿</span>Bitcoin, every day since 2009<span class="vc-btc-go" aria-hidden="true">→</span></a>
@@ -494,6 +507,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="btc" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=btc">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=btc">—</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="btc" data-tip="fresh" data-id="coins" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=btc" data-fmt="pct">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=btc" data-fmt="pct">—</dd></div>
@@ -514,6 +528,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="sol" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=sol">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=sol">—</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="sol" data-tip="fresh" data-id="coins" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=sol" data-fmt="pct">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=sol" data-fmt="pct">—</dd></div>
@@ -534,6 +549,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="fng" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=fng">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=fng">—</span><span class="vc-of">/100</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="fng" data-tip="fresh" data-id="fng" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=fng" data-fmt="pts">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=fng" data-fmt="pts">—</dd></div>
@@ -555,6 +571,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="tsla" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=tsla">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=tsla">—</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="tsla" data-tip="fresh" data-id="stocks" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=tsla" data-fmt="pct">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=tsla" data-fmt="pct">—</dd></div>
@@ -575,6 +592,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="spcx" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=spcx">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=spcx">—</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="spcx" data-tip="fresh" data-id="stocks" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=spcx" data-fmt="pct">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=spcx" data-fmt="pct">—</dd></div>
@@ -595,6 +613,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="googl" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=googl">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=googl">—</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="googl" data-tip="fresh" data-id="stocks" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=googl" data-fmt="pct">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=googl" data-fmt="pct">—</dd></div>
@@ -615,6 +634,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="amzn" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=amzn">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=amzn">—</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="amzn" data-tip="fresh" data-id="stocks" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=amzn" data-fmt="pct">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=amzn" data-fmt="pct">—</dd></div>
@@ -635,6 +655,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="coin" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=coin">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=coin">—</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="coin" data-tip="fresh" data-id="stocks" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=coin" data-fmt="pct">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=coin" data-fmt="pct">—</dd></div>
@@ -655,6 +676,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="nvda" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=nvda">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=nvda">—</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="nvda" data-tip="fresh" data-id="stocks" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=nvda" data-fmt="pct">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=nvda" data-fmt="pct">—</dd></div>
@@ -675,6 +697,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="ceg" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=ceg">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=ceg">—</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="ceg" data-tip="fresh" data-id="stocks" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=ceg" data-fmt="pct">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=ceg" data-fmt="pct">—</dd></div>
@@ -695,6 +718,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="cnnfg" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=cnnfg">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=cnnfg">—</span><span class="vc-of">/100</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="cnnfg" data-tip="fresh" data-id="fng" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=cnnfg" data-fmt="pts">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=cnnfg" data-fmt="pts">—</dd></div>
@@ -754,6 +778,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="retro" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=retro">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=retro">—</span><span class="vc-of">/100</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="retro" data-tip="fresh" data-id="games" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=retro" data-fmt="pts">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=retro" data-fmt="pts">—</dd></div>
@@ -772,6 +797,7 @@ td.vc-wait{padding:.8rem .45rem!important}
           <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="pokemon" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=pokemon">—</span>
         </header>
         <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=pokemon">—</span><span class="vc-of">/100</span></div>
+        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="pokemon" data-tip="fresh" data-id="pokemon" tabindex="0" hidden></p>
         <dl class="vc-chg">
           <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=pokemon" data-fmt="pts">—</dd></div>
           <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=pokemon" data-fmt="pts">—</dd></div>
