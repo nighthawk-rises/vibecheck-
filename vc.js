@@ -240,7 +240,15 @@ const vcAfterClose = () => {
   const m = r ? String(r.text || '').match(/data as of (\d{1,2}):(\d{2})\s*(AM|PM)/i) : null;
   return !!m && ((+m[1]) % 12 + (/pm/i.test(m[3]) ? 12 : 0)) * 60 + (+m[2]) >= 16 * 60 + 15;
 };
-const vcStockExpect = (d) => (vcOpenDay(vcDate(d)) && vcAfterClose() ? vcDate(d) : vcLastSession(d));
+// the build day's own close is also due once its 4:30 PM evening update should be in (5:30 PM New York time, or any later
+// day): a missed evening update then shows, since the stock prices are a day behind
+const vcEveningDue = (d) => {
+  const R = vcDate(d);
+  if (isNaN(R) || !vcOpenDay(R) || vcAfterClose()) return false;
+  const ny = vcNYParts(new Date()), days = Math.round((vcDate(ny.date) - R) / 864e5);
+  return days > 0 || (days === 0 && ny.hour * 60 + ny.min >= 17 * 60 + 30);
+};
+const vcStockExpect = (d) => (vcOpenDay(vcDate(d)) && (vcAfterClose() || vcEveningDue(d)) ? vcDate(d) : vcLastSession(d));
 // trading days a price date sits behind the one expected (0 when on time or newer)
 const vcSessionsBehind = (d, exp) => { let t = vcDate(d), n = 0; if (isNaN(t)) return Infinity; while (t < exp && n < 60) { t = new Date(+t + 864e5); if (vcOpenDay(t)) n++; } return n; };
 const vcDaysBehind = (d, exp) => { const t = vcDate(d); return isNaN(t) ? Infinity : Math.max(0, Math.round((exp - t) / 864e5)); };
@@ -273,12 +281,14 @@ const vcFreshChips = () => {
   const ny = vcNYParts(new Date()), days = Math.round((vcDate(ny.date) - R) / 864e5), missed = days - (ny.hour < 11 ? 1 : 0);
   const sum = vcData('summary'), Sm = sum.status === 'ok' && Array.isArray(sum.data) ? sum.data : [];
   const asofRow = Sm.find((r) => r && r.kind === 'asof');
-  const ust = missed <= 0 ? 'ok' : missed === 1 ? 'warn' : 'bad';
+  const eve = missed <= 0 && vcEveningDue(runDate);
+  const ust = missed <= 0 ? (eve ? 'warn' : 'ok') : missed === 1 ? 'warn' : 'bad';
   out.push({ key: 'update', label: 'Update', st: ust, word: ust === 'ok' ? 'on time' : 'late',
     text: days <= 0 ? 'today' : days === 1 ? 'yesterday' : days + ' days old',
     tip: ['Page updates', 'Last build: ' + (asofRow && asofRow.text ? String(asofRow.text) : vcDay(runDate)) + '.',
-      missed <= 0 ? 'Updates run at 8:40 AM and 4:30 PM New York time.' : missed === 1 ? "This morning's update hasn't come in yet. It runs at 8:40 AM New York time." : 'No new update for ' + days + ' days.'] });
-  const sessionText = 'Fresh means the close on ' + vcDayT(E) + (+E === +R ? ', since this build ran after the 4 PM close.' : ', the last trading day before this build.');
+      eve ? (days <= 0 ? "This evening's update hasn't come in yet. It runs at 4:30 PM New York time." : 'The 4:30 PM update on ' + vcDay(runDate) + " didn't come in.") + ' Stock prices are from the close before.'
+        : missed <= 0 ? 'Updates run at 8:40 AM and 4:30 PM New York time.' : missed === 1 ? "This morning's update hasn't come in yet. It runs at 8:40 AM New York time." : 'No new update for ' + days + ' days.'] });
+  const sessionText = 'Fresh means the close on ' + vcDayT(E) + (+E === +R ? (vcAfterClose() ? ', since this build ran after the 4 PM close.' : ', since the 4:30 PM update should have it by now.') : ', the last trading day before this build.');
   dated('stocks', 'Stocks', 'Stock prices', [['tsla', 'Tesla'], ['googl', 'Google'], ['spcx', 'SpaceX'], ['amzn', 'Amazon'], ['coin', 'Coinbase'], ['nvda', 'NVIDIA'], ['ceg', 'Constellation']].map(([id, name]) => ({ name, date: (row(id) || {}).asof })), E, 'trading day', sessionText);
   const hist = vcHist(), FUNDS = [['voo', 'S&P 500 (VOO)'], ['gold', 'Gold (GLD)'], ['silver', 'Silver (SLV)'], ['copper', 'Copper (CPER)']];
   if (hist) dated('funds', 'Funds', 'Fund prices', FUNDS.map(([id, name]) => { const s = hist.get(id) || []; return { name, date: s.length ? vcISO(s[s.length - 1].t) : null }; }), E, 'trading day', sessionText);
@@ -400,7 +410,8 @@ const vcStaleLine = (el) => {
   });
   if (!old.size && !miss.length) { el.textContent = ''; el.hidden = true; el.classList.remove('bad'); return; }
   const parts = [...old.entries()].sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0)).map(([d, names]) => vcList(names) + ' (' + vcDay(d) + ')');
-  say((parts.length ? 'Old today: ' + parts.join('; ') + '. ' : '') + (miss.length ? 'Missing: ' + vcList(miss) + '. ' : '') + 'Marked where they show.', miss.length > 0);
+  const eve = vcEveningDue(run) ? 'The 4:30 PM update ' + (days <= 0 ? "hasn't come in yet. " : "didn't come in. ") : '';
+  say(eve + (parts.length ? 'Old today: ' + parts.join('; ') + '. ' : '') + (miss.length ? 'Missing: ' + vcList(miss) + '. ' : '') + 'Marked where they show.', miss.length > 0);
 };
 dash.draw('staleline', vcStaleLine);
 // the update chip and the line under it age with the clock, so they are checked again every ten minutes while the page is open
