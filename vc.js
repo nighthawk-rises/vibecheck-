@@ -15,6 +15,8 @@ const VC_TICK = {"tsla": "TSLA", "spcx": "SPCX", "googl": "GOOGL", "amzn": "AMZN
 const VC_SHORT = {"btc": "BTC", "sol": "SOL", "fng": "F&G", "tsla": "TSLA", "spcx": "SPCX", "googl": "GOOGL", "amzn": "AMZN", "coin": "COIN", "nvda": "NVDA", "ceg": "CEG", "retro": "N64·GC", "pokemon": "PKMN", "sports": "SPORTS", "cnnfg": "STK F&G"};
 const VC_UNIT = { btc: 'usd', sol: 'usd', tsla: 'usd', spcx: 'usd', googl: 'usd', amzn: 'usd', coin: 'usd', nvda: 'usd', ceg: 'usd' };
 const VC_GROUPS = ['Crypto', 'Stocks', 'Collectibles'];
+// markets dropped from the page; an older build's row for one is left out everywhere (CNN's gauge, Dec 12, 2026)
+const VC_DROPPED = new Set(['cnnfg']);
 const vcVar = (label) => { const b = VC_BANDS.find((x) => x[1] === label); return b ? 'var(' + b[2] + ')' : 'var(--color-fg-muted)'; };
 // a number, or null when missing or not a number, so one bad value can't break a whole drawing
 const vcNum = (v) => (v == null || v === '' || !Number.isFinite(+v) ? null : +v);
@@ -294,14 +296,13 @@ const vcFreshChips = () => {
   if (hist) dated('funds', 'Funds', 'Fund prices', FUNDS.map(([id, name]) => { const s = hist.get(id) || []; return { name, date: s.length ? vcISO(s[s.length - 1].t) : null }; }), E, 'trading day', sessionText);
   else { const hs = (vcData('history') || {}).status; out.push({ key: 'funds', label: 'Funds', st: 'off', word: hs === 'error' ? 'missing' : 'loading', text: hs === 'error' ? 'missing' : '…', tip: ['Fund prices', hs === 'error' ? "The price history didn't load." : 'The price history is still loading.'] }); }
   dated('coins', 'Coins', 'Coin prices', [['btc', 'Bitcoin'], ['sol', 'Solana']].map(([id, name]) => ({ name, date: (row(id) || {}).asof })), R, 'day', 'Fresh means the build day, ' + vcDayT(R) + '. Coins trade every day.');
-  // Fear & Greed: the crypto one is daily, CNN's follows stock trading days
-  const fg = row('fng'), cn = row('cnnfg');
-  const fb = fg && fg.asof ? vcDaysBehind(fg.asof, R) : Infinity, cb = cn && cn.asof ? vcSessionsBehind(cn.asof, E) : Infinity;
-  const fst = lvl(Math.max(fb, cb));
-  out.push({ key: 'fng', label: 'Fear & Greed', st: fst, word: WORD[fst], text: [fb, cb].filter((n) => n <= 0).length + '/2',
+  // Fear & Greed: the crypto one, read daily (CNN's stock gauge was dropped on Dec 12, 2026: CNN turns automatic reads away)
+  const fg = row('fng');
+  const fb = fg && fg.asof ? vcDaysBehind(fg.asof, R) : Infinity;
+  const fst = lvl(fb);
+  out.push({ key: 'fng', label: 'Fear & Greed', st: fst, word: WORD[fst], text: fg && fg.asof ? vcDay(fg.asof) : 'missing',
     tip: ['Fear & Greed', 'Crypto: ' + (fg && fg.asof ? vcDay(fg.asof) + (fb > 0 ? ', ' + late(fb, 'day') : '') : 'no reading') + '.',
-      'Stocks (CNN): ' + (cn && cn.asof ? vcDay(cn.asof) + (cb > 0 ? ', ' + late(cb, 'trading day') : '') : 'no reading') + '.',
-      'Fresh means ' + vcDayT(R) + ' for crypto and ' + vcDayT(E) + ' for stocks.'] });
+      'Fresh means ' + vcDayT(R) + '.'] });
   // collectibles: the share of the basket read fresh in this build
   const bas = vcData('basket'), B = bas.status === 'ok' && Array.isArray(bas.data) ? bas.data : null;
   const coll = (key, label, title, market) => {
@@ -362,10 +363,10 @@ dash.draw('fresh', vcFresh);
 // ---------------------------------------------------------------- old or missing numbers, marked where they show
 // The owner's rule (Dec 10, 2026): nothing old or missing passes for today's. A number is old when its date is older than
 // the fresh chips expect: the build day for the coins, the crypto gauge and the collectible scores; the last trading day
-// before the build for the stocks and CNN's gauge. Each card says so under its number, At a glance dates it, and one line
+// before the build for the stocks. Each card says so under its number, At a glance dates it, and one line
 // under the chips lists them all.
 const VC_DAILY = new Set(['btc', 'sol', 'fng', 'retro', 'pokemon']);
-const VC_SESSION = new Set(['tsla', 'spcx', 'googl', 'amzn', 'coin', 'nvda', 'ceg', 'cnnfg']);
+const VC_SESSION = new Set(['tsla', 'spcx', 'googl', 'amzn', 'coin', 'nvda', 'ceg']);
 const VC_GAUGE = new Set(['fng', 'cnnfg']), VC_SCORED = new Set(['retro', 'pokemon']);
 const VC_FUND_NAMES = [['voo', 'S&P 500'], ['gold', 'Gold'], ['silver', 'Silver'], ['copper', 'Copper']];
 const vcSnapRows = () => { const d = vcData('snapshot'); return d.status === 'ok' && Array.isArray(d.data) ? d.data : null; };
@@ -531,7 +532,7 @@ const vcBoard = (tb) => {
   if (d.status !== 'ok') return;
   const cols = [...tb.closest('table').querySelectorAll('th[data-field]')].map((th) => th.dataset.field);
   const k = vcBoardSort.key, sgn = vcBoardSort.dir === 'desc' ? -1 : 1;
-  const sorted = d.data.filter((r) => VC_GROUPS.includes(r.group) && r.group !== 'Collectibles').map((r) => [r, vcBoardKey(r, k)])
+  const sorted = d.data.filter((r) => VC_GROUPS.includes(r.group) && r.group !== 'Collectibles' && !VC_DROPPED.has(r.id)).map((r) => [r, vcBoardKey(r, k)])
     .sort((a, b) => (a[1] == null) - (b[1] == null)
       || (a[1] == null ? 0 : a[1][0] - b[1][0] || (k === 'name' ? a[1][1].localeCompare(b[1][1]) : a[1][1] - b[1][1]) * sgn)
       || String(a[0].name).localeCompare(String(b[0].name)))
@@ -644,7 +645,7 @@ const vcMeter = (el) => {
   el.replaceChildren();
   if (d.status !== 'ok') return;
   // Bitcoin's score is the crypto Fear & Greed value, so its index would sit on the same spot twice
-  const rows = d.data.filter((r) => vcNum(r.heat) != null && r.group !== 'Collectibles' && !(r.id === 'fng' && d.data.some((x) => x.id === 'btc' && vcNum(x.heat) != null))).map((r) => ({ ...r, h: vcNum(r.heat) })).sort((a, b) => a.h - b.h);
+  const rows = d.data.filter((r) => vcNum(r.heat) != null && r.group !== 'Collectibles' && !VC_DROPPED.has(r.id) && !(r.id === 'fng' && d.data.some((x) => x.id === 'btc' && vcNum(x.heat) != null))).map((r) => ({ ...r, h: vcNum(r.heat) })).sort((a, b) => a.h - b.h);
   if (!rows.length) return;
   const W = Math.max(300, el.clientWidth);
   const sec = el.closest('#meter'), tall = W < 560;
@@ -1204,7 +1205,7 @@ const vcSince = (el) => {
   // data-scope "markets" keeps crypto and stocks, "collectibles" keeps games and boxes; none keeps both
   const scope = el.dataset.scope || '', isColl = (g) => g === 'Collectibles';
   const want = (coll) => !scope || (scope === 'collectibles') === coll;
-  const all = s.data.filter((r) => VC_GROUPS.includes(r.group));
+  const all = s.data.filter((r) => VC_GROUPS.includes(r.group) && !VC_DROPPED.has(r.id));
   const snap = all.filter((r) => want(isColl(r.group)));
   const moved = snap.filter((r) => r.id !== 'fng' && r.rating && r.prev_rating && r.rating !== r.prev_rating).map((r) => {
     const rt = document.createElement('span'); rt.className = 'rt';
@@ -2024,7 +2025,8 @@ dash.draw('tests', (el) => {
   if (vcWait(el, 'evidence') || d.status !== 'ok') return;
   const blocks = new Map();
   d.data.slice().sort((a, b) => ((+a.block_order || 0) - (+b.block_order || 0)) || ((+a.order) - (+b.order))).forEach((r) => {
-    const k = r.block || r.signal; if (!blocks.has(k)) blocks.set(k, []); blocks.get(k).push(r);
+    const k = r.block || r.signal; if (k === 'cnn') return;  // CNN's gauge left the page on Dec 12, 2026
+    if (!blocks.has(k)) blocks.set(k, []); blocks.get(k).push(r);
   });
   blocks.forEach((rows, k) => {
     const base = rows.find((r) => String(r.id).endsWith('-any')) || rows[rows.length - 1];

@@ -710,25 +710,6 @@ td.vc-wait{padding:.8rem .45rem!important}
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=ceg" hidden></p>
         <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=ceg" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=ceg" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=ceg" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span></p>
       </article>
-
-      <article class="vc-card" id="card-cnnfg">
-        <header class="vc-card-head">
-          <span class="vc-icon"><svg class="vc-ico" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15.5a8 8 0 0 1 16 0"/><path d="M12 15.5l3.6-4.4"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/><path d="M6.2 15.5h1.4M16.4 15.5h1.4M12 8.4v1.3"/></svg></span>
-          <h3>Stock market Fear &amp; Greed</h3>
-          <span class="vc-chip" data-draw="chip" data-tip="rating" data-id="cnnfg" tabindex="0" data-source="snapshot" data-field="rating" data-where="id=cnnfg">—</span>
-        </header>
-        <div class="vc-big-row"><span class="vc-big" data-draw="big" data-source="snapshot" data-field="value" data-where="id=cnnfg">—</span><span class="vc-of">/100</span></div>
-        <p class="vc-stale" data-draw="stale" data-source="snapshot" data-mk="cnnfg" data-tip="fresh" data-id="fng" tabindex="0" hidden></p>
-        <dl class="vc-chg">
-          <div><dt>1D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1d" data-where="id=cnnfg" data-fmt="pts">—</dd></div>
-          <div><dt>30D</dt><dd data-draw="chg" data-source="snapshot" data-field="chg30d" data-where="id=cnnfg" data-fmt="pts">—</dd></div>
-          <div><dt data-draw="chglabel" data-source="snapshot" data-field="chg1y_label" data-where="id=cnnfg">—</dt><dd data-draw="chg" data-source="snapshot" data-field="chg1y" data-where="id=cnnfg" data-fmt="pts">—</dd></div>
-        </dl>
-        <div class="vc-spark" data-draw="spark" data-source="history" data-series="cnnfg" data-days="90" aria-label="Last 90 days"></div>
-        <div class="vc-heat" data-tip="score" data-id="cnnfg" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=cnnfg"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=cnnfg">—</span></div>
-        <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=cnnfg" hidden></p>
-        <p class="vc-why">Official <span class="vc-tipt" data-tip="cnnfg" tabindex="0">CNN</span> reading for the US stock market: <b data-draw="text" data-source="snapshot" data-field="label" data-where="id=cnnfg">—</b>.</p>
-      </article>
   </div>
 
   <div class="vc-sec" id="over-time"><h2 class="vc-label">Over time</h2></div>
@@ -827,7 +808,6 @@ td.vc-wait{padding:.8rem .45rem!important}
     <div class="vc-legend" data-draw="bands"></div>
     <p><b>Bitcoin</b> uses the official alternative.me Fear &amp; Greed index as is.</p>
     <p><b>Solana and the stocks</b> use <span class="vc-tipt" data-tip="fixed" tabindex="0">fixed lines</span>: <span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span>, place in the <span class="vc-tipt" data-tip="range" tabindex="0">one-year range</span>, and distance from the <span class="vc-tipt" data-tip="ma" tabindex="0">200-day average</span>. SpaceX uses its range and average since the June IPO; it has too little history to test.</p>
-    <p><b>Stock market Fear &amp; Greed</b> is CNN's index for the whole US market, shown as is. It does not feed the other scores.</p>
     <p><b>The collectible scores</b> share one recipe, built from each item's own past sale prices: the typical item's gap to its own 12-month average (about half the weight), the typical move over the past month (about a third) and the share of items rising (the rest). It reads how hot each market runs against its own past. The premium over launch price still shows for boxes but is not scored.</p>
     <p><b>N64 &amp; GameCube</b> covers <span data-draw="bcount" data-source="basket" data-market="retro">136</span> games, loose and boxed: PriceCharting's most popular on each console, minus hardware and variant editions. Their prices come from PriceCharting's console price lists, one page per console. Single game prices snap back, the clearest pattern in the tests, so the game picks lean on it.</p>
     <p><b>Pokémon sealed</b> covers <span data-draw="bcount" data-source="basket" data-market="pokemon">40</span> boxes: every English main-set booster box since 2020, plus each special set's Elite Trainer Box. Hot boxes kept rising in the tests, so read this score as the market's <span class="vc-tipt" data-tip="mood" tabindex="0">mood</span>, not a signal to time.</p>
@@ -835,7 +815,7 @@ td.vc-wait{padding:.8rem .45rem!important}
     <p><b>Best buys and sells</b> come in two groups. Markets: crypto and stocks, only at the extremes, Very low or Very high, judged after 30 days. Collectibles: up to three games a side, far under or over their usual price, judged after 3 months with a second look at 6, since games sell slowly and eBay's fee of about 13% plus shipping eats a quick flip.</p>
     <p><b>Connecting dots</b> are patterns Claude finds across the page's data and history, checked against the numbers. <b>Moon shots</b> are the ten most undervalued assets it has found outside this page, where a win could pay several times what a loss would cost, ranked by how sure it is. A pick keeps its place until news changes its case; every Monday Claude searches for stronger ones. Neither is scored. Each moon shot is checked against the S&amp;P 500 over the same days: while listed, and at fixed checks 30 and 90 days after it was spotted. <b>Are the picks working?</b> compares each group's hit rate with luck: how often each asset moved the call’s way over the same length of time, 30 days or 3 months, in the three years before.</p>
     <p><b>Since yesterday</b> compares with the previous morning's run. <b>10k Relay</b> and <b>Are the picks working?</b> keep every day, so the long ranges grow each morning.</p>
-    <p class="vc-note">Sources: alternative.me, CNN, Coinbase and CoinGecko (crypto), Public.com, Stock Analysis and Google Finance (stocks, VOO and the metal funds; Yahoo Finance when it answers), and PriceCharting (console price lists for the games, item pages for the Pokémon boxes). Every stock and fund price is checked against its date, since the fetch tool sometimes returns old copies of a page. Past prices come from Yahoo Finance and PriceCharting. Scheduled Claude runs update the page at 8:40 AM and 4:30 PM New York time, and another checks prices four times a day for very big moves.</p>
+    <p class="vc-note">Sources, read straight from each site by the scheduled runs: alternative.me and Coinbase, with CoinGecko as backup (crypto), Stock Analysis (stocks, VOO and the metal funds) and PriceCharting (console price lists for the games, search lists and item pages for the Pokémon boxes). Every stock and fund price carries its trading date. CNN's stock market Fear &amp; Greed left the page on Dec 12, 2026: CNN turns automatic reads away. Past prices come from Yahoo Finance and PriceCharting. Scheduled Claude runs update the page at 8:40 AM and 4:30 PM New York time, and another checks prices four times a day for very big moves.</p>
     </div>
     </div>
   </details>
