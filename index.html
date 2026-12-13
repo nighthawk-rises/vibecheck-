@@ -64,6 +64,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && Date.now() - loadedAt > 20 * 60e3) load(); });
 })();
 </script>
+<meta name="vc-site" content="1">
 </head>
 <body>
 <div id="dash-root">
@@ -403,6 +404,43 @@ td.vc-wait{padding:.8rem .45rem!important}
 .vc-moon-body .lbl{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-fg-muted);margin-bottom:.1rem}
 .vc-moon-body .nxs{display:none;font-size:13px;font-weight:600}
 .vc-moon-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .9rem;font-size:12.5px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+/* look back (Dec 13, 2026): every saved morning and evening update, shown as the page read then */
+.vc-links{display:flex;flex-wrap:wrap;gap:.55rem .5rem;align-items:center;margin:0 0 1.1rem}
+.vc-links .vc-btc-link{margin:0}
+.vc-look-ico{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--vc-soft);color:var(--color-fg);flex:none}
+html.vc-look-open,html.vc-look-open body{overflow:hidden}
+.vc-look{position:fixed;inset:0;z-index:50;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:var(--color-bg,Canvas);color:var(--color-fg)}
+.vc-look[hidden]{display:none}
+.vc-look-in{max-width:46rem;margin-inline:auto;padding:0 max(16px,env(safe-area-inset-right)) 3rem max(16px,env(safe-area-inset-left))}
+.vc-look-head{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:.6rem;padding:max(.8rem,env(safe-area-inset-top)) 0 .8rem;background:var(--color-bg,Canvas);border-bottom:1px solid var(--vc-hair)}
+.vc-look-title{flex:1;min-width:0;font-size:17px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vc-look-btn[hidden]{display:none}
+.vc-look-btn{font:inherit;font-size:13px;font-weight:600;padding:.42rem .85rem;border-radius:999px;border:1px solid var(--vc-hair);background:var(--color-panel);color:var(--color-fg);cursor:pointer;white-space:nowrap;text-decoration:none;display:inline-block}
+.vc-look-sub{font-size:12.5px;color:var(--color-fg-muted);margin:.8rem 0 1rem!important;line-height:1.45}
+.vc-look-day{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;padding:.7rem 0;border-bottom:1px solid var(--vc-hair)}
+.vc-look-day b{font-size:14.5px;font-weight:600}
+.vc-look-runs{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-end}
+.vc-look-run{font-size:13px;padding:.38rem .8rem;border-radius:999px;background:var(--vc-soft);border:1px solid var(--vc-hair);color:var(--color-fg);text-decoration:none;white-space:nowrap}
+.vc-look-run:hover,.vc-look-btn:hover{border-color:color-mix(in srgb,var(--color-fg) 30%,transparent)}
+.vc-look-sec{background:var(--color-panel);border:1px solid var(--vc-hair);border-radius:16px;padding:1rem 1.1rem;margin-bottom:.8rem}
+.vc-look-sec h3{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--color-fg-muted);margin:0 0 .55rem}
+.vc-look-mood{font-size:22px;font-weight:700;margin:0 0 .45rem!important}
+.vc-look-mood small{display:block;font-size:13px;font-weight:500;color:var(--color-fg-muted);margin-top:.1rem}
+.vc-look-take{font-size:17px;line-height:1.4;font-weight:600}
+.vc-look-t{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.vc-look-t th{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--color-fg-muted);text-align:left;padding:0 .3rem .45rem}
+.vc-look-t td{padding:.5rem .3rem;border-top:1px solid var(--vc-hair)}
+.vc-look-t .r{text-align:right}
+.vc-look-chip{display:inline-block;font-size:11.5px;font-weight:600;padding:.16rem .55rem;border-radius:999px;white-space:nowrap}
+.vc-look-item{padding:.6rem 0;border-top:1px solid var(--vc-hair)}
+.vc-look-sec h3+.vc-look-item{border-top:0;padding-top:0}
+.vc-look-item b{font-weight:600;font-size:14px}
+.vc-look-item p{margin:.15rem 0 0!important;font-size:14px;line-height:1.45}
+.vc-look-item details{margin-top:.3rem;font-size:13px;color:var(--color-fg-muted)}
+.vc-look-item summary{cursor:pointer;font-weight:600}
+.vc-look-note{font-size:12px;color:var(--color-fg-muted);margin:.4rem 0 0!important;line-height:1.45}
+.vc-look-err{font-size:14px;margin:1rem 0 .8rem!important}
+@media (max-width:560px){.vc-look-t .hide-s{display:none}}
 </style>
 <link rel="stylesheet" href="vc.css">
 <div class="vc">
@@ -415,7 +453,7 @@ td.vc-wait{padding:.8rem .45rem!important}
     <p class="vc-staleline" data-draw="staleline" data-source="snapshot summary history" role="status" hidden></p>
   </header>
   <p class="vc-take" data-draw="text" data-source="summary" data-field="text" data-where="kind=headline">—</p>
-  <a class="vc-btc-link" href="#bitcoin"><span class="vc-btc-coin" aria-hidden="true">₿</span>Bitcoin, every day since 2009<span class="vc-btc-go" aria-hidden="true">→</span></a>
+  <div class="vc-links"><a class="vc-btc-link" href="#bitcoin"><span class="vc-btc-coin" aria-hidden="true">₿</span>Bitcoin, every day since 2009<span class="vc-btc-go" aria-hidden="true">→</span></a><a class="vc-btc-link vc-look-link" href="#look" data-draw="lookbtn"><span class="vc-look-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg></span>Look back<span class="vc-btc-go" aria-hidden="true">→</span></a></div>
 
   <section class="vc-panel vc-since" id="since">
     <header class="vc-panel-head"><h2>Since yesterday</h2></header>
@@ -970,6 +1008,17 @@ td.vc-wait{padding:.8rem .45rem!important}
     <span id="chart-silver" hidden></span>
     <span id="chart-copper" hidden></span>
   </section>
+<div class="vc-look" id="vc-look" role="dialog" aria-modal="true" aria-labelledby="vc-look-title" hidden>
+  <div class="vc-look-in">
+    <header class="vc-look-head">
+      <button type="button" class="vc-look-btn" data-look="back" aria-label="All days" title="All days" hidden>←</button>
+      <h2 class="vc-look-title" id="vc-look-title">Look back</h2>
+      <button type="button" class="vc-look-btn" data-look="close">Back to now</button>
+    </header>
+    <p class="vc-look-sub"></p>
+    <div class="vc-look-body" aria-live="polite"></div>
+  </div>
+</div>
 </div>
 <script src="vc.js"></script>
 <script src="btc.js"></script>

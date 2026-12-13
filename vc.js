@@ -2093,4 +2093,200 @@ dash.draw('bands', (el) => {
     lo = cut; el.appendChild(s);
   });
 });
+// ---------------------------------------------------------------- look back (Dec 13, 2026)
+// Each morning and evening update is saved as a commit of the website's GitHub repo, so "Look back" lists those
+// commits and shows one as the page read then: mood, headline, scores, write-up, picks, dots and moon shots. It runs on
+// the website (its page carries <meta name="vc-site">, and the host name backs that up); the dashboard's button opens
+// the website instead.
+const VC_SITE = !!document.querySelector('meta[name="vc-site"]') || /(^|\.)vibecheck-snowy\.vercel\.app$/.test(location.hostname);
+const VC_SITE_URL = 'https://vibecheck-snowy.vercel.app/';
+const VC_REPO = 'nighthawk-rises/vibecheck-';
+const VC_MOODS = [[20, '\u{1F976}', 'FROZEN'], [40, '\u{1F62C}', 'SHAKY'], [60, '\u{1F610}', 'CALM'], [80, '\u{1F60E}', 'WARM'], [Infinity, '\u{1F525}', 'HOT']];
+const vcLook = { list: null, runs: new Map(), fromPage: false, depth: 0, listY: 0, pageY: 0, inited: false };
+const vcEl = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = String(text); return e; };
+const vcET = (d, opt) => new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'America/New_York' }, opt)).format(d);
+const vcLookOn = () => { const m = /^#look(?:=([0-9a-f]{7,40}))?$/.exec(location.hash); return m ? (m[1] || '') : null; };
+const vcLookBox = () => document.getElementById('vc-look');
+const vcLookGet = (url) => fetch(url).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+// one saved update: its day and part (morning or evening) as the run's commit message names them ("Evening data for
+// 2026-12-12", "Data for 2026-12-13 (morning copy)"), else from the time it was saved
+const vcLookItem = (c) => {
+  const who = c && c.commit ? (c.commit.committer || c.commit.author || {}) : {};
+  const at = new Date(who.date), msg = (c && c.commit && c.commit.message) || '';
+  if (!c || !/^[0-9a-f]{40}$/.test(c.sha || '') || isNaN(at)) return null;
+  const md = /\b(20\d\d-\d\d-\d\d)\b/.exec(msg);
+  const date = md ? md[1] : new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(at);
+  const noon = new Date(date + 'T12:00:00Z');
+  if (isNaN(noon)) return null;
+  const part = /^evening/i.test(msg) ? 'Evening' : /morning/i.test(msg) ? 'Morning' : +vcET(at, { hour: 'numeric', hourCycle: 'h23' }) < 13 ? 'Morning' : 'Evening';
+  const day = new Intl.DateTimeFormat('en-US', Object.assign({ timeZone: 'UTC', weekday: 'short', month: 'short', day: 'numeric' },
+    noon.getUTCFullYear() === new Date().getUTCFullYear() ? {} : { year: 'numeric' })).format(noon);
+  return { sha: c.sha, at, date, day, part, time: vcET(at, { hour: 'numeric', minute: '2-digit' }) };
+};
+const vcLookSet = (title, sub, back) => {
+  const box = vcLookBox();
+  box.querySelector('.vc-look-title').textContent = title;
+  box.querySelector('.vc-look-sub').textContent = sub || '';
+  box.querySelector('[data-look="back"]').hidden = !back;
+  const body = box.querySelector('.vc-look-body');
+  body.replaceChildren();
+  return body;
+};
+const vcLookFail = (body, msg, retry) => {
+  body.replaceChildren(vcEl('p', 'vc-look-err', msg));
+  if (retry) { const b = vcEl('button', 'vc-look-btn', 'Try again'); b.type = 'button'; b.addEventListener('click', retry); body.appendChild(b); }
+};
+const vcLookList = () => {
+  const body = vcLookSet('Look back', 'Every morning and evening update the website saved, newest first. Tap one to see the page as it read then.', false);
+  const draw = () => {
+    body.replaceChildren();
+    if (!vcLook.list.length) { body.appendChild(vcEl('p', 'vc-look-err', 'No saved updates yet.')); return; }
+    const days = [];
+    vcLook.list.forEach((it) => { const last = days[days.length - 1]; if (last && last.date === it.date) last.runs.push(it); else days.push({ date: it.date, day: it.day, runs: [it] }); });
+    days.forEach((g) => {
+      const row = vcEl('div', 'vc-look-day'), runs = vcEl('div', 'vc-look-runs');
+      row.appendChild(vcEl('b', null, g.day));
+      g.runs.slice().sort((a, b) => (a.part === b.part ? a.at - b.at : a.part === 'Morning' ? -1 : 1)).forEach((it) => { const a = vcEl('a', 'vc-look-run', it.part); a.href = '#look=' + it.sha; runs.appendChild(a); });
+      row.appendChild(runs);
+      body.appendChild(row);
+    });
+    requestAnimationFrame(() => { vcLookBox().scrollTop = vcLook.listY; });
+  };
+  if (vcLook.list) { draw(); return; }
+  body.appendChild(vcEl('p', 'vc-look-note', 'Loading the saved updates…'));
+  vcLookGet('https://api.github.com/repos/' + VC_REPO + '/commits?path=data/summary.json&per_page=100')
+    .then((j) => {
+      // one morning and one evening a day: a re-run replaced the earlier copy, and the list is newest first
+      const seen = new Set();
+      vcLook.list = (Array.isArray(j) ? j : []).map(vcLookItem).filter((it) => { if (!it || seen.has(it.date + it.part)) return false; seen.add(it.date + it.part); return true; });
+      if (vcLookOn() === '') draw();
+    })
+    .catch(() => { if (vcLookOn() === '') vcLookFail(body, "Couldn't load the saved updates. GitHub may be busy: try again in a minute.", vcLookList); });
+};
+const vcLookCapsule = (body, d, it) => {
+  body.replaceChildren();
+  const rows = Array.isArray(d.sum) ? d.sum.filter(Boolean) : [], snap = Array.isArray(d.snap) ? d.snap.filter(Boolean) : [];
+  const kind = (k) => rows.filter((r) => r.kind === k).sort((a, b) => (vcNum(a.n) || 0) - (vcNum(b.n) || 0));
+  const one = (k) => kind(k)[0] || null;
+  const sec = (title) => { const s = vcEl('section', 'vc-look-sec'); if (title) s.appendChild(vcEl('h3', null, title)); body.appendChild(s); return s; };
+  const top = sec(null);
+  // the mood, by the scoring script's rule: the average score of the non-collectible markets, Bitcoin standing in
+  // for the crypto Fear & Greed gauge
+  let mrows = snap.filter((r) => vcNum(r.heat) != null && r.group !== 'Collectibles');
+  if (mrows.some((r) => r.id === 'btc')) mrows = mrows.filter((r) => r.id !== 'fng');
+  if (mrows.length) {
+    const avg = Math.round(mrows.reduce((t, r) => t + vcNum(r.heat), 0) / mrows.length);
+    const m = VC_MOODS.find((x) => avg < x[0]);
+    const p = vcEl('p', 'vc-look-mood', m[1] + ' ' + m[2]);
+    p.appendChild(vcEl('small', null, 'average score ' + avg + ' across ' + mrows.length + ' markets'));
+    top.appendChild(p);
+  }
+  const head = one('headline');
+  if (head && head.text) top.appendChild(vcEl('p', 'vc-look-take', head.text));
+  const asof = one('asof');
+  if (asof && asof.text) top.appendChild(vcEl('p', 'vc-look-note', asof.text));
+  const named = !it && asof && /^([^·]+?)\s*·.*?\b\d{1,2}:\d{2}\s*(AM|PM)\b/.exec(asof.text);
+  if (named) vcLookBox().querySelector('.vc-look-title').textContent = named[1] + ' · ' + (named[2] === 'AM' ? 'Morning' : 'Evening');
+  if (snap.length) {
+    const s = sec('Scores'), t = vcEl('table', 'vc-look-t'), hr = vcEl('tr'), tb = vcEl('tbody');
+    [['Market', ''], ['Then', 'r'], ['1 day', 'r hide-s'], ['Score', 'r'], ['Rating', 'r']].forEach(([h, c]) => hr.appendChild(vcEl('th', c, h)));
+    t.appendChild(vcEl('thead')).appendChild(hr);
+    t.appendChild(tb);
+    snap.forEach((r) => {
+      if (!r.name) return;
+      const tr = vcEl('tr'), usd = r.unit === 'usd', c1 = vcNum(r.chg1d);
+      tr.appendChild(vcEl('td', null, r.name));
+      tr.appendChild(vcEl('td', 'r', vcNum(r.value) == null ? '—' : usd ? vcUSD(r.value) : vcFmt(r.value, 'int')));
+      tr.appendChild(vcEl('td', 'r hide-s ' + vcCls(c1, usd ? 1 : 0), c1 == null ? '—' : usd ? vcFmt(c1, 'spct') : (vcRound(c1, 0) > 0 ? '+' : '') + vcFmt(c1, 'int') + ' pts'));
+      tr.appendChild(vcEl('td', 'r', vcFmt(r.heat, 'int')));
+      const td = vcEl('td', 'r');
+      if (r.rating) { const chip = vcEl('span', 'vc-look-chip', r.rating); vcChipStyle(chip, r.rating); td.appendChild(chip); }
+      tr.appendChild(td);
+      tb.appendChild(tr);
+    });
+    s.appendChild(t);
+  }
+  const items = (title, list, line) => {
+    if (!list.length) return;
+    const s = sec(title);
+    list.forEach((r) => {
+      const [b, p, more] = line(r), box = vcEl('div', 'vc-look-item');
+      if (b) box.appendChild(vcEl('b', null, b));
+      if (p) box.appendChild(vcEl('p', null, p));
+      if (more && more !== p) { const det = vcEl('details'); det.appendChild(vcEl('summary', null, 'More')); det.appendChild(vcEl('p', null, more)); box.appendChild(det); }
+      s.appendChild(box);
+    });
+  };
+  items('The write-up', kind('para'), (r) => [null, r.short || r.text, r.text]);
+  items('Buys', kind('buy'), (r) => [r.name, r.short || r.text, r.text]);
+  items('Sells', kind('sell'), (r) => [r.name, r.short || r.text, r.text]);
+  items('Connecting dots', kind('dot'), (r) => [r.name, r.short || r.text, r.text]);
+  items('Moon shots', kind('moonshot'), (r) => [(r.n ? r.n + '. ' : '') + (r.name || r.ticker || '') + (r.ticker && r.name ? ' (' + r.ticker + ')' : '') + (vcNum(r.price) != null ? ' · ' + vcUSD(r.price) : ''), r.text, r.risk ? 'Risk: ' + r.risk : null]);
+  items('Showtimes', kind('showtime'), (r) => [[r.date_text || (r.date ? vcDay(r.date) : ''), r.name].filter(Boolean).join(' · '), r.short || r.text, r.text]);
+  items('Alerts that day', kind('alert'), (r) => [null, r.text, null]);
+  body.appendChild(vcEl('p', 'vc-look-note', 'As the page read then: every price, score and word comes from that update' + (it ? ', saved ' + it.day + ' at ' + it.time + ' New York time.' : '.')));
+};
+const vcLookRun = (sha) => {
+  const it = vcLook.list && vcLook.list.find((x) => x.sha === sha);
+  const body = vcLookSet(it ? it.day + ' · ' + it.part : 'A past update', it ? 'Saved at ' + it.time + ' New York time.' : '', true);
+  vcLookBox().scrollTop = 0;
+  const draw = (d) => { if (vcLookOn() === sha) vcLookCapsule(body, d, it); };
+  if (vcLook.runs.has(sha)) { draw(vcLook.runs.get(sha)); return; }
+  body.appendChild(vcEl('p', 'vc-look-note', 'Loading…'));
+  const raw = (f) => vcLookGet('https://raw.githubusercontent.com/' + VC_REPO + '/' + sha + '/data/' + f + '.json');
+  Promise.all([raw('summary'), raw('snapshot')])
+    .then(([s, p]) => { const d = { sum: Array.isArray(s) ? s : (s && s.rows) || [], snap: Array.isArray(p) ? p : (p && p.rows) || [] }; vcLook.runs.set(sha, d); draw(d); })
+    .catch(() => { if (vcLookOn() === sha) vcLookFail(body, "Couldn't load that update. Try again in a minute.", () => vcLookRun(sha)); });
+};
+const vcLookOffsite = () => {
+  const body = vcLookSet('Look back', '', false);
+  body.appendChild(vcEl('p', 'vc-look-err', 'Look back lives on the website, which keeps every saved update.'));
+  const a = vcEl('a', 'vc-look-btn', 'Open it on the website →'); a.href = VC_SITE_URL + '#look'; a.target = '_blank'; a.rel = 'noopener';
+  body.appendChild(a);
+};
+const vcLookRoute = (ev) => {
+  const box = vcLookBox();
+  if (!box) return;
+  const on = vcLookOn(), old = ev && typeof ev.oldURL === 'string' ? (ev.oldURL.split('#')[1] || '') : null;
+  const wasLook = old != null && /^look(=|$)/.test(old);
+  if (on == null) {
+    vcLook.fromPage = false; vcLook.depth = 0;
+    if (!box.hidden) {
+      box.hidden = true; document.documentElement.classList.remove('vc-look-open');
+      const y = vcLook.pageY || 0; requestAnimationFrame(() => window.scrollTo(0, y));  // back where the page was
+    }
+    return;
+  }
+  if (old != null && !wasLook) { vcLook.fromPage = true; vcLook.depth = 1; }
+  else if (old === 'look' && on) { vcLook.listY = box.scrollTop; vcLook.depth++; }
+  else if (wasLook && old !== 'look' && on === '') vcLook.depth = Math.max(1, vcLook.depth - 1);
+  if (box.hidden) { vcLook.pageY = window.scrollY || 0; box.hidden = false; document.documentElement.classList.add('vc-look-open'); }
+  if (!VC_SITE) vcLookOffsite(); else if (on) vcLookRun(on); else vcLookList();
+};
+const vcLookClose = () => {
+  if (vcLook.fromPage && vcLook.depth > 0) { history.go(-vcLook.depth); return; }
+  history.replaceState(null, '', location.pathname + location.search);
+  vcLookRoute();
+};
+const vcLookInit = () => {
+  const box = vcLookBox();
+  if (!box || vcLook.inited) return;
+  vcLook.inited = true;
+  box.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-look]');
+    if (!b) return;
+    if (b.dataset.look === 'close') vcLookClose();
+    else if (vcLook.depth > 1) history.back();  // the list is the step before
+    else { history.replaceState(null, '', location.pathname + location.search + '#look'); vcLookRoute(); }  // came straight to a run
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !box.hidden) vcLookClose(); });
+  window.addEventListener('hashchange', vcLookRoute);
+  vcLookRoute();
+};
+dash.draw('lookbtn', (el) => {
+  if (VC_SITE) { el.setAttribute('href', '#look'); el.removeAttribute('target'); el.removeAttribute('rel'); }
+  else { el.setAttribute('href', VC_SITE_URL + '#look'); el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener'); }
+  vcLookInit();
+});
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', vcLookInit); else vcLookInit();
 
