@@ -3,38 +3,38 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Sun, Dec 13 · data as of 4:35 PM ET · stocks at Friday's close"
+   "text": "Mon, Dec 14 · data as of 8:42 AM ET · stocks at Friday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Bitcoin holds near $47,903 as crypto fear stays at 7, 31 days in extreme fear."
+   "text": "Crypto fear hits 6 as Bitcoin slips 2.1% to $46,889, and the gauge's run under 20 reaches 31 days."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin $47,903, down 0.3% in a day and 30.7% in 30 days.",
-   "text": "Bitcoin sits at $47,903, down 0.3% in a day, 30.7% in 30 days and 47.0% in a year. Solana is at $57.78, up 0.3% in a day. Crypto Fear & Greed reads 7, the same as this morning, and has stayed in extreme fear for 31 days. Stocks have no new close since Friday."
+   "short": "Bitcoin fell 2.1% overnight to $46,889; Fear & Greed reads 6.",
+   "text": "Bitcoin fell 2.1% overnight to $46,889 and is down 30.2% in 30 days; Solana slipped 0.5% to $57.48. The crypto Fear & Greed gauge reads 6. News last week blamed fears that quantum computers could break crypto, worry about the AI trade and last week's Fed rate hike."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "S&P 500 fell 3.2% last week after Wednesday's Fed rate hike.",
-   "text": "The S&P 500 fell 3.2% last week and the Nasdaq 2.5%, after the Fed raised rates on Wednesday and tech sold off Thursday. Friday, the Nasdaq rose 1.1% as oil fell on hopes the US-Iran war may end; NVIDIA rose 1.6%, SpaceX 4.0%, while Coinbase and Constellation fell about 3%. Oracle reports Monday after the close."
+   "short": "NVIDIA is down 26.6% in 30 days after a late filing and a probe of its CEO.",
+   "text": "NVIDIA closed Friday at $127.53, down 26.6% in 30 days. It filed its quarterly report late on Dec 9, flagged weak financial controls and said its board is looking into CEO Jensen Huang's undisclosed ties. Coinbase fell 3.0% Friday and Constellation 3.1%; SpaceX rose 4.0%. Oracle reports after the close today."
   },
   {
    "kind": "para",
    "n": 3,
-   "short": "Bitcoin, Solana, Coinbase and NVIDIA all rate Very low.",
-   "text": "Bitcoin, Solana, Coinbase and NVIDIA all rate Very low, the band that came before better 30-day gains in the tests, though the two market buys judged so far both lost. The crypto Fear & Greed gauge reads 7."
+   "short": "Bitcoin's Nov 14 buy reached its 30-day mark down 30.2%: wrong.",
+   "text": "Bitcoin, NVIDIA and Coinbase all rate Very low; Tesla, Google and Constellation Low. The Bitcoin buy from Nov 14 reached its 30-day mark today down 30.2%, so it was wrong; markets buys are now 0 of 3 right. This past week's game picks range from Pokemon Snap boxed, down 8.8%, to Mario Golf loose, up 19.9%. Moon shots: 7 of 10 beat the S&P 500 so far, on average +11.3% against -4.7%."
   },
   {
    "kind": "buy",
    "n": 1,
    "group": "markets",
-   "name": "Bitcoin · score 7",
-   "short": "Fear & Greed 7 · down 30.7% in 30 days · down 47.0% in a year",
-   "text": "The Fear & Greed gauge reads 7, near its floor, and Bitcoin is down 30.7% in 30 days and 47.0% in a year. In the stored history, Bitcoin was higher 30 days later after 54 of 71 days with the gauge at 13 or under."
+   "name": "Bitcoin · score 6",
+   "short": "Fear & Greed 6 · down 30.2% in 30 days · down 46.8% in a year",
+   "text": "Fear & Greed reads 6, Extreme Fear. Bitcoin is down 30.2% in 30 days and 46.8% in a year. Caution: the last Bitcoin buy, from Nov 14, ended its 30 days down 30.2%, and the gauge has sat under 20 for 31 days."
   },
   {
    "kind": "buy",
@@ -42,78 +42,78 @@
    "group": "markets",
    "name": "NVIDIA · score 12",
    "short": "RSI 33 · 36.3% under its 200-day average · near its 1-year low",
-   "text": "NVIDIA closed Friday at $127.53, up 1.6% but down 26.6% in 30 days and 29.5% in a year. RSI is 33, the price sits near the bottom of its one-year range and 36.3% under its 200-day average. Very low stock readings came before above-average 30-day gains in the tests. Oracle's results Monday may move AI chip stocks either way."
+   "text": "RSI 33, 36.3% under its 200-day average, near the bottom of its one-year range, down 26.6% in 30 days. Very low stock readings came before above-average 30-day gains in the tests. Caution: the board's probe of its CEO and its weak financial controls are not settled."
   },
   {
    "kind": "buy",
    "n": 3,
    "group": "collectibles",
-   "name": "Pokémon Snap (N64, boxed) · $80.22",
-   "short": "25.0% under its 12-month average · −19.8% in a month · 0.43 sales a day",
-   "text": "Boxed Pokémon Snap sells for $80.22, 25.0% under its 12-month average, down 19.8% in a month and 15.5% in a year, at about 0.43 sales a day. Games this far under their usual price rose the next month about two times in three."
+   "name": "Pokemon Snap (N64, boxed) · score 0",
+   "short": "25% under its 12-month average · down 19.8% in a month · 0.43 sales a day",
+   "text": "25% under its 12-month average, down 19.8% in a month and 15.5% in a year, at the bottom of its range; 0.43 sales a day. Games this far under their usual price rose the next month about two times in three."
   },
   {
    "kind": "buy",
    "n": 4,
    "group": "collectibles",
-   "name": "Star Fox 64 (N64, boxed) · $117.50",
-   "short": "20.6% under its 12-month average · −25.6% in a month · 0.43 sales a day",
-   "text": "Boxed Star Fox 64 sells for $117.50, 20.6% under its 12-month average and down 25.6% in a month, though still up 11.1% in a year. It sells about 0.43 times a day."
+   "name": "Star Fox 64 (N64, boxed) · score 5",
+   "short": "20.6% under its 12-month average · down 25.6% in a month · 0.43 sales a day",
+   "text": "20.6% under its 12-month average and down 25.6% in a month, though still up 11.1% in a year; 0.43 sales a day."
   },
   {
    "kind": "buy",
    "n": 5,
    "group": "collectibles",
-   "name": "Mario Kart 64 (N64, boxed) · $96.57",
-   "short": "17.6% under its 12-month average · −19.5% in a month · 1 sale a day",
-   "text": "Boxed Mario Kart 64 sells for $96.57, 17.6% under its 12-month average, down 19.5% in a month and 24.9% in a year. It sells about once a day."
+   "name": "Mario Kart 64 (N64, boxed) · score 9",
+   "short": "17.6% under its 12-month average · down 19.5% in a month · 1 sale a day",
+   "text": "17.6% under its 12-month average, down 19.5% in a month and 24.9% in a year; about 1 sale a day, the busiest of the three."
   },
   {
    "kind": "sell",
    "n": 1,
    "group": "collectibles",
-   "name": "Resident Evil (GameCube, loose) · $40.00",
-   "short": "53.7% over its 12-month average · +24.3% in a month · +122.3% in a year",
-   "text": "Loose Resident Evil sells for $40.00, 53.7% over its 12-month average, up 24.3% in a month and 122.3% in a year, at about 0.43 sales a day. Games this far over their usual price fell the next month about two times in three."
+   "name": "Resident Evil (GameCube, loose) · score 100",
+   "short": "53.7% over its 12-month average · up 24.3% in a month · up 122.3% in a year",
+   "text": "53.7% over its 12-month average, up 24.3% in a month and 122.3% in a year, at the top of its range; 0.43 sales a day. Games this far over their usual price fell the next month about two times in three."
   },
   {
    "kind": "sell",
    "n": 2,
    "group": "collectibles",
-   "name": "South Park (N64, boxed) · $102.41",
-   "short": "25.3% over its 12-month average · +24.9% in a month · 0.43 sales a day",
-   "text": "Boxed South Park sells for $102.41, 25.3% over its 12-month average, up 24.9% in a month and 47.4% in a year, at about 0.43 sales a day."
+   "name": "Mario Power Tennis (GameCube, loose) · score 100",
+   "short": "26.4% over its 12-month average · up 27.8% in a month · 0.43 sales a day",
+   "text": "26.4% over its 12-month average, up 27.8% in both the past month and year, at the top of its range; 0.43 sales a day."
   },
   {
    "kind": "sell",
    "n": 3,
    "group": "collectibles",
-   "name": "Zelda Ocarina of Time Master Quest (GameCube, boxed) · $90.99",
-   "short": "24.2% over its 12-month average · +9.0% in a month · 2 sales a day",
-   "text": "Boxed Ocarina of Time Master Quest sells for $90.99, 24.2% over its 12-month average, up 9.0% in a month and 45.7% in a year, at about 2 sales a day."
+   "name": "South Park (N64, boxed) · score 100",
+   "short": "25.3% over its 12-month average · up 24.9% in a month · up 47.4% in a year",
+   "text": "25.3% over its 12-month average, up 24.9% in a month and 47.4% in a year; 0.43 sales a day. It has been on the sell list since Nov 27."
   },
   {
    "kind": "dot",
    "n": 1,
-   "name": "Fear for 30 days straight",
-   "short": "Crypto Fear & Greed has stayed under 20 for 30 days, second-longest since 2023.",
-   "text": "The gauge has read under 20 every day since Nov 14. Only the 32-day run from Feb 1 to Mar 4, 2026 lasted longer; two more days would tie it (checked on the stored daily readings back to 2023).",
+   "name": "One day from the record fear run",
+   "short": "Crypto Fear & Greed has stayed under 20 for 31 days, one short of the record.",
+   "text": "The gauge has read under 20 every day since Nov 14. Only the 32-day run from Feb 1 to Mar 4, 2026 lasted longer; one more day ties it (checked on the stored daily readings back to 2023).",
    "since": "Dec 5, 2026"
   },
   {
    "kind": "dot",
    "n": 2,
    "name": "Extreme fear has come before gains",
-   "short": "Bitcoin rose in 30 days after 54 of 71 past days with Fear & Greed at 13 or under.",
-   "text": "Of 71 days since 2023 with the gauge at 13 or under and a price 30 days later, Bitcoin was higher 30 days on after 54 (checked on the stored history).",
+   "short": "Bitcoin rose in 30 days after 54 of 72 past days with Fear & Greed at 13 or under.",
+   "text": "Of 72 days since 2023 with the gauge at 13 or under and a price 30 days later, Bitcoin was higher 30 days on after 54 (checked on the stored history).",
    "since": "Nov 14, 2026"
   },
   {
    "kind": "dot",
    "n": 3,
    "name": "Bitcoin's weekly slide ends at nine",
-   "short": "Bitcoin's Sunday price rose 4.6% from Dec 6, ending 9 down weeks.",
-   "text": "Each Sunday price from Oct 4 ($86,480) to Dec 6 ($45,773) was lower than the one before; today's $47,881 is the first weekly rise in ten weeks (checked on the stored daily closes).",
+   "short": "Bitcoin's Sunday price rose 4.7% from Dec 6, ending 9 down weeks.",
+   "text": "Each Sunday price from Oct 4 ($86,480) to Dec 6 ($45,773) was lower than the one before; Dec 13's $47,903 was the first weekly rise in ten weeks (checked on the stored daily closes).",
    "since": "Nov 9, 2026"
   },
   {
@@ -274,7 +274,7 @@
    "next": "Earnings Dec 14",
    "text": "Sales up 22%, about 13.5x forward earnings, 65% below its 2025 high",
    "risk": "$169B debt, negative cash flow; fell 9.6% on Dec 4",
-   "more_for": "Trailing revenue is $71.8B, up 21.6%, and net income rose 52%. At $116.10 it trades near 13.5x forward earnings, versus a five-year average near 21x. Management forecasts positive free cash flow in the second half of fiscal 2028 and over $30B in fiscal 2029.",
+   "more_for": "Trailing revenue is $71.8B, up 21.6%, and net income rose 52%. It trades near 13.5x forward earnings, versus a five-year average near 21x. Management forecasts positive free cash flow in the second half of fiscal 2028 and over $30B in fiscal 2029.",
    "more_against": "Total debt including leases reached $169.1B and free cash flow was negative $23.7B in fiscal 2026. S&P cut it to BBB-, one notch above junk, and it is selling $10B of stock and $10B of notes on top of $19.9B of stock sold earlier this year. A report said it dropped a $7B Tencent chip-leasing deal, and the stock fell 6.9% on Nov 5, near its 52-week low of $111.66.",
    "spot_price": 115.19,
    "since": "Nov 6, 2026"
@@ -310,13 +310,19 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-13T16:10:02-05:00",
+   "at": "2026-12-13T20:10:00-05:00",
    "missing": [],
    "mode": "coins",
    "of": 2,
    "read": 2,
    "stale": [],
    "stocks_dated": "2026-12-11"
+  },
+  {
+   "kind": "idea",
+   "n": 0,
+   "short": "Judge the Very low market buys against Bitcoin's own fear runs.",
+   "text": "All three judged market buys lost (average -21.6%), each bought during the long crypto fear run. Idea: hold a market buy until the 14-day RSI turns up from its low, and test that rule on the stored history before using it."
   }
  ]
 }
