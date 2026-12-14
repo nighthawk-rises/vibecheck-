@@ -3,18 +3,18 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Mon, Dec 14 · data as of 8:42 AM ET · stocks at Friday's close"
+   "text": "Mon, Dec 14 · data as of 4:35 PM ET · stocks at Monday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Crypto fear hits 6 as Bitcoin slips 2.1% to $46,889, and the gauge's run under 20 reaches 31 days."
+   "text": "Bitcoin falls 3.1% to $46,436 with crypto fear at 6, and NVIDIA drops 3.1% as senators press to pull its China licenses."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin fell 2.1% overnight to $46,889; Fear & Greed reads 6.",
-   "text": "Bitcoin fell 2.1% overnight to $46,889 and is down 30.2% in 30 days; Solana slipped 0.5% to $57.48. The crypto Fear & Greed gauge reads 6. News last week blamed fears that quantum computers could break crypto, worry about the AI trade and last week's Fed rate hike."
+   "short": "Bitcoin fell 3.1% to $46,436; Fear & Greed reads 6.",
+   "text": "Bitcoin fell 3.1% to $46,436 and is down 30.9% in 30 days; Solana fell 2.2% to $56.53. The crypto Fear & Greed gauge reads 6. NVIDIA fell 3.1% to $123.62 as senators pressed Commerce Secretary Lutnick to revoke its China export licenses; he testifies Thursday. Constellation rose 4.3% and Tesla 3.8%. Oracle reports after the close."
   },
   {
    "kind": "para",
@@ -33,16 +33,16 @@
    "n": 1,
    "group": "markets",
    "name": "Bitcoin · score 6",
-   "short": "Fear & Greed 6 · down 30.2% in 30 days · down 46.8% in a year",
-   "text": "Fear & Greed reads 6, Extreme Fear. Bitcoin is down 30.2% in 30 days and 46.8% in a year. Caution: the last Bitcoin buy, from Nov 14, ended its 30 days down 30.2%, and the gauge has sat under 20 for 31 days."
+   "short": "Fear & Greed 6 · down 30.9% in 30 days · down 47.3% in a year",
+   "text": "Fear & Greed reads 6, Extreme Fear. Bitcoin is down 30.9% in 30 days and 47.3% in a year. Caution: the last Bitcoin buy, from Nov 14, ended its 30 days down 30.9%, and the gauge has sat under 20 for 31 days."
   },
   {
    "kind": "buy",
    "n": 2,
    "group": "markets",
-   "name": "NVIDIA · score 12",
-   "short": "RSI 33 · 36.3% under its 200-day average · near its 1-year low",
-   "text": "RSI 33, 36.3% under its 200-day average, near the bottom of its one-year range, down 26.6% in 30 days. Very low stock readings came before above-average 30-day gains in the tests. Caution: the board's probe of its CEO and its weak financial controls are not settled."
+   "name": "NVIDIA · score 11",
+   "short": "RSI 31 · 38.2% under its 200-day average · at the bottom of its 1-year range",
+   "text": "RSI 31, 38.2% under its 200-day average, at the bottom of its one-year range, down 24.1% in 30 days. Very low stock readings came before above-average 30-day gains in the tests. Caution: the board's probe of its CEO and its weak financial controls are not settled, and senators want its China export licenses revoked."
   },
   {
    "kind": "buy",
@@ -310,13 +310,13 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-13T20:10:00-05:00",
+   "at": "2026-12-14T16:10:20-05:00",
    "missing": [],
-   "mode": "coins",
-   "of": 2,
-   "read": 2,
+   "mode": "full",
+   "of": 13,
+   "read": 13,
    "stale": [],
-   "stocks_dated": "2026-12-11"
+   "stocks_dated": "2026-12-14"
   },
   {
    "kind": "idea",
