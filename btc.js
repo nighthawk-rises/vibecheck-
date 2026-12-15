@@ -378,14 +378,16 @@
       const plotW = W - m.l - m.r;
       const spanDays = (dom[1] - dom[0]) / DAY;
       const pxDay = plotW / spanDays;
-      const mode = C.btc && spanDays <= 400 ? (pxDay >= 2.5 ? 'day' : 'week') : 'line';
+      // Dec 15, 2026, the owner's call: the same orange line on every range. Up to a year, a faint band behind it shows
+      // each day's high and low (only Bitcoin has them), in place of the daily and weekly candles it had before.
+      const mode = C.btc && spanDays <= 400 ? 'band' : 'line';
       const i0 = Math.max(0, bisectT(D.rows, dom[0] - DAY) - 1), i1 = Math.min(D.rows.length, bisectT(D.rows, dom[1] + DAY) + 1);
       const vis = D.rows.slice(i0, i1);
-      const bars = mode === 'day' ? vis.filter((r) => r.o != null) : mode === 'week' ? weekly(vis) : [];
+      const bars = [], hl = mode === 'band' ? vis.filter((r) => r.h > 0 && r.l > 0) : [];
       const wma = C.btc && S.wma ? vis.filter((r) => r.w != null) : [];
       let lo = Infinity, hi = -Infinity;
       for (const r of vis) if (r.t + DAY >= dom[0] && r.t <= dom[1]) { lo = Math.min(lo, r.c); hi = Math.max(hi, r.c); }
-      for (const b of bars) if (b.t + DAY >= dom[0] && b.t <= dom[1]) { lo = Math.min(lo, b.l); hi = Math.max(hi, b.h); }
+      for (const r of hl) if (r.t + DAY >= dom[0] && r.t <= dom[1]) { lo = Math.min(lo, r.l); hi = Math.max(hi, r.h); }
       for (const r of wma) if (r.t + DAY >= dom[0] && r.t <= dom[1]) { lo = Math.min(lo, r.w); hi = Math.max(hi, r.w); }
       if (!(lo < Infinity)) { lo = D.last.c * 0.9; hi = D.last.c * 1.1; }
       const plotTop = m.t, plotBot = H - m.b;
@@ -394,7 +396,7 @@
       else { const pad = Math.max(0.015, (Math.log(hi) - Math.log(lo)) * 0.06); y = d3.scaleLog().domain([lo * Math.exp(-pad), hi * Math.exp(pad)]).range([plotBot, plotTop]); }
       const maxN = Math.max(3, Math.floor((plotBot - plotTop) / 38));
       const yt = !S.log ? y.ticks(Math.min(6, maxN)) : logTicks(y.domain()[0], y.domain()[1], maxN);
-      const what = mode === 'line' ? (C.btc ? 'daily closes' : 'closes') : mode === 'day' ? 'daily candles' : 'weekly candles';
+      const what = mode === 'band' ? 'daily closes, with each day’s high and low shaded' : C.btc ? 'daily closes' : 'closes';
       const svg = svgIn(root.querySelector('.btc-plot'), W, H, (C.btc ? 'Bitcoin' : (MKTS[S.id] || [''])[0]) + ' price, ' + what + ', '
         + fDay(new Date(Math.max(dom[0], C.btc ? MARKET : D.first.t))) + ' to ' + fDay(new Date(Math.min(dom[1], D.last.t))) + (S.log ? ', log scale' : ''));
       const X = (t) => x(t + DAY / 2);
@@ -433,26 +435,18 @@
       const line = d3.line().x((r) => X(r.t)).y((r) => y(r.c));
       const lineRows = vis.filter((r) => r.c > 0);
       const pg = svg.append('g').call(clip);
-      if (mode === 'line') {
+      if (mode === 'band') { // each day's high-to-low range, faint, behind the line
+        pg.append('path').attr('class', 'btc-band')
+          .attr('d', d3.area().defined((r) => r.h > 0 && r.l > 0).x((r) => X(r.t)).y0((r) => y(r.l)).y1((r) => y(r.h))(vis))
+          .attr('fill', 'var(--btc)').attr('fill-opacity', 0.2);
+      }
+      {
         const id = 'btcfill' + Math.random().toString(36).slice(2, 7);
         const gr = svg.append('defs').append('linearGradient').attr('id', id).attr('x1', 0).attr('x2', 0).attr('y1', 0).attr('y2', 1);
-        gr.append('stop').attr('offset', '0%').attr('stop-color', 'var(--btc)').attr('stop-opacity', 0.16);
+        gr.append('stop').attr('offset', '0%').attr('stop-color', 'var(--btc)').attr('stop-opacity', mode === 'band' ? 0.07 : 0.16);
         gr.append('stop').attr('offset', '100%').attr('stop-color', 'var(--btc)').attr('stop-opacity', 0);
         pg.append('path').attr('d', d3.area().x((r) => X(r.t)).y0(plotBot).y1((r) => y(r.c))(lineRows)).attr('fill', 'url(#' + id + ')');
         pg.append('path').attr('d', line(lineRows)).attr('fill', 'none').attr('stroke', 'var(--btc)').attr('stroke-width', small ? 1.6 : 1.8).attr('stroke-linejoin', 'round');
-      } else {
-        pg.append('path').attr('d', line(lineRows)).attr('fill', 'none').attr('stroke', 'var(--color-fg)').attr('stroke-opacity', 0.28).attr('stroke-width', 1);
-        const w = Math.max(1, Math.min(16, (mode === 'day' ? pxDay : pxDay * 7) * 0.68));
-        const cx = (b) => (mode === 'day' ? X(b.t) : x(b.t + 3.5 * DAY));
-        const g = pg.append('g');
-        g.selectAll('line').data(bars).join('line').attr('x1', cx).attr('x2', cx).attr('y1', (b) => y(b.h)).attr('y2', (b) => y(b.l))
-          .attr('stroke', (b) => (b.k >= b.o ? 'var(--btc-up)' : 'var(--btc-down)')).attr('stroke-width', 1);
-        g.selectAll('rect').data(bars).join('rect').attr('x', (b) => cx(b) - w / 2).attr('width', w)
-          .attr('y', (b) => y(Math.max(b.o, b.k))).attr('height', (b) => Math.max(1, Math.abs(y(b.o) - y(b.k))))
-          .attr('fill', (b) => (b.k >= b.o ? 'var(--btc-up)' : 'var(--btc-down)'));
-        // a newest price that is not a full day yet: a dot on the line
-        const z = D.last;
-        if (z.o == null && z.t >= dom[0] && z.t <= dom[1]) pg.append('circle').attr('cx', X(z.t)).attr('cy', y(z.c)).attr('r', 3).attr('fill', 'var(--btc)');
       }
       // events
       const marks = [];
@@ -521,8 +515,8 @@
       cross.append('circle').attr('r', 4.5);
       V = { kind: 'price', svg, x, y, X, dom, mode, vis, bars, marks, cross, meas, W, H, m, plotTop, plotBot, D, plotW };
       const how = coarse() ? 'Touch for a day’s price; two fingers measure between two days.' : 'Point for a day’s price; drag to measure between two days.';
-      const W1 = mode === 'line' ? (C.btc ? 'Daily closes' : D.daily && dom[0] < D.daily.t ? 'Month-end closes to Sep 2023, then daily' : 'Daily closes')
-        : mode === 'day' ? 'Daily candles' : 'Weekly candles';
+      const W1 = mode === 'band' ? 'Daily closes; the shading shows each day’s high and low'
+        : C.btc ? 'Daily closes' : D.daily && dom[0] < D.daily.t ? 'Month-end closes to Sep 2023, then daily' : 'Daily closes';
       const capText = W1 + (S.log ? ', log scale' : '') + '. ' + how
         + (D.last.src === 'run' ? ' Last point: latest run price.' : D.last.src === 'live' ? ' Last point: the price watch’s latest price.' : '');
       const capEl = root.querySelector('.btc-cap');
@@ -865,7 +859,7 @@
       a.textContent = row.src === 'month' ? 'Month-end close · ' + fMon(new Date(row.t)) : row.src === 'live' ? lastLabel(row) : fDow(new Date(row.t)) + (row.src === 'run' ? ' · run price' : '');
       setB(b, money(row.c), row.chg != null ? pct(row.chg) + (row.src === 'month' ? ' that month' : row.src === 'live' ? ' today' : ' that day') : null, row.chg >= 0 ? 'btc-up' : 'btc-down');
       if (mark) c.replaceChildren(mk('b', null, mark.e.t), ' · ' + (mark.e.x || ''));
-      else if (V.mode === 'day' && row.o != null) c.textContent = pre + 'Open ' + money(row.o) + ' · High ' + money(row.h) + ' · Low ' + money(row.l) + ' · Close ' + money(row.k);
+      else if (V.mode === 'band' && row.h > 0 && row.l > 0) c.textContent = pre + 'High ' + money(row.h) + ' · Low ' + money(row.l) + (row.o != null ? ' · Open ' + money(row.o) : '');
       else c.textContent = pre + (row === D.last ? (row.src === 'run' ? 'The latest run price' : row.src === 'live' ? 'The price watch’s latest price' : 'The latest close') : nowVs(row.c, D.last.c));
     };
 
