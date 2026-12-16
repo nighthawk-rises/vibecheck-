@@ -3,18 +3,18 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Wed, Dec 16 · data as of 8:41 AM ET · stocks at Tuesday's close"
+   "text": "Wed, Dec 16 · data as of 4:36 PM ET · stocks at Wednesday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Bitcoin fell to $43,732, its lowest since Dec 5, as money left its funds and traders bet on a January Fed rate rise."
+   "text": "Chip stocks led a rally: the S&P 500 fund rose 1.1% while Bitcoin fell 2.8% to $43,953."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin down 3.3% to $43,732; funds lost $250.8M on Tuesday.",
-   "text": "Bitcoin is down 3.3% since yesterday to $43,732. Investors pulled $250.8 million from US Bitcoin funds on Tuesday, the fourth straight day out. The dollar is near a 21-month high, and traders put the odds of a January Fed rate rise above 80%."
+   "short": "S&P 500 fund up 1.1%; Bitcoin down 2.8% to $43,953.",
+   "text": "Chip stocks led a rally. NVIDIA rose 3.4% to $123.28, and the S&P 500 fund (VOO) rose 1.1% to $639.83. Bitcoin fell 2.8% to $43,953. Coinbase lost 4.1% to $86.57, its lowest since Nov 2023."
   },
   {
    "kind": "para",
@@ -33,16 +33,16 @@
    "n": 1,
    "group": "markets",
    "name": "Bitcoin · score 6",
-   "short": "Fear & Greed 6 · down 32.3% in 30 days · down 50.2% in a year",
-   "text": "Fear & Greed reads 6, Extreme Fear. Bitcoin is down 32.3% in 30 days and 50.2% in a year. Caution: the Bitcoin buy from Nov 14 lost 30.9% in its 30 days, and money is still leaving the Bitcoin funds."
+   "short": "Fear & Greed 6 · down 32.0% in 30 days · down 50.0% in a year",
+   "text": "Fear & Greed reads 6, Extreme Fear. Bitcoin is down 32.0% in 30 days and 50.0% in a year. Caution: the Bitcoin buy from Nov 14 lost 30.9% in its 30 days and is down 34.6% now."
   },
   {
    "kind": "buy",
    "n": 2,
    "group": "markets",
-   "name": "NVIDIA · score 10",
-   "short": "RSI 30 · 40.3% under its 200-day average · at the bottom of its 1-year range",
-   "text": "RSI 30, 40.3% under its 200-day average, at the bottom of its one-year range, down 26.8% in 30 days. Very low stock readings came before above-average 30-day gains in the tests. Caution: it has paused some AI chip shipments to China, its CEO is under scrutiny, and the Commerce Secretary testifies in the Senate on Thursday. The buy from Dec 8 is down 8.9%."
+   "name": "Coinbase · score 11",
+   "short": "RSI 32 · 48.1% under its 200-day average · at the bottom of its 1-year range",
+   "text": "RSI 32, 48.1% under its 200-day average, at the bottom of its one-year range, down 27.8% in 30 days and 65.7% in a year. Very low stock readings came before above-average 30-day gains in the tests. Caution: it fell 4.1% today as Bitcoin fell. Its Nov 6 buy lost 33.3% in 30 days, and its Nov 24 buy is down 20.4%."
   },
   {
    "kind": "buy",
@@ -320,13 +320,13 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-15T20:10:23-05:00",
+   "at": "2026-12-16T16:12:00-05:00",
    "missing": [],
-   "mode": "coins",
-   "of": 2,
-   "read": 2,
+   "mode": "full",
+   "of": 13,
+   "read": 13,
    "stale": [],
-   "stocks_dated": "2026-12-15"
+   "stocks_dated": "2026-12-16"
   },
   {
    "kind": "idea",
