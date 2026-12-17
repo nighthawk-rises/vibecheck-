@@ -22,7 +22,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 2.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -46,7 +46,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 9.8
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -70,7 +70,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 4.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -94,7 +94,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -118,7 +118,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -142,7 +142,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -0.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -166,7 +166,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 3.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -190,7 +190,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -8.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -214,7 +214,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -9.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -238,7 +238,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 10.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -310,7 +310,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -0.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -334,7 +334,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 10.8
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -358,7 +358,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -0.2
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -382,7 +382,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -1.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -406,7 +406,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 2.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -430,7 +430,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -1.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -478,7 +478,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -502,7 +502,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 6.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -526,7 +526,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 3.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -550,7 +550,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 2.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -574,7 +574,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -9.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -598,7 +598,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -2.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -622,7 +622,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 10.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -646,7 +646,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -0.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -670,7 +670,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -694,7 +694,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -718,7 +718,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 8.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -742,7 +742,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -0.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -766,7 +766,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -8.3
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -778,19 +778,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/diddy-kong-racing",
-   "price": 29.23,
+   "price": 27.88,
    "multiple": null,
-   "mom1": -7.1,
-   "chg1y": 5.3,
-   "stretch": 0.7,
-   "range": 60,
+   "mom1": -11.4,
+   "chg1y": 0.5,
+   "stretch": -4.0,
+   "range": 27,
    "trend": null,
    "per_day": 3.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -4.6
   },
   {
    "market": "retro",
@@ -802,19 +802,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/diddy-kong-racing",
-   "price": 104.99,
+   "price": 99.99,
    "multiple": null,
-   "mom1": 0.7,
-   "chg1y": -2.6,
-   "stretch": 4.1,
-   "range": 82,
+   "mom1": -4.1,
+   "chg1y": -7.2,
+   "stretch": -0.9,
+   "range": 54,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -4.8
   },
   {
    "market": "retro",
@@ -838,7 +838,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -3.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -862,7 +862,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -886,7 +886,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -2.2
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -910,7 +910,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 2.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -934,7 +934,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -0.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -958,7 +958,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.3
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1006,7 +1006,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 7.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1030,7 +1030,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -2.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1090,19 +1090,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/yoshi%27s-story",
-   "price": 100.0,
+   "price": 102.6,
    "multiple": null,
-   "mom1": -4.6,
-   "chg1y": -8.6,
-   "stretch": -9.8,
-   "range": 9,
+   "mom1": -2.2,
+   "chg1y": -6.2,
+   "stretch": -7.5,
+   "range": 19,
    "trend": null,
    "per_day": 0.43,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 2.6
   },
   {
    "market": "retro",
@@ -1126,7 +1126,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -13.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1150,7 +1150,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -0.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1270,7 +1270,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1342,7 +1342,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1414,7 +1414,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1450,19 +1450,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/castlevania-legacy-of-darkness",
-   "price": 160.0,
+   "price": 140.77,
    "multiple": null,
-   "mom1": -3.0,
-   "chg1y": -3.7,
-   "stretch": -2.2,
-   "range": 30,
+   "mom1": -14.7,
+   "chg1y": -15.3,
+   "stretch": -14.0,
+   "range": 0,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -12.0
   },
   {
    "market": "retro",
@@ -1474,11 +1474,11 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/castlevania-legacy-of-darkness",
-   "price": 399.81,
+   "price": 399.99,
    "multiple": null,
-   "mom1": -1.1,
-   "chg1y": -0.0,
-   "stretch": 0.0,
+   "mom1": -1.0,
+   "chg1y": 0.0,
+   "stretch": 0.1,
    "range": 44,
    "trend": null,
    "per_day": 0.14,
@@ -1510,7 +1510,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -3.2
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1582,7 +1582,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1678,7 +1678,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -3.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1738,19 +1738,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/spiderman",
-   "price": 41.99,
+   "price": 41.47,
    "multiple": null,
-   "mom1": 5.0,
-   "chg1y": 31.2,
-   "stretch": 9.4,
-   "range": 77,
+   "mom1": 3.7,
+   "chg1y": 29.6,
+   "stretch": 8.0,
+   "range": 73,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -1.2
   },
   {
    "market": "retro",
@@ -1762,19 +1762,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/spiderman",
-   "price": 119.95,
+   "price": 131.57,
    "multiple": null,
-   "mom1": 0.0,
-   "chg1y": 33.3,
-   "stretch": 12.9,
-   "range": 68,
+   "mom1": 9.7,
+   "chg1y": 46.2,
+   "stretch": 23.8,
+   "range": 95,
    "trend": null,
    "per_day": 0.14,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 9.7
   },
   {
    "market": "retro",
@@ -1786,19 +1786,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/mario-tennis",
-   "price": 27.95,
+   "price": 28.97,
    "multiple": null,
-   "mom1": -3.6,
-   "chg1y": 3.7,
-   "stretch": -1.9,
-   "range": 56,
+   "mom1": -0.1,
+   "chg1y": 7.5,
+   "stretch": 1.7,
+   "range": 75,
    "trend": null,
    "per_day": 2.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 3.6
   },
   {
    "market": "retro",
@@ -1894,7 +1894,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 10.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -1990,7 +1990,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 5.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2014,7 +2014,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2026,19 +2026,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/mystical-ninja-starring-goemon",
-   "price": 96.01,
+   "price": 97.45,
    "multiple": null,
-   "mom1": -10.3,
-   "chg1y": -13.3,
-   "stretch": -16.9,
-   "range": 11,
+   "mom1": -8.9,
+   "chg1y": -12.0,
+   "stretch": -15.7,
+   "range": 15,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 1.5
   },
   {
    "market": "retro",
@@ -2050,19 +2050,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/mystical-ninja-starring-goemon",
-   "price": 389.19,
+   "price": 350.0,
    "multiple": null,
-   "mom1": 11.2,
-   "chg1y": 31.7,
-   "stretch": 11.3,
-   "range": 100,
+   "mom1": 0.0,
+   "chg1y": 18.4,
+   "stretch": 0.1,
+   "range": 58,
    "trend": null,
    "per_day": 0.14,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -10.1
   },
   {
    "market": "retro",
@@ -2134,7 +2134,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -3.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2158,7 +2158,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2218,19 +2218,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/hey-you-pikachu",
-   "price": 12.34,
+   "price": 10.99,
    "multiple": null,
-   "mom1": 2.9,
-   "chg1y": 20.0,
-   "stretch": 1.0,
-   "range": 44,
+   "mom1": -8.3,
+   "chg1y": 6.9,
+   "stretch": -10.1,
+   "range": 18,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -10.9
   },
   {
    "market": "retro",
@@ -2242,19 +2242,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/hey-you-pikachu",
-   "price": 150.56,
+   "price": 149.99,
    "multiple": null,
-   "mom1": -5.3,
-   "chg1y": 9.1,
-   "stretch": 2.1,
-   "range": 47,
+   "mom1": -5.7,
+   "chg1y": 8.7,
+   "stretch": 1.7,
+   "range": 45,
    "trend": null,
    "per_day": 0.29,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -0.4
   },
   {
    "market": "retro",
@@ -2278,7 +2278,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 6.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2302,7 +2302,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 4.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2314,9 +2314,9 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/bomberman-64",
-   "price": 30.0,
+   "price": 29.99,
    "multiple": null,
-   "mom1": 0.1,
+   "mom1": 0.0,
    "chg1y": 20.0,
    "stretch": -1.4,
    "range": 56,
@@ -2326,7 +2326,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -0.0
   },
   {
    "market": "retro",
@@ -2410,19 +2410,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/mario-golf",
-   "price": 35.98,
+   "price": 37.26,
    "multiple": null,
-   "mom1": -2.8,
-   "chg1y": -0.9,
-   "stretch": -0.9,
-   "range": 29,
+   "mom1": 0.7,
+   "chg1y": 2.6,
+   "stretch": 2.6,
+   "range": 41,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 3.6
   },
   {
    "market": "retro",
@@ -2434,19 +2434,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/mario-golf",
-   "price": 81.4,
+   "price": 87.31,
    "multiple": null,
-   "mom1": -24.3,
-   "chg1y": 0.7,
-   "stretch": -12.8,
-   "range": 2,
+   "mom1": -18.8,
+   "chg1y": 8.0,
+   "stretch": -6.5,
+   "range": 26,
    "trend": null,
    "per_day": 0.29,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 7.3
   },
   {
    "market": "retro",
@@ -2470,7 +2470,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -4.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2494,7 +2494,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 5.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2506,19 +2506,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/killer-instinct-gold",
-   "price": 32.38,
+   "price": 32.22,
    "multiple": null,
-   "mom1": -0.3,
-   "chg1y": 0.6,
-   "stretch": 1.0,
-   "range": 66,
+   "mom1": -0.8,
+   "chg1y": 0.1,
+   "stretch": 0.5,
+   "range": 64,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -0.5
   },
   {
    "market": "retro",
@@ -2530,19 +2530,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/killer-instinct-gold",
-   "price": 119.94,
+   "price": 115.38,
    "multiple": null,
-   "mom1": -3.8,
-   "chg1y": 14.5,
-   "stretch": 5.6,
-   "range": 82,
+   "mom1": -7.5,
+   "chg1y": 10.2,
+   "stretch": 1.5,
+   "range": 66,
    "trend": null,
    "per_day": 0.14,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -3.8
   },
   {
    "market": "retro",
@@ -2602,19 +2602,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/007-world-is-not-enough",
-   "price": 21.5,
+   "price": 19.94,
    "multiple": null,
-   "mom1": 19.5,
-   "chg1y": 3.7,
-   "stretch": 14.1,
-   "range": 100,
+   "mom1": 10.8,
+   "chg1y": -3.9,
+   "stretch": 5.9,
+   "range": 80,
    "trend": null,
    "per_day": 2.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -7.3
   },
   {
    "market": "retro",
@@ -2662,7 +2662,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 2.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2710,7 +2710,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2734,7 +2734,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 2.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2746,19 +2746,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/f-zero-x",
-   "price": 39.99,
+   "price": 38.82,
    "multiple": null,
-   "mom1": -3.4,
-   "chg1y": -2.4,
-   "stretch": 0.7,
-   "range": 74,
+   "mom1": -6.2,
+   "chg1y": -5.2,
+   "stretch": -2.2,
+   "range": 57,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -2.9
   },
   {
    "market": "retro",
@@ -2770,19 +2770,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/f-zero-x",
-   "price": 149.0,
+   "price": 124.42,
    "multiple": null,
-   "mom1": 10.4,
-   "chg1y": 29.6,
-   "stretch": 1.1,
-   "range": 59,
+   "mom1": -7.8,
+   "chg1y": 8.2,
+   "stretch": -15.6,
+   "range": 16,
    "trend": null,
    "per_day": 0.29,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -16.5
   },
   {
    "market": "retro",
@@ -2794,19 +2794,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/1080-snowboarding",
-   "price": 17.99,
+   "price": 17.11,
    "multiple": null,
-   "mom1": 28.5,
-   "chg1y": 26.3,
-   "stretch": 16.4,
-   "range": 86,
+   "mom1": 22.2,
+   "chg1y": 20.2,
+   "stretch": 10.7,
+   "range": 67,
    "trend": null,
    "per_day": 2.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -4.9
   },
   {
    "market": "retro",
@@ -2818,19 +2818,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/1080-snowboarding",
-   "price": 51.24,
+   "price": 55.5,
    "multiple": null,
-   "mom1": -17.1,
-   "chg1y": 17.8,
-   "stretch": -2.5,
-   "range": 45,
+   "mom1": -10.2,
+   "chg1y": 27.6,
+   "stretch": 5.6,
+   "range": 70,
    "trend": null,
    "per_day": 0.29,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 8.3
   },
   {
    "market": "retro",
@@ -2890,19 +2890,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/clay-fighter-63-13",
-   "price": 30.0,
+   "price": 30.88,
    "multiple": null,
-   "mom1": -10.3,
-   "chg1y": -7.6,
-   "stretch": -3.8,
-   "range": 4,
+   "mom1": -7.7,
+   "chg1y": -4.9,
+   "stretch": -1.0,
+   "range": 22,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 2.9
   },
   {
    "market": "retro",
@@ -2950,7 +2950,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 5.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -2974,7 +2974,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3034,19 +3034,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/goemon%27s-great-adventure",
-   "price": 157.23,
+   "price": 150.0,
    "multiple": null,
-   "mom1": 4.8,
-   "chg1y": 20.9,
-   "stretch": 5.8,
-   "range": 88,
+   "mom1": 0.0,
+   "chg1y": 15.4,
+   "stretch": 0.9,
+   "range": 64,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -4.6
   },
   {
    "market": "retro",
@@ -3058,19 +3058,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/goemon%27s-great-adventure",
-   "price": 413.92,
+   "price": 403.22,
    "multiple": null,
-   "mom1": -4.7,
-   "chg1y": 21.7,
-   "stretch": 1.7,
-   "range": 59,
+   "mom1": -7.2,
+   "chg1y": 18.6,
+   "stretch": -0.9,
+   "range": 51,
    "trend": null,
    "per_day": 0.07,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -2.6
   },
   {
    "market": "retro",
@@ -3142,7 +3142,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -4.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3166,7 +3166,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -13.2
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3202,19 +3202,19 @@
    "platform": "N64",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/nintendo-64/pilotwings-64",
-   "price": 78.75,
+   "price": 73.24,
    "multiple": null,
-   "mom1": 10.6,
-   "chg1y": 43.2,
-   "stretch": 29.1,
-   "range": 100,
+   "mom1": 2.8,
+   "chg1y": 33.2,
+   "stretch": 20.1,
+   "range": 89,
    "trend": null,
    "per_day": 0.29,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -7.0
   },
   {
    "market": "retro",
@@ -3238,7 +3238,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -5.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3262,7 +3262,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -13.3
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3334,7 +3334,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 3.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3358,7 +3358,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -2.2
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3382,7 +3382,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 4.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3430,7 +3430,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 3.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3478,7 +3478,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3502,7 +3502,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.3
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3526,7 +3526,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 2.3
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3550,7 +3550,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -4.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3574,7 +3574,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3598,7 +3598,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 11.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3622,7 +3622,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -5.8
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3646,7 +3646,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.2
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3658,19 +3658,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/luigi's-mansion",
-   "price": 49.72,
+   "price": 51.99,
    "multiple": null,
-   "mom1": -0.5,
-   "chg1y": -0.6,
-   "stretch": 4.9,
-   "range": 61,
+   "mom1": 4.0,
+   "chg1y": 4.0,
+   "stretch": 9.7,
+   "range": 87,
    "trend": null,
    "per_day": 2.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 4.6
   },
   {
    "market": "retro",
@@ -3682,11 +3682,11 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/luigi's-mansion",
-   "price": 67.0,
+   "price": 71.79,
    "multiple": null,
-   "mom1": 11.7,
-   "chg1y": 4.8,
-   "stretch": 8.3,
+   "mom1": 19.7,
+   "chg1y": 12.2,
+   "stretch": 16.0,
    "range": 100,
    "trend": null,
    "per_day": 4.0,
@@ -3694,7 +3694,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 7.1
   },
   {
    "market": "retro",
@@ -3718,7 +3718,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 9.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3742,7 +3742,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 4.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3766,7 +3766,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 5.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3790,7 +3790,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 5.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3814,7 +3814,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -1.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3838,7 +3838,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -1.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3862,7 +3862,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 8.8
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3886,7 +3886,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 5.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3910,7 +3910,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -5.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3982,7 +3982,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -7.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -3994,19 +3994,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/eternal-darkness",
-   "price": 72.99,
+   "price": 78.19,
    "multiple": null,
-   "mom1": -5.2,
-   "chg1y": 4.3,
-   "stretch": -4.1,
-   "range": 20,
+   "mom1": 1.5,
+   "chg1y": 11.7,
+   "stretch": 2.7,
+   "range": 53,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 7.1
   },
   {
    "market": "retro",
@@ -4018,19 +4018,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/eternal-darkness",
-   "price": 119.0,
+   "price": 119.99,
    "multiple": null,
-   "mom1": -6.7,
-   "chg1y": 32.2,
-   "stretch": 7.9,
-   "range": 88,
+   "mom1": -5.9,
+   "chg1y": 33.3,
+   "stretch": 8.8,
+   "range": 91,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 0.8
   },
   {
    "market": "retro",
@@ -4078,7 +4078,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 8.2
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4090,19 +4090,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/mario-party-7",
-   "price": 40.5,
+   "price": 40.0,
    "multiple": null,
-   "mom1": 8.2,
-   "chg1y": 6.6,
-   "stretch": 4.6,
-   "range": 100,
+   "mom1": 6.9,
+   "chg1y": 5.3,
+   "stretch": 3.3,
+   "range": 98,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -1.2
   },
   {
    "market": "retro",
@@ -4114,19 +4114,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/mario-party-7",
-   "price": 55.0,
+   "price": 59.99,
    "multiple": null,
-   "mom1": 5.0,
-   "chg1y": 2.0,
-   "stretch": 0.8,
-   "range": 63,
+   "mom1": 14.5,
+   "chg1y": 11.3,
+   "stretch": 10.0,
+   "range": 100,
    "trend": null,
    "per_day": 2.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 9.1
   },
   {
    "market": "retro",
@@ -4222,7 +4222,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 4.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4246,7 +4246,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4282,19 +4282,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/resident-evil-zero",
-   "price": 19.47,
+   "price": 20.19,
    "multiple": null,
-   "mom1": -7.2,
-   "chg1y": 30.8,
-   "stretch": 1.5,
-   "range": 36,
+   "mom1": -3.8,
+   "chg1y": 35.7,
+   "stretch": 5.2,
+   "range": 42,
    "trend": null,
    "per_day": 0.29,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 3.7
   },
   {
    "market": "retro",
@@ -4342,7 +4342,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -2.8
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4366,7 +4366,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 6.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4390,7 +4390,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -0.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4414,7 +4414,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 3.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4438,7 +4438,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -4.2
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4462,7 +4462,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 4.3
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4498,19 +4498,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/resident-evil-3-nemesis",
-   "price": 145.99,
+   "price": 151.58,
    "multiple": null,
-   "mom1": -2.7,
-   "chg1y": 39.0,
-   "stretch": -2.0,
-   "range": 56,
+   "mom1": 1.1,
+   "chg1y": 44.4,
+   "stretch": 1.8,
+   "range": 64,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 3.8
   },
   {
    "market": "retro",
@@ -4534,7 +4534,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.8
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4558,7 +4558,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -1.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4582,7 +4582,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -4.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4606,7 +4606,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 9.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4630,7 +4630,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -6.3
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4654,7 +4654,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -3.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4690,11 +4690,11 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/resident-evil-2",
-   "price": 149.97,
+   "price": 149.99,
    "multiple": null,
    "mom1": -0.0,
-   "chg1y": 25.2,
-   "stretch": -1.3,
+   "chg1y": 25.3,
+   "stretch": -1.2,
    "range": 57,
    "trend": null,
    "per_day": 1.0,
@@ -4798,7 +4798,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -1.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4822,7 +4822,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 1.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4846,7 +4846,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -2.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -4858,19 +4858,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/metal-gear-solid-twin-snakes",
-   "price": 79.19,
+   "price": 80.27,
    "multiple": null,
-   "mom1": 3.5,
-   "chg1y": 8.6,
-   "stretch": 7.0,
-   "range": 92,
+   "mom1": 4.9,
+   "chg1y": 10.0,
+   "stretch": 8.4,
+   "range": 99,
    "trend": null,
    "per_day": 0.29,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 1.4
   },
   {
    "market": "retro",
@@ -5014,7 +5014,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -2.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5038,7 +5038,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 8.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5086,7 +5086,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -1.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5158,7 +5158,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 3.3
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5182,7 +5182,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -3.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5194,19 +5194,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/soul-calibur-ii",
-   "price": 19.58,
+   "price": 19.39,
    "multiple": null,
-   "mom1": 7.4,
-   "chg1y": -8.8,
-   "stretch": 3.5,
-   "range": 71,
+   "mom1": 6.4,
+   "chg1y": -9.7,
+   "stretch": 2.5,
+   "range": 68,
    "trend": null,
    "per_day": 0.43,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -1.0
   },
   {
    "market": "retro",
@@ -5278,7 +5278,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5350,7 +5350,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 19.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5374,7 +5374,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5398,7 +5398,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -0.8
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5422,7 +5422,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 11.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5470,7 +5470,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 3.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5506,11 +5506,11 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/mario-golf-toadstool-tour",
-   "price": 25.35,
+   "price": 27.0,
    "multiple": null,
-   "mom1": -8.0,
-   "chg1y": -7.2,
-   "stretch": -11.9,
+   "mom1": -2.0,
+   "chg1y": -1.1,
+   "stretch": -6.1,
    "range": 0,
    "trend": null,
    "per_day": 1.0,
@@ -5518,7 +5518,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 6.5
   },
   {
    "market": "retro",
@@ -5554,11 +5554,11 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/sonic-heroes",
-   "price": 39.47,
+   "price": 41.51,
    "multiple": null,
-   "mom1": 26.8,
-   "chg1y": 2.8,
-   "stretch": 10.7,
+   "mom1": 33.3,
+   "chg1y": 8.2,
+   "stretch": 16.4,
    "range": 100,
    "trend": null,
    "per_day": 2.0,
@@ -5566,7 +5566,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 5.2
   },
   {
    "market": "retro",
@@ -5590,7 +5590,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 7.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5614,7 +5614,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.3
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5626,19 +5626,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/sonic-mega-collection",
-   "price": 11.0,
+   "price": 10.69,
    "multiple": null,
-   "mom1": -15.3,
-   "chg1y": -8.3,
-   "stretch": -8.5,
-   "range": 16,
+   "mom1": -17.7,
+   "chg1y": -10.8,
+   "stretch": -11.1,
+   "range": 8,
    "trend": null,
    "per_day": 0.43,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -2.8
   },
   {
    "market": "retro",
@@ -5650,19 +5650,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/sonic-mega-collection",
-   "price": 15.3,
+   "price": 15.0,
    "multiple": null,
-   "mom1": 2.1,
-   "chg1y": -4.9,
-   "stretch": -1.8,
-   "range": 31,
+   "mom1": 0.1,
+   "chg1y": -6.7,
+   "stretch": -3.8,
+   "range": 24,
    "trend": null,
    "per_day": 2.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -2.0
   },
   {
    "market": "retro",
@@ -5686,7 +5686,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 6.2
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5710,7 +5710,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -6.6
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5734,7 +5734,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -1.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5758,7 +5758,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -2.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5782,7 +5782,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -9.8
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5806,7 +5806,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 2.8
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5842,19 +5842,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/godzilla-destroy-all-monsters-melee",
-   "price": 49.36,
+   "price": 46.07,
    "multiple": null,
-   "mom1": 2.0,
-   "chg1y": 8.5,
-   "stretch": 2.6,
-   "range": 53,
+   "mom1": -4.8,
+   "chg1y": 1.3,
+   "stretch": -4.2,
+   "range": 31,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -6.7
   },
   {
    "market": "retro",
@@ -5902,7 +5902,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 5.0
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5938,19 +5938,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/gauntlet-dark-legacy",
-   "price": 139.27,
+   "price": 142.99,
    "multiple": null,
-   "mom1": 2.6,
-   "chg1y": 16.3,
-   "stretch": 6.5,
-   "range": 74,
+   "mom1": 5.4,
+   "chg1y": 19.4,
+   "stretch": 9.4,
+   "range": 83,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 2.7
   },
   {
    "market": "retro",
@@ -5974,7 +5974,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -2.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -5998,7 +5998,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 4.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6070,7 +6070,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6094,7 +6094,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 4.8
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6118,7 +6118,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 5.7
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6142,7 +6142,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -1.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6190,7 +6190,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 13.4
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6214,7 +6214,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.2
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6274,19 +6274,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/billy-hatcher-and-the-giant-egg",
-   "price": 84.95,
+   "price": 89.99,
    "multiple": null,
-   "mom1": 1.7,
-   "chg1y": 6.2,
-   "stretch": -5.4,
-   "range": 29,
+   "mom1": 7.8,
+   "chg1y": 12.5,
+   "stretch": 0.2,
+   "range": 48,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": 5.9
   },
   {
    "market": "retro",
@@ -6322,19 +6322,19 @@
    "platform": "GameCube",
    "launch_price": null,
    "url": "https://www.pricecharting.com/game/gamecube/gotcha-force",
-   "price": 520.88,
+   "price": 499.99,
    "multiple": null,
-   "mom1": 0.2,
-   "chg1y": 26.4,
-   "stretch": 13.8,
-   "range": 96,
+   "mom1": -3.8,
+   "chg1y": 21.3,
+   "stretch": 9.3,
+   "range": 79,
    "trend": null,
    "per_day": 0.14,
    "n7": null,
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.0
+   "chg1d": -4.0
   },
   {
    "market": "retro",
@@ -6358,7 +6358,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -1.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6382,7 +6382,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 2.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6406,7 +6406,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 7.1
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6430,7 +6430,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": -8.9
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6478,7 +6478,7 @@
    "age_m": null,
    "stale": false,
    "price_type": "console price list",
-   "chg1d": 0.5
+   "chg1d": 0.0
   },
   {
    "market": "retro",
@@ -6598,7 +6598,7 @@
    "age_m": 76.2,
    "stale": false,
    "price_type": null,
-   "chg1d": 2.2
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -6610,19 +6610,19 @@
    "platform": null,
    "launch_price": 49.99,
    "url": "https://www.pricecharting.com/game/pokemon-champion%27s-path/elite-trainer-box",
-   "price": 183.73,
-   "multiple": 3.68,
-   "mom1": 11.2,
-   "chg1y": 29.5,
-   "stretch": 10.6,
-   "range": 92,
+   "price": 182.75,
+   "multiple": 3.66,
+   "mom1": 10.6,
+   "chg1y": 28.8,
+   "stretch": 10.0,
+   "range": 90,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": 74.8,
    "stale": false,
    "price_type": null,
-   "chg1d": 0.0
+   "chg1d": -0.5
   },
   {
    "market": "pokemon",
@@ -6634,11 +6634,11 @@
    "platform": null,
    "launch_price": 143.64,
    "url": "https://www.pricecharting.com/game/pokemon-vivid-voltage/booster-box",
-   "price": 308.13,
+   "price": 308.32,
    "multiple": 2.15,
    "mom1": 4.0,
-   "chg1y": 31.8,
-   "stretch": 7.4,
+   "chg1y": 31.9,
+   "stretch": 7.5,
    "range": 92,
    "trend": null,
    "per_day": 1.0,
@@ -6646,7 +6646,7 @@
    "age_m": 73.2,
    "stale": false,
    "price_type": null,
-   "chg1d": 0.0
+   "chg1d": 0.1
   },
   {
    "market": "pokemon",
@@ -6667,10 +6667,10 @@
    "trend": null,
    "per_day": 1.0,
    "n7": null,
-   "age_m": 69.9,
+   "age_m": 70.0,
    "stale": false,
    "price_type": null,
-   "chg1d": 6.4
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -6694,7 +6694,7 @@
    "age_m": 69.0,
    "stale": false,
    "price_type": null,
-   "chg1d": -2.0
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -6706,19 +6706,19 @@
    "platform": null,
    "launch_price": 143.64,
    "url": "https://www.pricecharting.com/game/pokemon-chilling-reign/booster-box",
-   "price": 430.0,
-   "multiple": 2.99,
-   "mom1": -1.8,
-   "chg1y": -8.4,
-   "stretch": -7.4,
-   "range": 0,
+   "price": 437.55,
+   "multiple": 3.05,
+   "mom1": -0.1,
+   "chg1y": -6.8,
+   "stretch": -5.7,
+   "range": 3,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
-   "age_m": 66.0,
+   "age_m": 66.1,
    "stale": false,
    "price_type": null,
-   "chg1d": 0.0
+   "chg1d": 1.8
   },
   {
    "market": "pokemon",
@@ -6739,10 +6739,10 @@
    "trend": null,
    "per_day": 1.0,
    "n7": null,
-   "age_m": 63.7,
+   "age_m": 63.8,
    "stale": false,
    "price_type": null,
-   "chg1d": 4.9
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -6754,11 +6754,19 @@
    "platform": null,
    "launch_price": 49.99,
    "url": "https://www.pricecharting.com/game/pokemon-celebrations/elite-trainer-box",
-   "price": 284.14,
-   "multiple": 5.68,
-   "stale": true,
-   "last_seen": "2026-12-14",
-   "price_type": " (last seen 2026-12-14)"
+   "price": 291.0,
+   "multiple": 5.82,
+   "mom1": -3.8,
+   "chg1y": 25.2,
+   "stretch": -4.7,
+   "range": 59,
+   "trend": null,
+   "per_day": 1.0,
+   "n7": null,
+   "age_m": 62.4,
+   "stale": false,
+   "price_type": null,
+   "chg1d": 2.4
   },
   {
    "market": "pokemon",
@@ -6782,7 +6790,7 @@
    "age_m": 61.2,
    "stale": false,
    "price_type": null,
-   "chg1d": 3.4
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -6794,19 +6802,19 @@
    "platform": null,
    "launch_price": 143.64,
    "url": "https://www.pricecharting.com/game/pokemon-brilliant-stars/booster-box",
-   "price": 589.75,
-   "multiple": 4.11,
-   "mom1": 7.7,
-   "chg1y": 18.0,
-   "stretch": 4.3,
-   "range": 86,
+   "price": 578.82,
+   "multiple": 4.03,
+   "mom1": 5.7,
+   "chg1y": 15.8,
+   "stretch": 2.3,
+   "range": 75,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
-   "age_m": 57.7,
+   "age_m": 57.8,
    "stale": false,
    "price_type": null,
-   "chg1d": 0.0
+   "chg1d": -1.9
   },
   {
    "market": "pokemon",
@@ -6827,10 +6835,10 @@
    "trend": null,
    "per_day": 1.0,
    "n7": null,
-   "age_m": 54.7,
+   "age_m": 54.8,
    "stale": false,
    "price_type": null,
-   "chg1d": 2.2
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -6854,7 +6862,7 @@
    "age_m": 53.6,
    "stale": false,
    "price_type": null,
-   "chg1d": -1.0
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -6878,7 +6886,7 @@
    "age_m": 51.3,
    "stale": false,
    "price_type": null,
-   "chg1d": 3.2
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -6902,7 +6910,7 @@
    "age_m": 49.2,
    "stale": false,
    "price_type": null,
-   "chg1d": 0.5
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -6974,7 +6982,7 @@
    "age_m": 42.3,
    "stale": false,
    "price_type": null,
-   "chg1d": 1.2
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -6995,10 +7003,10 @@
    "trend": null,
    "per_day": 1.0,
    "n7": null,
-   "age_m": 40.2,
+   "age_m": 40.3,
    "stale": false,
    "price_type": null,
-   "chg1d": 3.8
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7019,10 +7027,10 @@
    "trend": null,
    "per_day": 1.0,
    "n7": null,
-   "age_m": 38.8,
+   "age_m": 38.9,
    "stale": false,
    "price_type": null,
-   "chg1d": -2.8
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7046,7 +7054,7 @@
    "age_m": 37.5,
    "stale": false,
    "price_type": null,
-   "chg1d": -0.4
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7058,19 +7066,19 @@
    "platform": null,
    "launch_price": 49.99,
    "url": "https://www.pricecharting.com/game/pokemon-paldean-fates/elite-trainer-box",
-   "price": 413.99,
-   "multiple": 8.28,
-   "mom1": 2.2,
-   "chg1y": 71.5,
-   "stretch": 6.5,
-   "range": 77,
+   "price": 383.48,
+   "multiple": 7.67,
+   "mom1": -5.3,
+   "chg1y": 58.8,
+   "stretch": -1.3,
+   "range": 63,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": 34.7,
    "stale": false,
    "price_type": null,
-   "chg1d": 0.0
+   "chg1d": -7.4
   },
   {
    "market": "pokemon",
@@ -7094,7 +7102,7 @@
    "age_m": 32.9,
    "stale": false,
    "price_type": null,
-   "chg1d": -1.0
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7118,7 +7126,7 @@
    "age_m": 30.8,
    "stale": false,
    "price_type": null,
-   "chg1d": -2.6
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7190,7 +7198,7 @@
    "age_m": 25.3,
    "stale": false,
    "price_type": null,
-   "chg1d": 2.8
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7214,7 +7222,7 @@
    "age_m": 23.0,
    "stale": false,
    "price_type": null,
-   "chg1d": 1.7
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7262,7 +7270,7 @@
    "age_m": 18.6,
    "stale": false,
    "price_type": null,
-   "chg1d": -1.5
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7286,7 +7294,7 @@
    "age_m": 17.0,
    "stale": false,
    "price_type": null,
-   "chg1d": 1.5
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7334,7 +7342,7 @@
    "age_m": 14.7,
    "stale": false,
    "price_type": null,
-   "chg1d": 61.1
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7346,19 +7354,19 @@
    "platform": null,
    "launch_price": 161.64,
    "url": "https://www.pricecharting.com/game/pokemon-phantasmal-flames/booster-box",
-   "price": 356.25,
-   "multiple": 2.2,
-   "mom1": 3.9,
-   "chg1y": 63.9,
-   "stretch": -0.8,
-   "range": 62,
+   "price": 353.56,
+   "multiple": 2.19,
+   "mom1": 3.1,
+   "chg1y": 62.7,
+   "stretch": -1.6,
+   "range": 60,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
    "age_m": 13.1,
    "stale": false,
    "price_type": null,
-   "chg1d": 0.0
+   "chg1d": -0.8
   },
   {
    "market": "pokemon",
@@ -7379,10 +7387,10 @@
    "trend": null,
    "per_day": 0.43,
    "n7": null,
-   "age_m": 10.5,
+   "age_m": 10.6,
    "stale": false,
    "price_type": null,
-   "chg1d": -2.5
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7406,7 +7414,7 @@
    "age_m": 8.7,
    "stale": false,
    "price_type": null,
-   "chg1d": -5.3
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7418,19 +7426,19 @@
    "platform": null,
    "launch_price": 161.64,
    "url": "https://www.pricecharting.com/game/pokemon-chaos-rising/booster-box",
-   "price": 176.85,
-   "multiple": 1.09,
-   "mom1": 5.7,
+   "price": 173.97,
+   "multiple": 1.08,
+   "mom1": 4.0,
    "chg1y": null,
-   "stretch": -11.9,
-   "range": 19,
+   "stretch": -13.3,
+   "range": 16,
    "trend": null,
    "per_day": 1.0,
    "n7": null,
-   "age_m": 6.8,
+   "age_m": 6.9,
    "stale": false,
    "price_type": null,
-   "chg1d": 0.0
+   "chg1d": -1.6
   },
   {
    "market": "pokemon",
@@ -7454,7 +7462,7 @@
    "age_m": 5.0,
    "stale": false,
    "price_type": null,
-   "chg1d": -6.4
+   "chg1d": 0.0
   },
   {
    "market": "pokemon",
@@ -7478,7 +7486,7 @@
    "age_m": 3.0,
    "stale": false,
    "price_type": null,
-   "chg1d": -5.4
+   "chg1d": 0.0
   }
  ]
 }

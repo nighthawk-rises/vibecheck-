@@ -3,38 +3,38 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Wed, Dec 16 · data as of 4:36 PM ET · stocks at Wednesday's close"
+   "text": "Thu, Dec 17 · data as of 8:41 AM ET · stocks at Wednesday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Chip stocks led a rally: the S&P 500 fund rose 1.1% while Bitcoin fell 2.8% to $43,953."
+   "text": "Bitcoin is back up 3.4% to $45,446, and NVIDIA is up about 5% before the open."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "S&P 500 fund up 1.1%; Bitcoin down 2.8% to $43,953.",
-   "text": "Chip stocks led a rally. NVIDIA rose 3.4% to $123.28, and the S&P 500 fund (VOO) rose 1.1% to $639.83. Bitcoin fell 2.8% to $43,953. Coinbase lost 4.1% to $86.57, its lowest since Nov 2023."
+   "short": "Bitcoin up 3.4% to $45,446; Solana up 5.2% to $56.88.",
+   "text": "Bitcoin rose 3.4% to $45,446 and Solana 5.2% to $56.88, with no clear cause in the news. Money still left the US Bitcoin funds for a fifth trading day: $281.6 million on Wednesday."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "NVIDIA closed at $119.22, half its October peak; futures are up today.",
-   "text": "NVIDIA fell 3.6% Tuesday to $119.22, its lowest close since May 2025 and half its October peak. Coinbase lost 4.6%. Stock futures rose early today, with NVIDIA up 1.6% before the open. November retail sales came in flat, as forecast."
+   "short": "NVIDIA up 3.4% Wednesday and about 5% more before today's open.",
+   "text": "Chip stocks led Wednesday after Apple and Micron signed an $8.5 billion deal. NVIDIA rose 3.4% to $123.28 and the S&P 500 fund 1.1%. NVIDIA is up about 5% more before the open, after reports that Anthropic is in talks to borrow $17 billion to buy its chips. Micron reports earnings today."
   },
   {
    "kind": "para",
    "n": 3,
    "short": "Five of nine markets rate Very low, but all three judged buys lost money.",
-   "text": "Bitcoin, Solana, Google, Coinbase and NVIDIA all rate Very low. I would go slowly: all three market buys judged so far lost money."
+   "text": "Bitcoin, Solana, Google, Coinbase and NVIDIA rate Very low. I would still go slowly: one good day proves little, and all three market buys judged so far lost money."
   },
   {
    "kind": "buy",
    "n": 1,
    "group": "markets",
-   "name": "Bitcoin · score 6",
-   "short": "Fear & Greed 6 · down 32.0% in 30 days · down 50.0% in a year",
-   "text": "Fear & Greed reads 6, Extreme Fear. Bitcoin is down 32.0% in 30 days and 50.0% in a year. Caution: the Bitcoin buy from Nov 14 lost 30.9% in its 30 days and is down 34.6% now."
+   "name": "Bitcoin · score 8",
+   "short": "Fear & Greed 8 · down 29.7% in 30 days · down 47.2% in a year",
+   "text": "Fear & Greed reads 8, Extreme Fear. Bitcoin is down 29.7% in 30 days and 47.2% in a year. Caution: the Bitcoin buy from Nov 14 lost 30.9% in its 30 days and is down 32.4% now, and money is still leaving the US Bitcoin funds."
   },
   {
    "kind": "buy",
@@ -42,7 +42,7 @@
    "group": "markets",
    "name": "Coinbase · score 11",
    "short": "RSI 32 · 48.1% under its 200-day average · at the bottom of its 1-year range",
-   "text": "RSI 32, 48.1% under its 200-day average, at the bottom of its one-year range, down 27.8% in 30 days and 65.7% in a year. Very low stock readings came before above-average 30-day gains in the tests. Caution: it fell 4.1% today as Bitcoin fell. Its Nov 6 buy lost 33.3% in 30 days, and its Nov 24 buy is down 20.4%."
+   "text": "RSI 32, 48.1% under its 200-day average, at the bottom of its one-year range, down 27.8% in 30 days and 65.7% in a year. Very low stock readings came before above-average 30-day gains in the tests. Caution: it has fallen five days running, and its trading revenue fell 44% last quarter. Its Nov 6 buy lost 33.3% in 30 days, and its Nov 24 buy is down 20.4%."
   },
   {
    "kind": "buy",
@@ -58,15 +58,15 @@
    "group": "collectibles",
    "name": "Star Wars Episode I Racer (N64, loose) · score 9",
    "short": "17.7% under its 12-month average · down 16.6% in a month · 2 sales a day",
-   "text": "17.7% under its 12-month average and down 16.6% in both the past month and year, at the bottom of its range. About 2 sales a day, the busiest of the three. It costs only $10, so fees and postage could eat any gain."
+   "text": "17.7% under its 12-month average and down 16.6% in both the past month and year, at the bottom of its range. About 2 sales a day. It costs only $10, so fees and postage could eat any gain."
   },
   {
    "kind": "buy",
    "n": 5,
    "group": "collectibles",
-   "name": "Mystical Ninja Starring Goemon (N64, loose) · score 10",
-   "short": "16.9% under its 12-month average · down 10.3% in a month · 1 sale a day",
-   "text": "16.9% under its 12-month average, down 10.3% in a month and 13.3% in a year, near the bottom of its range; about 1 sale a day."
+   "name": "Star Fox Assault (GameCube, boxed) · score 12",
+   "short": "17.2% under its 12-month average · down 8.8% in a month · 2 sales a day",
+   "text": "New today. 17.2% under its 12-month average and down 8.8% in a month, but up 25.6% in a year, so it has fallen back from a higher price; about 2 sales a day."
   },
   {
    "kind": "sell",
@@ -96,25 +96,25 @@
    "kind": "dot",
    "n": 1,
    "name": "Longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 33 days, the longest since 2023.",
+   "short": "Crypto Fear & Greed has stayed under 20 for 34 days, the longest since 2023.",
    "text": "The gauge has read under 20 every day since Nov 14. That passes the 32 days from Feb 1 to Mar 4, 2026, the longest run before it in readings back to Oct 2023 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
   {
    "kind": "dot",
    "n": 2,
-   "name": "SpaceX rises while the market falls",
-   "short": "SpaceX rose 6 days running, up 16.4%, while the S&P 500 fund fell 4.5%.",
-   "text": "SpaceX closed higher every day from Dec 8 to Dec 15, its longest run since it listed in June. The S&P 500 fund (VOO) fell 4.5% over the same days. Starship's next flight is set for Sunday (checked on the stored closes).",
-   "since": "Dec 16, 2026"
+   "name": "Coinbase missed the rally",
+   "short": "Coinbase fell 4.1% on a day NVIDIA rose 3.4%, a rare split.",
+   "text": "Since Oct 2023, NVIDIA has gained 3% or more on a day Coinbase lost 4% or more only three times: Feb 5 and May 23, 2024, and Wednesday. Coinbase has now fallen five days running, down 19.4%, to its lowest close since Nov 6, 2023 (checked on the stored closes).",
+   "since": "Dec 17, 2026"
   },
   {
    "kind": "dot",
    "n": 3,
-   "name": "Google's six straight falls",
-   "short": "Google fell 6 days running, down 8.8%, tying its longest losing run since 2023.",
-   "text": "Google closed lower every day from Dec 8 to Dec 15. The only other run of six in closes back to Oct 2023 ended on Feb 27, 2025. Its $262.57 close is the lowest since Oct 24, 2025 (checked on the stored closes).",
-   "since": "Dec 16, 2026"
+   "name": "Constellation climbs back",
+   "short": "Constellation rose 11.5% in three days, its highest close since Dec 3.",
+   "text": "It went from $225.93 on Friday to $252.00 on Wednesday, while the S&P 500 fund fell 1.3%. Morgan Stanley raised its price target to $400 from $393 this week (checked on the stored closes).",
+   "since": "Dec 17, 2026"
   },
   {
    "kind": "dot",
@@ -130,8 +130,8 @@
    "name": "Intuit",
    "ticker": "INTU",
    "link": "https://robinhood.com/us/en/stocks/INTU/",
-   "price": 273.0,
-   "price_date": "2026-12-15",
+   "price": 269.89,
+   "price_date": "2026-12-16",
    "high": 807.39,
    "high_date": "2025-07",
    "text": "Q1 beat; selling Mailchimp for $3.68B to fund buybacks",
@@ -147,8 +147,8 @@
    "name": "PDD Holdings",
    "ticker": "PDD",
    "link": "https://robinhood.com/us/en/stocks/PDD/",
-   "price": 87.45,
-   "price_date": "2026-12-15",
+   "price": 86.53,
+   "price_date": "2026-12-16",
    "high": 157.57,
    "high_date": "2024-05",
    "text": "Q3 operating profit up 25%; EPS $3.14 beat $2.71; cheap on earnings",
@@ -164,14 +164,14 @@
    "name": "Netflix",
    "ticker": "NFLX",
    "link": "https://robinhood.com/us/en/stocks/NFLX/",
-   "price": 58.57,
-   "price_date": "2026-12-15",
+   "price": 59.6,
+   "price_date": "2026-12-16",
    "high": 134.12,
    "high_date": "2025-06",
    "text": "Q3 sales up 12%, buying back stock fast, 56% under its 2025 high",
    "risk": "Top 10 viewing hours down 23%; Piper downgrade, Jefferies target cut",
    "more_for": "Q3 2026 revenue grew 12% and operating margin rose to 34.6% from 28.2%. It bought back $4.8B of stock in Q3, its largest quarter ever, with $22.3B still authorized. Jefferies cut its target to $80 on Dec 14 but kept its Buy rating.",
-   "more_against": "Hours watched in its Top 10 lists are down 23% from a year ago so far in Q4, the fifth quarter in a row of slowing. Piper Sandler downgraded it on Dec 11 with a $70 target. Netflix cut its 2026 ad revenue outlook to about $2.7B from $3B, and the stock closed Tuesday at $58.57.",
+   "more_against": "Hours watched in its Top 10 lists are down 23% from a year ago so far in Q4, the fifth quarter in a row of slowing. Piper Sandler downgraded it on Dec 11 with a $70 target. Netflix cut its 2026 ad revenue outlook to about $2.7B from $3B.",
    "since": "Oct 31, 2026",
    "spot_price": 62.08
   },
@@ -181,14 +181,14 @@
    "name": "AppLovin",
    "ticker": "APP",
    "link": "https://robinhood.com/us/en/stocks/APP/",
-   "price": 432.54,
-   "price_date": "2026-12-15",
+   "price": 448.21,
+   "price_date": "2026-12-16",
    "high": 745.61,
    "high_date": "2025-09",
-   "text": "Q3 sales up 55%, 42% under its 2025 high",
-   "risk": "SEC data probe report, class action; already up 89% since spotted",
+   "text": "Q3 sales up 55%, 40% under its 2025 high",
+   "risk": "SEC data probe report, class action; already up 96% since spotted",
    "more_for": "Q3 2026 revenue rose 55% to $2.18B, beating the $2.07B estimate, and EPS of $4.30 beat $4.03. Free cash flow was $1.4B in the quarter, and several banks raised targets (RBC $520, Evercore $540, Goldman $445).",
-   "more_against": "The stock is up 89% since it was first listed here at $228.50, so a good part of the gain may already be in. A shareholder class action is open, and short-seller claims about its data use, plus a 2025 report of an SEC probe, still hang over it.",
+   "more_against": "The stock is up 96% since it was first listed here at $228.50, so a good part of the gain may already be in. A shareholder class action is open, and short-seller claims about its data use, plus a 2025 report of an SEC probe, still hang over it.",
    "since": "Oct 31, 2026",
    "spot_price": 228.5
   },
@@ -198,11 +198,11 @@
    "name": "Reddit",
    "ticker": "RDDT",
    "link": "https://robinhood.com/us/en/stocks/RDDT/",
-   "price": 96.06,
-   "price_date": "2026-12-15",
+   "price": 97.84,
+   "price_date": "2026-12-16",
    "high": 270.71,
    "high_date": "2025-09",
-   "text": "Sales up 62%, about 15x forward earnings, 65% under its 2025 high",
+   "text": "Sales up 62%, about 15x forward earnings, 64% under its 2025 high",
    "risk": "US daily users fell 2%; Google AI answers send it less traffic",
    "more_for": "Q3 2026 revenue rose 53% to $895M and net income rose 74% to $283M. Trailing revenue is up 62%, and the stock trades near 19x trailing and 15x forward earnings. Weekly active users still grew 16% and revenue per user rose 36%.",
    "more_against": "US daily active users fell 2%, the first drop since its 2024 listing, and Reddit warned daily users could fall a low-double-digit percent in Q4 if search referrals keep shrinking. Q4 sales guidance of $1.00B-$1.03B missed the ~$1.05B estimate. Several analysts downgraded it after a 30% one-day drop on Oct 30.",
@@ -215,11 +215,11 @@
    "name": "Alnylam Pharmaceuticals",
    "ticker": "ALNY",
    "link": "https://robinhood.com/us/en/stocks/ALNY/",
-   "price": 166.35,
-   "price_date": "2026-12-15",
+   "price": 170.12,
+   "price_date": "2026-12-16",
    "high": 491.22,
    "high_date": "2025-10",
-   "text": "Product sales up 52%, new $1B buyback, 66% below its 2025 high",
+   "text": "Product sales up 52%, new $1B buyback, 65% below its 2025 high",
    "risk": "Demand growth disappointed; sales at low end of guidance",
    "more_for": "Q3 2026 product revenue rose 52% to about $1.3B, led by Amvuttra, and trailing revenue is $5.0B, up 56%. At a $21B market value it trades near 4x sales and 22x forward earnings. It announced a $1B share buyback on Nov 4.",
    "more_against": "Management said it is not yet satisfied with demand growth and expects TTR sales at the low end of its $4.2B-$4.5B range. The stock has had two 25%+ one-day drops in three months, several firms downgraded it, and its commercial chief is stepping down. The trailing P/E of 8 is inflated by a $1.9B one-time tax benefit.",
@@ -232,8 +232,8 @@
    "name": "Boston Scientific",
    "ticker": "BSX",
    "link": "https://robinhood.com/us/en/stocks/BSX/",
-   "price": 45.65,
-   "price_date": "2026-12-15",
+   "price": 45.71,
+   "price_date": "2026-12-16",
    "high": 108.14,
    "high_date": "2025-09",
    "text": "About 15x forward earnings, 58% below its 2025 high",
@@ -249,11 +249,11 @@
    "name": "Oracle",
    "ticker": "ORCL",
    "link": "https://robinhood.com/us/en/stocks/ORCL/",
-   "price": 108.32,
-   "price_date": "2026-12-15",
+   "price": 112.42,
+   "price_date": "2026-12-16",
    "high": 328.33,
    "high_date": "2025-09",
-   "text": "Sales up 38%, cloud up 80%, about 13x this year's guided profit",
+   "text": "Sales up 38%, cloud up 80%, about 14x this year's guided profit",
    "risk": "Spent $24.4B more cash than it made last quarter; $169B debt",
    "more_for": "In the quarter to Nov 30, revenue rose 38% to $22.1B and cloud revenue rose 80% to $14.3B. Adjusted EPS of $2.04 beat the $1.89 estimate. It guides to more than $90B of revenue and more than $8.10 of adjusted EPS this fiscal year, and to more than $30B of free cash flow in fiscal 2029. The stock rose 9.9% Tuesday to $108.32.",
    "more_against": "Free cash flow was negative $24.4B in the quarter, and it expects about negative $5B in the second half of the fiscal year. Signed orders not yet billed fell to $638B from $664B a quarter earlier. Debt including leases had reached $169.1B, S&P rates it BBB-, one notch above junk, and it has sold both stock and notes to pay for data centers.",
@@ -266,12 +266,12 @@
    "name": "Mineralys Therapeutics",
    "ticker": "MLYS",
    "link": "https://robinhood.com/us/en/stocks/MLYS/",
-   "price": 13.24,
-   "price_date": "2026-12-15",
+   "price": 12.9,
+   "price_date": "2026-12-16",
    "high": 47.33,
    "high_date": "2025-11",
    "next": "FDA ruling Dec 22",
-   "text": "FDA ruling Dec 22; cash is ~46% of its $1.35B market value",
+   "text": "FDA ruling Dec 22; held $624.7M in cash at Sept 30",
    "risk": "AstraZeneca's rival drug launched first; slow Medicare access",
    "more_for": "The FDA set a Dec 22, 2026 action date for lorundrostat in hypertension, and AstraZeneca's baxdrostat approval in May shows the FDA accepts this drug class. In Launch-HTN, 46% of patients on 50 mg reached office systolic pressure under 130. It held $624.7M in cash at Sept 30, which it says funds the launch into 2028.",
    "more_against": "AstraZeneca's drug launched first, and analysts raised worries about rebates and Medicare coverage possibly not until 2028; price and launch metrics are not disclosed. The stock fell from $21.24 to $15.22 between Oct 29 and Nov 5 with no reason given in the news yet. It still owes Tanabe up to $255M in milestones and carries a term loan.",
@@ -284,14 +284,14 @@
    "name": "Summit Therapeutics",
    "ticker": "SMMT",
    "link": "https://robinhood.com/us/en/stocks/SMMT/",
-   "price": 22.6,
-   "price_date": "2026-12-15",
+   "price": 22.61,
+   "price_date": "2026-12-16",
    "high": 36.91,
    "high_date": "2025-04",
    "text": "Phase III win over Keytruda in squamous lung cancer",
    "risk": "Survival gain only a trend so far; no sales yet",
-   "more_for": "Summit said ivonescimab with chemo beat Merck's Keytruda with chemo in the squamous group of the HARMONi-3 Phase III trial, cutting the risk of the cancer worsening or death by 30% and adding 4.0 months before it worsened. The stock closed Tuesday at $22.60.",
-   "more_against": "Overall survival showed only a favorable trend so far. The FDA turned down ivonescimab with chemo for one kind of lung cancer on Nov 15, and Summit has no sales yet. At $22.60 the stock now trades above AstraZeneca's $18.36 buy-in.",
+   "more_for": "Summit said ivonescimab with chemo beat Merck's Keytruda with chemo in the squamous group of the HARMONi-3 Phase III trial, cutting the risk of the cancer worsening or death by 30% and adding 4.0 months before it worsened.",
+   "more_against": "Overall survival showed only a favorable trend so far. The FDA turned down ivonescimab with chemo for one kind of lung cancer on Nov 15, and Summit has no sales yet. At $22.61 the stock now trades above AstraZeneca's $18.36 buy-in.",
    "since": "Oct 31, 2026",
    "spot_price": 16.03
   },
@@ -306,33 +306,15 @@
    "link": "https://www.gurufocus.com/news/9257892/spacex-spcx-eyes-dec-20-starship-test-with-full-stage-recovery-attempt"
   },
   {
-   "kind": "alert",
-   "n": 1,
-   "section": "baskets",
-   "text": "Celebrations Elite Trainer Box keeps its Dec 14 price: PriceCharting's $209.82 sits under every recent sale of the real box."
-  },
-  {
-   "kind": "alert",
-   "n": 2,
-   "section": "baskets",
-   "text": "Mega Evolution Booster Box jumped 61.1% to $282.36, likely because PriceCharting had been counting sales of a cheaper new set."
-  },
-  {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-16T16:12:00-05:00",
+   "at": "2026-12-16T20:11:00-05:00",
    "missing": [],
-   "mode": "full",
-   "of": 13,
-   "read": 13,
+   "mode": "coins",
+   "of": 2,
+   "read": 2,
    "stale": [],
    "stocks_dated": "2026-12-16"
-  },
-  {
-   "kind": "idea",
-   "n": 0,
-   "short": "Skip sales with the wrong title when a box price jumps 25%.",
-   "text": "PriceCharting mixes other sets into two box prices. It counts 30th Celebration boxes as the 2021 Celebrations box, and the new Delta Reign box ($152.50 and $160 today) as the first Mega Evolution box (mostly $250 to $290). Idea: when a box moves more than 25% in a day, read its sold list, drop sales whose title names another set, and use the middle price of the rest. Today that gives about $291 for Celebrations and $268 for Mega Evolution."
   }
  ]
 }
