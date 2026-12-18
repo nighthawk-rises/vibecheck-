@@ -3,18 +3,18 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Fri, Dec 18 · data as of 8:40 AM ET · stocks at Thursday's close"
+   "text": "Fri, Dec 18 · data as of 4:36 PM ET · stocks at Friday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "NVIDIA jumped 11.8% and lifted stocks Thursday, but Bitcoin fell 4.4% overnight to $43,910."
+   "text": "Stocks rose again Friday, with Tesla up 4.6%; Bitcoin is at $45,582, down 0.8% in a day."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "NVIDIA rose 11.8% and the S&P 500 fund 3.3%, a broad tech rebound.",
-   "text": "Stocks had their best day since Nov 23. The S&P 500 fund rose 3.3% and NVIDIA 11.8%, after reports that Anthropic seeks $17 billion to buy AI chips. Google rose 5.2%, Constellation 6.4% and Coinbase 7.3%."
+   "short": "Tesla rose 4.6% and the S&P 500 fund 1.5% on Friday.",
+   "text": "The S&P 500 fund rose 1.5% to $670.70, its third gain in a row. Tesla rose 4.6% to $393.33 as Seaport raised its target to $483. NVIDIA rose 2.5% and Amazon 1.9%. Bitcoin is $45,582, down 0.8% in a day; Fear & Greed reads 10, Extreme Fear."
   },
   {
    "kind": "para",
@@ -33,16 +33,16 @@
    "n": 1,
    "group": "markets",
    "name": "Bitcoin · score 10",
-   "short": "Fear & Greed 10 · down 31.4% in 30 days · down 48.6% in a year",
-   "text": "Fear & Greed reads 10, Extreme Fear. Bitcoin is down 31.4% in 30 days and 48.6% in a year. Caution: money keeps leaving US Bitcoin funds, and the Bitcoin buy from Nov 14 lost 30.9% in its 30 days."
+   "short": "Fear & Greed 10 · down 28.8% in 30 days · down 46.7% in a year",
+   "text": "Fear & Greed reads 10, Extreme Fear. Bitcoin is down 28.8% in 30 days and 46.7% in a year. Caution: money keeps leaving US Bitcoin funds, and the Bitcoin buy from Nov 14 lost 30.9% in its 30 days."
   },
   {
    "kind": "buy",
    "n": 2,
    "group": "markets",
-   "name": "Coinbase · score 14",
-   "short": "RSI 38 · 44.1% under its 200-day average · near the bottom of its 1-year range",
-   "text": "RSI 38, 44.1% under its 200-day average, near the bottom of its one-year range; down 19.3% in 30 days and 62.0% in a year. It rose 7.3% Thursday. Very low stock readings came before above-average 30-day gains in the tests. Caution: it tracks crypto, which is still falling."
+   "name": "Coinbase · score 15",
+   "short": "RSI 38 · 43.4% under its 200-day average · near the bottom of its 1-year range",
+   "text": "RSI 38, 43.4% under its 200-day average, near the bottom of its one-year range; down 15.2% in 30 days and 60.8% in a year. It rose 0.9% Friday. Very low stock readings came before above-average 30-day gains in the tests. Caution: it tracks crypto, which is still falling."
   },
   {
    "kind": "buy",
@@ -308,13 +308,13 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-17T20:10:00-05:00",
+   "at": "2026-12-18T16:12:00-05:00",
    "missing": [],
-   "mode": "coins",
-   "of": 2,
-   "read": 2,
+   "mode": "full",
+   "of": 13,
+   "read": 13,
    "stale": [],
-   "stocks_dated": "2026-12-17"
+   "stocks_dated": "2026-12-18"
   }
  ]
 }
