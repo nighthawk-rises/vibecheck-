@@ -214,10 +214,22 @@ const vcBangCell = (id) => {
 
 // ---------------------------------------------------------------- how fresh each source is
 // Each chip: green when the build has the newest price it could have, amber when a little behind, red when well behind, grey when paused or unknown.
-const VC_NYSE_SHUT = new Set(['2026-01-01', '2026-01-19', '2026-02-16', '2026-04-03', '2026-05-25', '2026-06-19', '2026-07-03', '2026-09-07', '2026-11-26', '2026-12-25',
-  '2027-01-01', '2027-01-18', '2027-02-15', '2027-03-26', '2027-05-31', '2027-06-18', '2027-07-05', '2027-09-06', '2027-11-25', '2027-12-24']);
 const vcISO = (t) => t.toISOString().slice(0, 10);
-const vcOpenDay = (t) => { const w = t.getUTCDay(); return w !== 0 && w !== 6 && !VC_NYSE_SHUT.has(vcISO(t)); };
+// NYSE holidays worked out from its rules, so the list never runs out. A holiday on a Saturday shuts the Friday before and
+// one on a Sunday the Monday after, but New Year's Day on a Saturday shuts nothing. Closings no rule predicts go in VC_NYSE_ONE_OFF.
+const VC_NYSE_ONE_OFF = ['2025-01-09'];
+const vcShutMemo = {};
+const vcNyseShut = (y) => {
+  if (vcShutMemo[y]) return vcShutMemo[y];
+  const D = (m, d) => new Date(Date.UTC(y, m - 1, d, 12));
+  const nth = (m, w, n) => { if (n > 0) return D(m, 1 + (w - D(m, 1).getUTCDay() + 7) % 7 + 7 * (n - 1)); const e = D(m + 1, 0); return D(m, e.getUTCDate() - (e.getUTCDay() - w + 7) % 7); };
+  const fixed = (m, d, sat = true) => { const w = D(m, d).getUTCDay(); return w === 6 ? (sat ? D(m, d - 1) : null) : D(m, w === 0 ? d + 1 : d); };
+  const a = y % 19, b = Math.floor(y / 100), c = y % 100, h = (19 * a + b - Math.floor(b / 4) - Math.floor((b - Math.floor((b + 8) / 25) + 1) / 3) + 15) % 30;
+  const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - (c % 4)) % 7, n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+  const days = [fixed(1, 1, false), nth(1, 1, 3), nth(2, 1, 3), D(Math.floor(n / 31), n % 31 - 1), nth(5, 1, -1), y >= 2022 ? fixed(6, 19) : null, fixed(7, 4), nth(9, 1, 1), nth(11, 4, 4), fixed(12, 25)];
+  return (vcShutMemo[y] = new Set(days.filter(Boolean).map(vcISO).concat(VC_NYSE_ONE_OFF.filter((s) => s.startsWith(y + '-')))));
+};
+const vcOpenDay = (t) => { const w = t.getUTCDay(); return w !== 0 && w !== 6 && !vcNyseShut(t.getUTCFullYear()).has(vcISO(t)); };
 // the last trading day before the build day: the build runs before the open
 const vcLastSession = (d) => { let t = new Date(+vcDate(d) - 864e5); for (let i = 0; i < 10 && !vcOpenDay(t); i++) t = new Date(+t - 864e5); return t; };
 // the close the stock prices should carry: the build day's own close when the build ran after the 4 PM close on a
