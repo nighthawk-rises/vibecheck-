@@ -154,38 +154,37 @@ const vcOrd = (n) => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2:
 // a change that can run into the thousands: no decimals once it does
 const vcWidePct = (v) => { const n = vcNum(v); if (n == null) return '—'; return Math.abs(n) >= 1000 ? (n > 0 ? '+' : '') + vcF(',.0f')(Math.round(n)) + '%' : vcFmt(n, 'spct'); };
 const vcBigPct = (n) => { const big = Math.abs(n) >= 100, r = big ? Math.round(n) : vcRound(n, 1); return (r > 0 ? '+' : '') + vcF(big ? ',.0f' : '.1f')(r) + '%'; };
-// BANG: a close at least 1% past a round-number line, up or down. The price watch (four runs a day) sends the same from live prices.
-const VC_BANG = { btc: [10000, 'Bitcoin'], sol: [10, 'Solana'], tsla: [50, 'Tesla'], googl: [50, 'Google'], spcx: [20, 'SpaceX'],
-  amzn: [50, 'Amazon'], coin: [25, 'Coinbase'], nvda: [25, 'NVIDIA'],
-  ceg: [50, 'Constellation'], voo: [100, 'S&P 500 (VOO)'], gold: [50, 'Gold (GLD)'], silver: [5, 'Silver (SLV)'], copper: [5, 'Copper (CPER)'] };
+// BANG (Dec 18, 2026, the owner's design): a close 30% or more above or below the market's last BANG, or its first
+// all-time high in 90 days or more. The first reference is its first close on or after Oct 31, 2026, when VIBE CHECK
+// started; every stored close before that counts toward the all-time high. The price watch sends the same from live
+// prices, four times a day.
+const VC_BANG_STEP = 0.3, VC_BANG_GAP = 90, VC_BANG_FROM = '2026-10-31';
+const VC_BANG = { btc: 'Bitcoin', sol: 'Solana', tsla: 'Tesla', googl: 'Google', spcx: 'SpaceX', amzn: 'Amazon', coin: 'Coinbase',
+  nvda: 'NVIDIA', ceg: 'Constellation', voo: 'S&P 500 (VOO)', gold: 'Gold (GLD)', silver: 'Silver (SLV)', copper: 'Copper (CPER)' };
 let vcBangSrc = null; const vcBangMemo = new Map();
 const vcBang = (id) => {
   const m = vcHist(); if (!m || !VC_BANG[id]) return null;
   if (vcBangSrc !== m) { vcBangMemo.clear(); vcBangSrc = m; }
   if (vcBangMemo.has(id)) return vcBangMemo.get(id);
-  const step = VC_BANG[id][0], ser = m.get(id) || [];
-  let zone = null, last = null; const list = [];
+  const from = +vcDate(VC_BANG_FROM), ser = m.get(id) || [];
+  let ath = null, athT = null, ref = null, refT = null, last = null; const list = [];
   ser.forEach((q) => {
     const p = q.v; if (!(p > 0)) return;
-    const z = Math.floor(p / step + 1e-9);
-    if (zone == null) { zone = z; return; }  // the first close sets the starting zone, with no BANG
-    let hit = null;
-    if (z > zone) { for (let k = z; k > zone; k--) if (p >= k * step * 1.01) { hit = ['up', k, k]; break; } }
-    else if (z < zone) { for (let k = zone; k > z; k--) if (p <= k * step * 0.99) hit = ['down', k, k - 1]; }
-    if (!hit) return;
-    const ev = { dir: hit[0], line: Math.round(hit[1] * step * 100) / 100, t: q.t, price: p, prevLine: last ? last.line : null, prevT: last ? last.t : null,
-      streak: last && last.dir === hit[0] ? last.streak + 1 : 1 };
-    list.push(ev); last = ev; zone = hit[2];
+    if (q.t < from) { if (ath == null || p > ath) { ath = p; athT = q.t; } return; }
+    if (ref == null) { ref = p; refT = q.t; if (ath == null || p > ath) { ath = p; athT = q.t; } return; }  // the start, no BANG
+    let record = false;
+    if (ath != null && p > ath) { record = (q.t - athT) / 864e5 >= VC_BANG_GAP; ath = p; athT = q.t; }
+    const move = p / ref - 1;
+    if (!record && Math.abs(move) < VC_BANG_STEP) return;
+    const ev = { t: q.t, price: p, from: ref, fromT: refT, move, record, dir: move >= 0 ? 'up' : 'down' };
+    list.push(ev); last = ev; ref = p; refT = q.t;
   });
-  const res = zone == null ? null : { id, step, name: VC_BANG[id][1], list, last, zone, lo: zone * step, hi: (zone + 1) * step };
+  const res = ref == null ? null : { id, name: VC_BANG[id], list, last, ref, refT, ath, athT, up: ref * (1 + VC_BANG_STEP), down: ref * (1 - VC_BANG_STEP) };
   vcBangMemo.set(id, res); return res;
 };
-const vcBangWord = (ev) => (ev.dir === 'up' ? 'Over ' : 'Under ') + vcMoney(ev.line);
-// the BANG before was the same way when this one extends a run, else the other way
-const vcBangTook = (ev) => (ev.prevLine == null ? '' : vcAgoDays((ev.t - ev.prevT) / 864e5) + ' after '
-  + ((ev.streak >= 2 ? ev.dir : ev.dir === 'up' ? 'down' : 'up') === 'up' ? 'rising over ' : 'falling under ') + vcMoney(ev.prevLine));
-const vcBangRun = (ev) => (ev.streak >= 2 ? vcOrd(ev.streak) + ' ' + (ev.dir === 'up' ? 'climb' : 'drop') + ' in a row' : '');
-const vcBangNext = (b) => (b.lo > 0 ? vcMoney(b.lo) + ' or ' : '') + vcMoney(b.hi);
+const vcBangPct = (ev) => (ev.move >= 0 ? '+' : '\u2212') + Math.round(Math.abs(ev.move) * 100) + '%';
+const vcBangUsd = (v) => (v >= 1000 ? '$' + vcF(',.0f')(v) : vcMoney(v));  // whole dollars once a price runs into the thousands
+const vcBangWord = (ev) => (ev.record ? 'New record' : (ev.dir === 'up' ? 'Up ' : 'Down ') + Math.round(Math.abs(ev.move) * 100) + '%');
 // New York's date and clock for a moment
 const vcNYFmt = (() => { try { return new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }); } catch (e) { return null; } })();
 const vcNYParts = (d) => {
@@ -200,30 +199,17 @@ const vcAgeShort = (t) => {
   if (!(n > 0)) return 'today';
   return n < 61 ? n + 'd' : n < 730 ? Math.round(n / 30.4) + 'mo' : Math.round(n / 365.25) + 'y';
 };
-// the last BANG in a few characters, "↓ $80K · 4d", faded once it is a month old; null when there is none
+// the last BANG in a few characters, "↓ −45% · 14d" or "★ Record · 3d", faded once it is a month old; null when there is none
 const vcBangCell = (id) => {
   const b = vcBang(id), ev = b ? b.last : null;
   if (!ev) return null;
   const s = document.createElement('span'); s.className = 'vc-bangc'; s.dataset.tip = 'bang'; s.dataset.id = id; s.tabIndex = 0;
   if ((vcNYToday() - ev.t) / 864e5 > 30) s.classList.add('old');
-  const w = document.createElement('span'); w.className = ev.dir === 'up' ? 'up' : 'down'; w.textContent = (ev.dir === 'up' ? '↑ ' : '↓ ') + vcMoney(ev.line);
+  const w = document.createElement('span'); w.className = ev.record || ev.dir === 'up' ? 'up' : 'down'; w.textContent = ev.record ? '\u2605 Record' : (ev.dir === 'up' ? '\u2191 ' : '\u2193 ') + vcBangPct(ev);
   const a = document.createElement('span'); a.className = 'ag'; a.textContent = ' · ' + vcAgeShort(ev.t);
   s.append(w, a);
-  s.setAttribute('aria-label', 'Last BANG: ' + (ev.dir === 'up' ? 'over ' : 'under ') + vcMoney(ev.line) + ' on ' + vcDayT(ev.t));
+  s.setAttribute('aria-label', 'Last BANG: ' + (ev.record ? 'a new all-time high' : vcBangWord(ev).toLowerCase() + ' from its last BANG') + ' on ' + vcDayT(ev.t));
   return s;
-};
-// what the tests found after BANGs like this one: rows bang-d1..3 and bang-u1..3 (3 = three or more in a row) and bang-any
-const vcBangTest = (ev) => {
-  const d = vcData('evidence');
-  if (!ev || d.status !== 'ok' || !Array.isArray(d.data)) return '';
-  const k = Math.min(3, Math.max(1, ev.streak || 1));
-  const r = d.data.find((x) => x && x.id === 'bang-' + (ev.dir === 'up' ? 'u' : 'd') + k), base = d.data.find((x) => x && x.id === 'bang-any');
-  if (!r || !base || vcNum(r.rose) == null || vcNum(base.rose) == null) return '';
-  const one = ev.dir === 'up' ? 'climb' : 'drop';
-  const what = k === 3 ? '3 or more ' + one + 's in a row' : k === 2 ? 'a 2nd ' + one + ' in a row'
-    : ev.prevLine == null ? 'a ' + one : 'a ' + one + ' after a ' + (ev.dir === 'up' ? 'drop' : 'climb');
-  return (vcNum(r.n) != null ? 'In ' + vcFmt(r.n, 'int') + ' past BANGs' : 'After past BANGs') + ' like this one (' + what + '), prices rose over the next 30 days '
-    + vcFmt(r.rose, 'pct0') + ' of the time, vs ' + vcFmt(base.rose, 'pct0') + ' on any day.';
 };
 
 // ---------------------------------------------------------------- how fresh each source is
@@ -323,7 +309,7 @@ const vcFreshChips = () => {
   coll('pokemon', 'Pokémon', 'Pokémon boxes', 'pokemon');
   // the price watch (10 AM, 1, 4 and 8 PM New York time), as the morning build last saw it
   const w = Sm.find((r) => r && r.kind === 'watch'), at = w && w.at ? new Date(w.at) : null;
-  const watchJob = 'It checks prices four times a day, at 10 AM, 1, 4 and 8 PM New York time (Bitcoin and Solana only at 8 PM and on weekends, when stocks are closed), and sends your phone the big-move alerts, the close note and BANGs.';
+  const watchJob = 'It checks prices four times a day, at 10 AM, 1, 4 and 8 PM New York time (Bitcoin and Solana only at 8 PM and on weekends, when stocks are closed), and sends your phone a BANG when a market moves 30% from its last BANG or sets its first record in 3 months.';
   if (!w || !at || isNaN(at)) out.push({ key: 'pings', label: 'Pings', st: 'off', word: 'no data', text: 'no data', tip: ['Price watch', "This build has no word from the price watch.", watchJob] });
   else {
     const p = vcNYParts(at), read = vcNum(w.read), of = vcNum(w.of);
@@ -1065,7 +1051,7 @@ const VC_TEXT = {
   b_mom: ['1 month', "The change since this item's price about 30 days ago."],
   b_1y: ['1 year', "The change since this item's price a year ago."],
   k10: ['10k Relay', '$10,000 put in at the start of the range and held. Hover a line or row to pick it out; click to select it and see its numbers, and click again to clear.', 'Details sit under Context below the table.'],
-  bangs: ['BANGs', "Each market has round-number lines: Bitcoin every $10,000, the others about as far apart for their price (Tesla every $50, silver every $5). A BANG is a close at least 1% past a line, up or down. Several in a row the same way show a strong run. Tap one to see what followed in the tests.", 'On closing prices. Your phone gets the same from live prices, checked four times a day.'],
+  bangs: ['BANGs', "A BANG means a big move: a market closed 30% or more above or below its last BANG, or set its first all-time high in 3 months or more. The count started on Oct 31, 2026, when VIBE CHECK started. They're rare: about 29 a year across all 13 markets, going by the last three years of prices.", 'On closing prices. Your phone gets the same from live prices, checked four times a day.'],
   showtimes: ['Showtimes', 'Only the biggest dated events ahead that touch something on this page. No routine news.'],
   report: ['Report card', "How each market did over one calendar month, best first, graded against the S&P 500 (VOO) that month: A beat it by 10 points or more, B by 3 to 10, C came within 3, D trailed by 3 to 10, F by more.", 'Use the arrows for earlier months.'],
   grade: ['Grade', 'Against the S&P 500 that month: A beat it by 10 points or more, B by 3 to 10, C came within 3, D trailed by 3 to 10, F by more.'],
@@ -1122,11 +1108,13 @@ const vcTipContent = (el) => {
   }
   if (k === 'bang') {
     const b = id ? vcBang(id) : null; if (!b) return VC_TEXT.bangs;
-    const ev = b.last, out = [b.name + (ev ? ' · ' + vcBangWord(ev) : '')];
-    if (ev) out.push('Closed ' + (ev.dir === 'up' ? 'over ' : 'under ') + vcMoney(ev.line) + ' on ' + vcDayT(ev.t) + (ev.prevLine != null ? ', ' + vcBangTook(ev) : '') + '.' + (ev.streak >= 2 ? ' Its ' + vcBangRun(ev) + '.' : ''));
-    out.push('A BANG is a close at least 1% past a round-number line, up or down. ' + b.name + "'s lines sit every " + vcMoney(b.step) + '; the next ones are ' + vcBangNext(b) + '.');
-    out.push(vcBangTest(ev));
-    out.push('On closing prices. Your phone gets the same from live prices, checked four times a day.');
+    const ev = b.last, out = [b.name + ' \u00b7 ' + (ev ? vcBangWord(ev) : 'No BANG yet')];
+    if (!ev) out.push('No BANG since the count started at ' + vcBangUsd(b.ref) + ' on ' + vcDayT(b.refT) + '.');
+    else if (ev.record) out.push('Closed at a new all-time high, ' + vcBangUsd(ev.price) + ', on ' + vcDayT(ev.t) + ': its first in 3 months or more.');
+    else out.push('Closed at ' + vcBangUsd(ev.price) + ' on ' + vcDayT(ev.t) + ', ' + Math.round(Math.abs(ev.move) * 100) + '% ' + (ev.dir === 'up' ? 'above' : 'below')
+      + ' its last BANG price (' + vcBangUsd(ev.from) + ' on ' + vcDayT(ev.fromT) + ').');
+    out.push('The next BANG: a close at ' + vcBangUsd(b.up) + ' or ' + vcBangUsd(b.down) + ', 30% from ' + vcBangUsd(b.ref) + ', or a new record over ' + vcBangUsd(b.ath) + '.');
+    out.push('On closing prices, counted from Oct 31, 2026. Your phone gets the same from live prices, checked four times a day.');
     return out;
   }
   if (k === 'fresh') {
@@ -1663,9 +1651,8 @@ dash.draw('bangflag', (el) => {
   const b = vcBang(el.dataset.id), ev = b ? b.last : null;
   el.replaceChildren(); el.hidden = !ev;
   if (!ev) return;
-  const w = document.createElement('b'); w.className = ev.dir === 'up' ? 'up' : 'down'; w.textContent = vcBangWord(ev);
-  // short enough for one line on a card; the note, At a glance and the 10k Relay spell the run out
-  el.append('\u{1F4A5} ', w, ' · ' + vcDayT(ev.t) + (ev.streak >= 2 ? ' · ' + vcOrd(ev.streak) + ' straight' : ''));
+  const w = document.createElement('b'); w.className = ev.record || ev.dir === 'up' ? 'up' : 'down'; w.textContent = ev.record ? 'New record' : vcBangPct(ev);
+  el.append('\u{1F4A5} ', w, ' \u00b7 ' + vcDayT(ev.t));
 });
 
 // ---------------------------------------------------------------- Showtimes
@@ -2025,7 +2012,7 @@ dash.draw('tests', (el) => {
   if (vcWait(el, 'evidence') || d.status !== 'ok') return;
   const blocks = new Map();
   d.data.slice().sort((a, b) => ((+a.block_order || 0) - (+b.block_order || 0)) || ((+a.order) - (+b.order))).forEach((r) => {
-    const k = r.block || r.signal; if (k === 'cnn') return;  // CNN's gauge left the page on Dec 12, 2026
+    const k = r.block || r.signal; if (k === 'cnn' || k === 'bang') return;  // CNN's gauge left the page on Dec 12, 2026; the round-number BANGs on Dec 18
     if (!blocks.has(k)) blocks.set(k, []); blocks.get(k).push(r);
   });
   blocks.forEach((rows, k) => {
