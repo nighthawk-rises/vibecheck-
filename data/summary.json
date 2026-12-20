@@ -3,38 +3,38 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Sat, Dec 19 · data as of 4:34 PM ET · stocks at Friday's close"
+   "text": "Sun, Dec 20 · data as of 8:41 AM ET · stocks at Friday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Bitcoin held its 3.5% gain at $47,180, and Solana rose 5.0% to $60.16."
+   "text": "Bitcoin holds near $47,236 as the crypto fear gauge stays under 20 for a 37th day."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin is up 3.5% at $47,180; Solana is up 5.0% at $60.16.",
-   "text": "Bitcoin is up 3.5% on the day at $47,180 and Solana 5.0% at $60.16. Both are still far below a month ago: Bitcoin down 26.1%, Solana down 19.5%. The crypto Fear & Greed index reads 12, Extreme Fear, up 2 points. Stock markets are shut until Monday, so Friday's closes stand."
+   "short": "Bitcoin is flat at $47,236; Solana is up 1.4% at $61.02.",
+   "text": "Bitcoin is up 0.1% at $47,236 and Solana 1.4% at $61.02. Both sit far below a month ago: Bitcoin down 23.7%, Solana down 16.2%. The crypto Fear & Greed index reads 13, Extreme Fear, its 37th day in a row under 20. News sites blame the Fed's Dec 9 rate hike to 4.00–4.25% and doubts over how AI data centers get paid for."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "The S&P 500 fund rose 1.5% Friday; Tesla rose 4.6%.",
-   "text": "Stocks closed the week strong. The S&P 500 fund rose 1.5% to $670.70 on Friday, Tesla 4.6% to $393.33 and Constellation 2.1% to $273.67."
+   "short": "Tesla rose 4.6% Friday; Mineralys fell 5.9% before its FDA ruling.",
+   "text": "Stock markets are shut until Monday. On Friday the Dow added about 600 points, its third gain in a row, as consumer mood hit a 10-month high. Tesla rose 4.6% and NVIDIA 2.5%. Mineralys fell 5.9% to a new 52-week low ahead of its FDA ruling due Dec 22."
   },
   {
    "kind": "para",
    "n": 3,
-   "short": "Bitcoin 12 and Coinbase 15 read Very low; Solana rose to 21.",
-   "text": "Bitcoin (12) and Coinbase (15) read Very low. Solana climbed to 21, Low, so it drops off the buy list; the middle bands carry little edge. On PriceCharting, the Mega Evolution booster box fell 33% to $189.28, undoing a one-day jump; it was $175.23 on Dec 15."
+   "short": "Bitcoin 13 and Coinbase 15 read Very low; the NVIDIA buy missed.",
+   "text": "Bitcoin (13) and Coinbase (15) read Very low. The NVIDIA buy from Nov 20 reached its 30-day check down 3.3% while the S&P 500 rose 1.9%; none of the four market buys judged so far has been right. New game picks: Wave Race 64 and Castlevania Legacy of Darkness to buy, 007 The World Is Not Enough to sell."
   },
   {
    "kind": "buy",
    "n": 1,
    "group": "markets",
-   "name": "Bitcoin · score 12",
-   "short": "Fear & Greed 12 · down 26.1% in 30 days · down 46.4% in a year",
-   "text": "Fear & Greed reads 12, Extreme Fear. Bitcoin is down 26.1% in 30 days and 46.4% in a year, though it rose 3.5% on the day. Caution: the Bitcoin buy from Nov 14 lost 30.9% in its 30 days."
+   "name": "Bitcoin · score 13",
+   "short": "Fear & Greed 13 · down 23.7% in 30 days · down 46.5% in a year",
+   "text": "Fear & Greed reads 13, Extreme Fear, for a 37th day under 20. Bitcoin is down 23.7% in 30 days and 46.5% in a year. Caution: every Bitcoin buy from mid-November lost more than 23% in its 30 days."
   },
   {
    "kind": "buy",
@@ -42,7 +42,7 @@
    "group": "markets",
    "name": "Coinbase · score 15",
    "short": "RSI 38 · 43.4% under its 200-day average · near the bottom of its 1-year range",
-   "text": "RSI 38, 43.4% under its 200-day average, near the bottom of its one-year range; down 15.2% in 30 days and 60.8% in a year. It rose 0.9% Friday. Very low stock readings came before above-average 30-day gains in the tests."
+   "text": "RSI 38, 43.4% under its 200-day average, near the bottom of its one-year range; down 15.2% in 30 days and 60.8% in a year. Very low stock readings came before above-average 30-day gains in the tests."
   },
   {
    "kind": "buy",
@@ -56,17 +56,17 @@
    "kind": "buy",
    "n": 4,
    "group": "collectibles",
-   "name": "Star Wars Episode I Racer (N64, loose) · score 9",
-   "short": "17.7% under its 12-month average · down 16.6% in a month · 2 sales a day",
-   "text": "17.7% under its 12-month average and down 16.6% in both the past month and year, at the bottom of its range; about 2 sales a day. It costs about $10, so fees and postage could eat any gain."
+   "name": "Wave Race 64 (N64, loose) · score 12",
+   "short": "14.6% under its 12-month average · down 20.5% in a month · 2 sales a day",
+   "text": "New today. 14.6% under its 12-month average, down 20.5% in a month and 19.0% in a year, at the bottom of its range; about 2 sales a day."
   },
   {
    "kind": "buy",
    "n": 5,
    "group": "collectibles",
-   "name": "Mario Golf Toadstool Tour (GameCube, loose) · score 12",
-   "short": "14.7% under its 12-month average · down 11.4% in a month · 1 sale a day",
-   "text": "New today. 14.7% under its 12-month average, down 11.4% in a month and 15.0% in a year, near the bottom of its range; about 1 sale a day."
+   "name": "Castlevania Legacy of Darkness (N64, loose) · score 13",
+   "short": "14.0% under its 12-month average · down 14.7% in a month · 1 sale a day",
+   "text": "New today. 14.0% under its 12-month average, down 14.7% in a month and 15.3% in a year, at the bottom of its range; about 1 sale a day."
   },
   {
    "kind": "sell",
@@ -82,21 +82,21 @@
    "group": "collectibles",
    "name": "Resident Evil (GameCube, loose) · score 100",
    "short": "53.7% over its 12-month average · up 16.0% in a month · 0.43 sales a day",
-   "text": "New today. 53.7% over its 12-month average, up 16.0% in a month and 71.2% in a year, at the top of its range; 0.43 sales a day."
+   "text": "53.7% over its 12-month average, up 16.0% in a month and 71.2% in a year, at the top of its range; 0.43 sales a day."
   },
   {
    "kind": "sell",
    "n": 3,
    "group": "collectibles",
-   "name": "South Park (N64, boxed) · score 100",
-   "short": "25.4% over its 12-month average · up 13.9% in a month · 0.43 sales a day",
-   "text": "New today. 25.4% over its 12-month average, up 13.9% in a month and 25.0% in a year, at the top of its range; 0.43 sales a day."
+   "name": "007 World Is Not Enough (N64, loose) · score 100",
+   "short": "28.1% over its 12-month average · up 34.1% in a month · 2 sales a day",
+   "text": "New today. 28.1% over its 12-month average, up 34.1% in a month and 16.3% in a year, at the top of its range; about 2 sales a day."
   },
   {
    "kind": "dot",
    "n": 1,
    "name": "Longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 36 days, the longest since 2023.",
+   "short": "Crypto Fear & Greed has stayed under 20 for 37 days, the longest since 2023.",
    "text": "The gauge has read under 20 every day since Nov 14. That passes the 32 days from Feb 1 to Mar 4, 2026, the longest run before it in readings back to Oct 2023 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
@@ -104,7 +104,7 @@
    "kind": "dot",
    "n": 2,
    "name": "Constellation climbs back",
-   "short": "Constellation rose 21.1% in five days, its highest close since Nov 16.",
+   "short": "Constellation rose 21.1% in five sessions to its highest close since Nov 16.",
    "text": "It went from $225.93 on Dec 11 to $273.67 on Dec 18, while the S&P 500 fund rose 3.4% (checked on the stored closes).",
    "since": "Dec 17, 2026"
   },
@@ -112,8 +112,8 @@
    "kind": "dot",
    "n": 3,
    "name": "Extreme fear has come before gains",
-   "short": "Bitcoin rose in 30 days after 54 of 76 days with the gauge at 13 or less.",
-   "text": "Of 76 days since Oct 2023 with the gauge at 13 or under and a price 30 days later, Bitcoin was higher 30 days on after 54. The five newest, Nov 14 to 19, all lost more than 26% (checked on the stored history).",
+   "short": "Bitcoin rose in 30 days after 54 of 77 days with the gauge at 13 or less.",
+   "text": "Of 77 days since Oct 2023 with the gauge at 13 or under and a price 30 days later, Bitcoin was higher 30 days on after 54. The six newest, Nov 14 to 20, all lost more than 23% (checked on the stored history).",
    "since": "Nov 14, 2026"
   },
   {
@@ -178,7 +178,7 @@
    "high": 745.61,
    "high_date": "2025-09",
    "text": "Q3 sales up 55%, 40% under its 2025 high",
-   "risk": "SEC data probe report, class action; already up 96% since spotted",
+   "risk": "SEC data probe report, class action; up 115% since spotted",
    "more_for": "Q3 2026 revenue rose 55% to $2.18B, beating the $2.07B estimate, and EPS of $4.30 beat $4.03. Free cash flow was $1.4B in the quarter, and several banks raised targets (RBC $520, Evercore $540, Goldman $445).",
    "more_against": "The stock is up 96% since it was first listed here at $228.50, so a good part of the gain may already be in. A shareholder class action is open, and short-seller claims about its data use, plus a 2025 report of an SEC probe, still hang over it.",
    "since": "Oct 31, 2026",
@@ -300,7 +300,7 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-19T16:15:00-05:00",
+   "at": "2026-12-19T20:12:00-05:00",
    "missing": [],
    "mode": "coins",
    "of": 2,
