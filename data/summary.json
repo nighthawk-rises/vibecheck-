@@ -3,18 +3,18 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Mon, Dec 21 · data as of 8:45 AM ET · stocks at Friday's close"
+   "text": "Mon, Dec 21 · data as of 4:35 PM ET · stocks at Monday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Bitcoin fell 3.5% to $44,992 and Solana 4.1% as the crypto fear gauge sat at 14."
+   "text": "Bitcoin fell 3.9% to $44,800 and Solana 4.4% as stocks gained, with Google up 2.7%."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin fell 3.5% to $44,992; Solana fell 4.1% to $57.56.",
-   "text": "Bitcoin fell 3.5% to $44,992 and Solana 4.1% to $57.56, after a weekend bounce stalled short of $47,500. Bitcoin is down 25.5% in 30 days. The whole crypto market is worth about $1.67 trillion, down 16.6% in a month, while Nasdaq 100 futures rose. Stocks open today after Friday's gains: Tesla +4.6%, NVIDIA +2.5%."
+   "short": "Bitcoin fell 3.9% to $44,800; Google rose 2.7% at the close.",
+   "text": "Bitcoin fell 3.9% to $44,800 and Solana 4.4% to $57.33. Bitcoin is down 25.8% in 30 days, and the crypto fear gauge still reads 14. Stocks closed mixed. Google rose 2.7% to $290.16, Coinbase 3.4% to $96.83, Constellation 2.6% and Amazon 2.0%. SpaceX fell 1.4% and Tesla 0.5%."
   },
   {
    "kind": "para",
@@ -33,16 +33,16 @@
    "n": 1,
    "group": "markets",
    "name": "Bitcoin · score 14",
-   "short": "Fear & Greed 14 · down 25.5% in 30 days · down 49.2% in a year",
-   "text": "Fear & Greed reads 14, Extreme Fear, a 38th day under 20. Bitcoin is down 25.5% in 30 days and 49.2% in a year. Caution: every Bitcoin buy from mid-November lost money in its 30 days."
+   "short": "Fear & Greed 14 · down 25.8% in 30 days · down 49.4% in a year",
+   "text": "Fear & Greed reads 14, Extreme Fear, a 38th day under 20. Bitcoin is down 25.8% in 30 days and 49.4% in a year. Caution: every Bitcoin buy from mid-November lost money in its 30 days."
   },
   {
    "kind": "buy",
    "n": 2,
    "group": "markets",
-   "name": "Coinbase · score 15",
-   "short": "RSI 38 · 43.4% under its 200-day average · near the bottom of its 1-year range",
-   "text": "RSI 38, 43.4% under its 200-day average, near the bottom of its one-year range; down 15.2% in 30 days and 60.8% in a year. Very low stock readings came before above-average 30-day gains in the tests. It moves with Bitcoin, which fell again this weekend."
+   "name": "Coinbase · score 16",
+   "short": "RSI 41 · 41.3% under its 200-day average · near the bottom of its 1-year range",
+   "text": "RSI 41, 41.3% under its 200-day average, near the bottom of its one-year range; down 5.0% in 30 days and 60.5% in a year. Very low stock readings came before above-average 30-day gains in the tests. It moves with Bitcoin, which fell again today."
   },
   {
    "kind": "buy",
@@ -300,13 +300,13 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-20T20:10:00-05:00",
+   "at": "2026-12-21T16:10:00-05:00",
    "missing": [],
-   "mode": "coins",
-   "of": 2,
-   "read": 2,
+   "mode": "full",
+   "of": 13,
+   "read": 13,
    "stale": [],
-   "stocks_dated": "2026-12-18"
+   "stocks_dated": "2026-12-21"
   },
   {
    "kind": "idea",
