@@ -3,38 +3,38 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Sun, Dec 20 · data as of 4:34 PM ET · stocks at Friday's close"
+   "text": "Mon, Dec 21 · data as of 8:45 AM ET · stocks at Friday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Bitcoin slips 1.2% to $46,614 as the crypto fear gauge stays at 13."
+   "text": "Bitcoin fell 3.5% to $44,992 and Solana 4.1% as the crypto fear gauge sat at 14."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin fell 1.2% to $46,614; Solana is down 0.3% at $60.",
-   "text": "Bitcoin is down 1.2% at $46,614 and Solana 0.3% at $60.00. Bitcoin is down 24.7% in 30 days and Solana 17.6%. The crypto Fear & Greed index still reads 13, Extreme Fear. Stocks closed Friday and open again Monday. I found no news that explains today's drop."
+   "short": "Bitcoin fell 3.5% to $44,992; Solana fell 4.1% to $57.56.",
+   "text": "Bitcoin fell 3.5% to $44,992 and Solana 4.1% to $57.56, after a weekend bounce stalled short of $47,500. Bitcoin is down 25.5% in 30 days. The whole crypto market is worth about $1.67 trillion, down 16.6% in a month, while Nasdaq 100 futures rose. Stocks open today after Friday's gains: Tesla +4.6%, NVIDIA +2.5%."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "Tesla rose 4.6% Friday; Mineralys fell 5.9% before its FDA ruling.",
-   "text": "Stock markets are shut until Monday. On Friday the Dow added about 600 points, its third gain in a row, as consumer mood hit a 10-month high. Tesla rose 4.6% and NVIDIA 2.5%. Mineralys fell 5.9% to a new 52-week low ahead of its FDA ruling due Dec 22."
+   "short": "SpaceX scrubbed its Starship flight over a pad leak; retry today at 4 PM.",
+   "text": "SpaceX called off Starship Flight 16 on Sunday about 20 minutes before launch because of a leak in the ground fuel system, not the rocket. It tries again today from 4 PM ET, with Tuesday as a backup before a holiday break. Mineralys gets its FDA ruling tomorrow."
   },
   {
    "kind": "para",
    "n": 3,
-   "short": "Bitcoin 13 and Coinbase 15 read Very low; the NVIDIA buy missed.",
-   "text": "Bitcoin (13) and Coinbase (15) read Very low. The NVIDIA buy from Nov 20 reached its 30-day check down 3.3% while the S&P 500 rose 1.9%; none of the four market buys judged so far has been right. New game picks: Wave Race 64 and Castlevania Legacy of Darkness to buy, 007 The World Is Not Enough to sell."
+   "short": "Bitcoin 14 and Coinbase 15 read Very low; Coinbase's Dec 16 buy is up 8.2%.",
+   "text": "Bitcoin (14) and Coinbase (15) read Very low; Turok joins the game buys. Coinbase's buy from Dec 16 is up 8.2%. Of last week's game picks, most buys rose and the sells split; none has reached its 3-month check. The four market buys judged so far all missed. Moon shots: 8 of 10 beat the S&P 500 so far, +15.7% against −1.4%."
   },
   {
    "kind": "buy",
    "n": 1,
    "group": "markets",
-   "name": "Bitcoin · score 13",
-   "short": "Fear & Greed 13 · down 24.7% in 30 days · down 47.2% in a year",
-   "text": "Fear & Greed reads 13, Extreme Fear, for a 37th day under 20. Bitcoin is down 24.7% in 30 days and 47.2% in a year. Caution: every Bitcoin buy from mid-November lost money in its 30 days."
+   "name": "Bitcoin · score 14",
+   "short": "Fear & Greed 14 · down 25.5% in 30 days · down 49.2% in a year",
+   "text": "Fear & Greed reads 14, Extreme Fear, a 38th day under 20. Bitcoin is down 25.5% in 30 days and 49.2% in a year. Caution: every Bitcoin buy from mid-November lost money in its 30 days."
   },
   {
    "kind": "buy",
@@ -42,39 +42,39 @@
    "group": "markets",
    "name": "Coinbase · score 15",
    "short": "RSI 38 · 43.4% under its 200-day average · near the bottom of its 1-year range",
-   "text": "RSI 38, 43.4% under its 200-day average, near the bottom of its one-year range; down 15.2% in 30 days and 60.8% in a year. Very low stock readings came before above-average 30-day gains in the tests."
+   "text": "RSI 38, 43.4% under its 200-day average, near the bottom of its one-year range; down 15.2% in 30 days and 60.8% in a year. Very low stock readings came before above-average 30-day gains in the tests. It moves with Bitcoin, which fell again this weekend."
   },
   {
    "kind": "buy",
    "n": 3,
    "group": "collectibles",
    "name": "Pokemon Snap (N64, boxed) · score 5",
-   "short": "20.6% under its 12-month average · down 17.7% in a month · 0.43 sales a day",
-   "text": "20.6% under its 12-month average, down 17.7% in a month and 11.6% in a year, at the bottom of its range; 0.43 sales a day. Games this far under their usual price rose the next month about two times in three."
+   "short": "20.6% under its 12-month average · down 14.1% in a month · 0.43 sales a day",
+   "text": "20.6% under its 12-month average, down 14.1% in a month and 11.6% in a year, at the bottom of its range; 0.43 sales a day. Games this far under their usual price rose the next month about two times in three."
   },
   {
    "kind": "buy",
    "n": 4,
    "group": "collectibles",
    "name": "Wave Race 64 (N64, loose) · score 12",
-   "short": "14.6% under its 12-month average · down 20.5% in a month · 2 sales a day",
-   "text": "New today. 14.6% under its 12-month average, down 20.5% in a month and 19.0% in a year, at the bottom of its range; about 2 sales a day."
+   "short": "14.6% under its 12-month average · down 19.9% in a month · 2 sales a day",
+   "text": "14.6% under its 12-month average, down 19.9% in a month and 19.0% in a year, at the bottom of its range; about 2 sales a day."
   },
   {
    "kind": "buy",
    "n": 5,
    "group": "collectibles",
-   "name": "Castlevania Legacy of Darkness (N64, loose) · score 13",
-   "short": "14.0% under its 12-month average · down 14.7% in a month · 1 sale a day",
-   "text": "New today. 14.0% under its 12-month average, down 14.7% in a month and 15.3% in a year, at the bottom of its range; about 1 sale a day."
+   "name": "Turok Dinosaur Hunter (N64, loose) · score 14",
+   "short": "13.5% under its 12-month average · down 16.6% in a month · 1 sale a day",
+   "text": "New today. 13.5% under its 12-month average, down 16.6% in a month and 2.0% in a year, near the bottom of its range; about 1 sale a day."
   },
   {
    "kind": "sell",
    "n": 1,
    "group": "collectibles",
    "name": "Mario Party 6 (GameCube, boxed) · score 100",
-   "short": "26.6% over its 12-month average · up 16.5% in a month · 1 sale a day",
-   "text": "26.6% over its 12-month average, up 16.5% in a month and 25.9% in a year, at the top of its range; about 1 sale a day. Games this far over their usual price fell the next month about two times in three."
+   "short": "32.6% over its 12-month average · up 22.0% in a month · 1 sale a day",
+   "text": "32.6% over its 12-month average, up 22.0% in a month and 31.9% in a year, at the top of its range; about 1 sale a day. Games this far over their usual price fell the next month about two times in three."
   },
   {
    "kind": "sell",
@@ -90,13 +90,13 @@
    "group": "collectibles",
    "name": "007 World Is Not Enough (N64, loose) · score 100",
    "short": "28.1% over its 12-month average · up 34.1% in a month · 2 sales a day",
-   "text": "New today. 28.1% over its 12-month average, up 34.1% in a month and 16.3% in a year, at the top of its range; about 2 sales a day."
+   "text": "28.1% over its 12-month average, up 34.1% in a month and 16.3% in a year, at the top of its range; about 2 sales a day."
   },
   {
    "kind": "dot",
    "n": 1,
    "name": "Longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 37 days, the longest since 2023.",
+   "short": "Crypto Fear & Greed has stayed under 20 for 38 days, the longest since 2023.",
    "text": "The gauge has read under 20 every day since Nov 14. That passes the 32 days from Feb 1 to Mar 4, 2026, the longest run before it in readings back to Oct 2023 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
@@ -112,8 +112,8 @@
    "kind": "dot",
    "n": 3,
    "name": "Extreme fear has come before gains",
-   "short": "Bitcoin rose in 30 days after 54 of 77 days with the gauge at 13 or less.",
-   "text": "Of 77 days since Oct 2023 with the gauge at 13 or under and a price 30 days later, Bitcoin was higher 30 days on after 54. The six newest, Nov 14 to 20, all lost more than 23% (checked on the stored history).",
+   "short": "Bitcoin rose in 30 days after 60 of 89 days with the gauge at 14 or less.",
+   "text": "Of 89 days since Oct 2023 with the gauge at 14 or under and a price 30 days later, Bitcoin was higher 30 days on after 60. The seven newest, Nov 14 to 21, all lost more than 24% (checked on the stored history).",
    "since": "Nov 14, 2026"
   },
   {
@@ -290,23 +290,29 @@
   {
    "kind": "showtime",
    "n": 1,
-   "date": "2026-12-20",
-   "name": "Starship Flight 16",
+   "date": "2026-12-21",
+   "name": "Starship Flight 16, second try",
    "touches": "SpaceX",
-   "short": "SpaceX will try to recover both stages, which no one has done.",
-   "text": "SpaceX targets Sunday, Dec 20, at 3:00 PM Central, and the FAA gave its approval on Dec 17. It plans to recover both the booster and the upper stage and to release 24 Starlink satellites. A clean flight or a failure could move SpaceX's shares.",
-   "link": "https://www.spacelaunchschedule.com/launch/starship-starlink-group-31-3-starship-flight-16/"
+   "short": "SpaceX tries to catch both stages, a first, after Sunday's scrub.",
+   "text": "SpaceX scrubbed Sunday over a ground fuel leak and now aims for today, Dec 21, 4:00 to 5:15 PM ET, with Tuesday as a backup before a break until Jan 4. It plans to catch the booster and, about 22.5 hours later, the upper stage. A clean flight or a failure could move SpaceX's shares.",
+   "link": "https://cosmicherald.com/article/starship-flight-16-scrubbed-ground-propellant-leak-retry-december-2026"
   },
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-20T16:12:00-05:00",
+   "at": "2026-12-20T20:10:00-05:00",
    "missing": [],
    "mode": "coins",
    "of": 2,
    "read": 2,
    "stale": [],
    "stocks_dated": "2026-12-18"
+  },
+  {
+   "kind": "idea",
+   "n": 0,
+   "short": "Use one cutoff for the fear streak: the ping says 39 days, the dot 38.",
+   "text": "The digest's RARE line counts Extreme Fear days (under 25) and gets 39; the Connecting dots streak counts days under 20 and gets 38. Pick one cutoff so the ping and the page agree."
   }
  ]
 }
