@@ -434,6 +434,12 @@ const vcWait = (el, ...names) => {
   return true;
 };
 // light or dark page: read the text colour the host gives us (works whatever way the host switches themes)
+// Always black (the owner's call, Dec 22, 2026), whatever the phone or the app is set to. In Claude the viewer copies the app's
+// theme onto the page (data-mode), and data-mode-pin is the viewer's own way to hold one; this sets both and puts them back if
+// they change. On the website the colours are dark to begin with.
+const vcBlack = () => { const h = document.documentElement; for (const k of ['data-mode-pin', 'data-mode']) if (h.getAttribute(k) !== 'dark') h.setAttribute(k, 'dark'); };
+vcBlack();
+if (typeof MutationObserver === 'function') new MutationObserver(vcBlack).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'data-mode-pin', 'data-theme'] });
 const vcInkMode = () => {
   const root = document.querySelector('.vc'); if (!root) return;
   const c = getComputedStyle(root).color;
@@ -450,7 +456,7 @@ vcInkMode();
 (() => {
   try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', vcInkMode); } catch (e) { /* old browser */ }
   if (typeof MutationObserver !== 'function') return;
-  const mo = new MutationObserver(vcInkMode), attrs = { attributes: true, attributeFilter: ['class', 'style', 'data-theme'] };
+  const mo = new MutationObserver(vcInkMode), attrs = { attributes: true, attributeFilter: ['class', 'style', 'data-theme', 'data-mode'] };
   mo.observe(document.documentElement, attrs);
   if (document.body) mo.observe(document.body, attrs);
   if (document.head) mo.observe(document.head, { childList: true, subtree: true, characterData: true });
