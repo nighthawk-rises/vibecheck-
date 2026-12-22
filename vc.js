@@ -464,6 +464,8 @@ dash.draw('cardnote', (el) => {
   const t = r && r.note ? String(r.note).replace(/\d{4}-\d{2}-\d{2}/g, (x) => vcShortDate(vcDate(x))) : '';
   el.textContent = t; el.hidden = !t;
 });
+// the card's line of past, written by the scoring script ("64% under its record · a usual day moves 1.1%")
+dash.draw('past', (el) => { const r = vcRow(el), t = r && r.past ? String(r.past) : ''; el.textContent = t; el.hidden = !t; });
 dash.draw('chglabel', (el) => { const v = vcVal(el); el.textContent = v == null ? '1Y' : (v === 'Since IPO' ? 'IPO' : String(v)); });
 dash.draw('num', (el) => {
   const v = vcVal(el);
@@ -593,7 +595,7 @@ document.addEventListener('click', (e) => {
   vcStore.set('vc-board-sort', JSON.stringify(vcBoardSort));
   document.querySelectorAll('[data-draw="board"]').forEach((el) => vcBoard(el));
 });
-// Phones: the scale stands upright (Buy at the top, Sell at the bottom) and each market gets its own row beside it
+// Phones: the scale stands upright (Cold at the top, Hot at the bottom) and each market gets its own row beside it
 // with its score written out, instead of a tower of markers over a short bar (Nov 15, 2026).
 const vcMeterTall = (el, rows, W) => {
   const n = rows.length, rowH = 40, padT = 30, padB = 30;
@@ -612,7 +614,7 @@ const vcMeterTall = (el, rows, W) => {
   [20, 40, 60, 80].forEach((t) => svg.append('line').attr('x1', bx - 5).attr('x2', bx + 5).attr('y1', y(t)).attr('y2', y(t)).style('stroke', 'var(--color-panel)').attr('stroke-width', 2));
   const cap = (txt, yy, strong) => svg.append('text').attr('x', bx).attr('y', yy).attr('text-anchor', 'middle').attr('font-size', 10.5).attr('font-weight', 700)
     .attr('letter-spacing', '.12em').style('fill', strong ? 'var(--color-fg)' : 'var(--color-fg-muted)').text(txt);
-  cap('BUY', padT - 14, true); cap('SELL', H - padB + 22, true);
+  cap('COLD', padT - 14, true); cap('HOT', H - padB + 22, true);
   [[10, 'VERY LOW'], [30, 'LOW'], [50, 'NORMAL'], [70, 'HIGH'], [90, 'VERY HIGH']].forEach(([v, t]) => svg.append('text').attr('x', bx - 14).attr('y', y(v)).attr('dy', '0.35em')
     .attr('text-anchor', 'end').attr('font-size', 9.5).attr('font-weight', 600).attr('letter-spacing', '.1em').style('fill', 'var(--color-fg-muted)').text(t));
   rows.forEach((r, i) => {
@@ -642,7 +644,7 @@ const vcMeter = (el) => {
   const d = vcData('snapshot');
   el.replaceChildren();
   if (d.status !== 'ok') return;
-  // Bitcoin's score is the crypto Fear & Greed value, so its index would sit on the same spot twice
+  // the crypto Fear & Greed index is a gauge, not a market: Bitcoin's own score stands for it here
   const rows = d.data.filter((r) => vcNum(r.heat) != null && r.group !== 'Collectibles' && !VC_DROPPED.has(r.id) && !(r.id === 'fng' && d.data.some((x) => x.id === 'btc' && vcNum(x.heat) != null))).map((r) => ({ ...r, h: vcNum(r.heat) })).sort((a, b) => a.h - b.h);
   if (!rows.length) return;
   const W = Math.max(300, el.clientWidth);
@@ -750,10 +752,10 @@ dash.draw('today', (el) => {
     .forEach((r) => el.appendChild(vcExpand(r.short, r.text, 'story')));
   if (!el.childNodes.length) el.textContent = '—';
 });
-const vcPickList = (rows) => {
+const vcPickList = (rows, none) => {
   const list = document.createElement('div'); list.className = 'vc-picklist';
   if (!rows.length) {
-    const p = document.createElement('div'); p.className = 'vc-pick'; const s = document.createElement('span'); s.textContent = 'Nothing stands out today.';
+    const p = document.createElement('div'); p.className = 'vc-pick'; const s = document.createElement('span'); s.textContent = none || 'Nothing stands out today.';
     p.appendChild(s); list.appendChild(p); return list;
   }
   rows.forEach((r) => {
@@ -763,29 +765,33 @@ const vcPickList = (rows) => {
   });
   return list;
 };
-// Best buys and sells, one block per group (a group with no picks today is left out)
+// Coldest and hottest markets, and the best game buys and sells: one block per group. Markets stopped being buys and
+// sells on Dec 22, 2026; a write-up from before then still shows its own rows.
 dash.draw('pickgroups', (el) => {
   const d = vcData('summary');
   el.replaceChildren();
   if (vcWait(el, 'summary') || d.status !== 'ok') return;
-  const all = d.data.filter((r) => r && (r.kind === 'buy' || r.kind === 'sell')).sort((a, b) => (+a.n) - (+b.n));
+  const all = d.data.filter((r) => r && ['buy', 'sell', 'cold', 'hot'].includes(r.kind)).sort((a, b) => (+a.n) - (+b.n));
+  const SIDES = { buy: ['Best buys', '--vc-vlow', 'Nothing stands out today.'], sell: ['Best sells', '--vc-vhigh', 'Nothing stands out today.'],
+    cold: ['Coldest', '--vc-vlow', 'No market is very cold today.'], hot: ['Hottest', '--vc-vhigh', 'No market is very hot today.'] };
   const col = (side, rows) => {
     const w = document.createElement('div'); const h = document.createElement('h3');
-    const dot = document.createElement('span'); dot.style.background = side === 'buy' ? 'var(--vc-vlow)' : 'var(--vc-vhigh)';
-    h.append(dot, document.createTextNode(side === 'buy' ? 'Best buys' : 'Best sells'));
-    w.append(h, vcPickList(rows.filter((r) => r.kind === side)));
+    const dot = document.createElement('span'); dot.style.background = 'var(' + SIDES[side][1] + ')';
+    h.append(dot, document.createTextNode(SIDES[side][0]));
+    w.append(h, vcPickList(rows.filter((r) => r.kind === side), SIDES[side][2]));
     return w;
   };
+  const sidesOf = (g, rows) => g === 'markets' && !rows.some((r) => r.kind === 'buy' || r.kind === 'sell') ? ['cold', 'hot'] : ['buy', 'sell'];
   const only = el.dataset.group || '';
   const groups = VC_PICK_GROUPS.filter(([g]) => !only || g === only).map(([g, name, what]) => [g, name, what, all.filter((r) => vcRowGroup(r) === g)]).filter((x) => only || x[3].length);
-  if (!groups.length) { const box = document.createElement('div'); box.className = 'vc-picks'; box.append(col('buy', []), col('sell', [])); el.appendChild(box); return; }
+  if (!groups.length) { const box = document.createElement('div'); box.className = 'vc-picks'; box.append(...sidesOf(only, []).map((x) => col(x, []))); el.appendChild(box); return; }
   groups.forEach(([g, name, what, rows]) => {
     const box = document.createElement('div'); box.className = 'vc-picks'; box.dataset.group = g;
     const lab = document.createElement('p'); lab.className = 'vc-pg-name';
     const b = document.createElement('b'); b.appendChild(vcTipSpan('pg_' + g, name));
     const sp = document.createElement('span'); sp.textContent = ' · ' + what;
     lab.append(b, sp);
-    box.append(lab, col('buy', rows), col('sell', rows));
+    box.append(lab, ...sidesOf(g, rows).map((x) => col(x, rows)));
     el.appendChild(box);
   });
 });
@@ -808,7 +814,7 @@ dash.draw('longshots', (el) => {
     const sm = mk('summary');
     const nmw = mk('span', 'nmw');
     const nm = mk('b', null, r.ticker ? r.name : String(r.name || '').split(' · ')[0]);
-    if (r.ticker) nm.appendChild(mk('span', 'tk', r.ticker));
+    if (r.ticker) nm.append(' ', mk('span', 'tk', r.ticker));  // the space lets the ticker wrap on a phone
     nmw.append(nm);
     const below = price > 0 && high > 0 ? Math.round((1 - price / high) * 100) : null;
     const bh = mk('span', 'r bh', below == null ? '—' : below > 0 ? below + '%' : 'At high');
@@ -1015,8 +1021,8 @@ dash.draw('bcount', (el) => { const n = vcBasketCount(el.dataset.market); if (n)
 
 // ---------------------------------------------------------------- hover notes
 const VC_TEXT = {
-  ratinghdr: ['Rating', 'The band the score falls in: Very low 0 to 19, Low 20 to 39, Normal 40 to 59, High 60 to 79, Very high 80 to 100.', "Green leans buy and red leans sell. In the tests only the two ends meant much. Hover a market's rating for what it means there."],
-  score: ['Score', "Out of 100: how stretched a market is against its usual level. Higher is hotter. Hover a market's score to see what goes into it."],
+  ratinghdr: ['Rating', 'The band the score falls in: Very low 0 to 19, Low 20 to 39, Normal 40 to 59, High 60 to 79, Very high 80 to 100.', "Green is cold, red is hot. It describes the market; it doesn't say where the price goes next. Hover a market's rating for what it means there."],
+  score: ['Score', "Out of 100: how a market feels next to its own past 3 years. 0 is the coldest, 100 the hottest. Hover a market's score to see what goes into it."],
   rsi: ['RSI, the Relative Strength Index', "J. Welles Wilder's 1978 gauge of how hard a price has moved. It compares the average size of up days with down days over the last 14 days, on a 0 to 100 scale: under 30 means a sharp fall, over 70 a fast climb.", "Where it comes from: Claude's script works it out each morning from stored daily closes (Yahoo Finance for the past, then Public.com for stocks and Coinbase or CoinGecko for crypto)."],
   range: ['Place in the one-year range', "Where today's price sits between the past year's lowest close (0%) and highest close (100%)."],
   range_ipo: ['Place in the range since the IPO', "Where today's price sits between the lowest close (0%) and highest close (100%) since SpaceX listed in June."],
@@ -1037,11 +1043,14 @@ const VC_TEXT = {
   count: ['How many', 'How many readings fell in that band. Daily readings overlap, so many days can share one stretch of the market; month counts are cleaner.'],
   fixed: ['Fixed lines', 'Each gauge is turned into a score the same way every day, against set limits, rather than against how the asset behaved last year.'],
   mood: ['Mood gauge', "A read of how hot or cold a market feels, like a Fear & Greed index. It describes the market; it doesn't tell you when to buy or sell."],
+  ranked: ['Ranked against its own past', "Each part is compared with the same reading on every day of that market's past 3 years. Lower than on all of them gives 0, higher than on all of them gives 100. A calm market and a jumpy one are each held to their own normal."],
+  downdays: ['Down days', "The size of the falls over the past month's trading days (30 days for coins). Sharp falls count as cold, calm days as hot."],
   sp500: ['S&P 500', 'An index of 500 of the biggest US companies, the usual yardstick for the stock market as a whole.'],
   etf: ['Fund (ETF)', 'An exchange-traded fund: a basket you buy and sell like a single stock. VOO holds the S&P 500 companies, GLD holds gold, SLV holds silver, and CPER tracks copper prices.'],
   longshot: ['Moon shots', "The ten most undervalued assets Claude has found outside this page, where a win could pay several times what a loss would cost. Ranked by how sure Claude is: #1 is its strongest case. A pick keeps its place until news changes the case. Most moon shots fail; one win can pay for several misses.", 'Picked from news and price searches, not scored. Tap a pick for the case for and against. The record below checks each one against the S&P 500.'],
-  record: ['Are the picks working?', 'Every buy and sell call from Best buys and sells, in two groups: markets checked 30 days after they were first listed, collectibles 3 months after, with a second look at 6. A buy is right if the price rose, a sell if it fell.', 'The yardstick shows what simply holding did over the same days: the S&P 500 for markets, the whole N64 and GameCube baskets for games.'],
-  pg_markets: ['Markets', 'Crypto and stocks, listed only at Very low or Very high, the two bands the tests backed. Each call is judged 30 days after it was first listed.'],
+  record: ['Are the picks working?', 'Every game buy and sell, checked 3 months after it was first listed, with a second look at 6. A buy is right if the price rose, a sell if it fell. The markets group holds the buys made before Dec 22, 2026, each checked after 30 days; since then markets are listed as cold or hot, not as buys and sells.', 'The yardstick shows what simply holding did over the same days: the S&P 500 for markets, the whole N64 and GameCube baskets for games.'],
+  pg_markets: ['Markets', 'The coldest and hottest crypto and stock, listed only at Very low (under 20) or Very high (80 and up). These are facts, not calls: in the tests neither end said which way prices went next. Tap one for what followed in its own past.'],
+  rec_markets: ['Markets', 'The market buys made before Dec 22, 2026. Each is judged 30 days after it was first listed. No new ones are added.'],
   pg_collectibles: ['Collectibles', 'Single games far under or over their own 12-month average, up to three a side, one copy per game. Their record is kept apart and judged after 3 months, with a second look at 6.', "Why longer: games sell slowly, the edge in the tests built over months, and eBay's fee of about 13% plus shipping eats a quick flip."],
   itemheat: ['Hottest and coldest', "Each item's heat: 60% its gap to its own 12-month average, 40% its move over the past month. It is the same score the game picks use: 30 or under is a buy, 70 or over a sell.", 'Items without enough price history yet show only in the full list.'],
   gamesyard: ['All games', 'What the whole N64 and GameCube baskets did over the same months as the picks: an even split across every game. It shows how the market moved without picking.'],
@@ -1050,10 +1059,10 @@ const VC_TEXT = {
   spotted: ['Since spotted', 'The change in price since Claude first listed it here.'],
   moonrec: ['Record', 'Each moon shot against the same money in the S&P 500 (VOO) over the same days. The headline uses the fixed 30-day check once picks reach it, so dropping a loser early can\u2019t help the record; before then it shows the record so far.', 'Averages give each pick the same weight.'],
   dots: ['Connecting dots', "Patterns Claude spots across everything on this page and its history, checked against the numbers. One can stay up for days while it still holds.", 'Some days have none.'],
-  board: ['At a glance', 'Score out of 100 and the rating it earns. Green leans buy, red leans sell.', 'Click a heading to sort by it, again to flip. It starts greenest first.'],
-  meter: ['Buy or sell', 'Each market on one scale, from buy on the left to sell on the right. Hover a marker for its score.'],
+  board: ['At a glance', 'Score out of 100 and the rating it earns. Green is cold, red is hot.', 'Click a heading to sort by it, again to flip. It starts coldest first.'],
+  meter: ['Cold or hot', 'Each market on one scale, from cold to hot, next to its own past 3 years. Hover a marker for its score.'],
   basket_pokemon: ['Pokémon sealed (English)', 'Every English main-set booster box since 2020, plus the Elite Trainer Box of each special set (those have no booster box): 40 in all. Launch is the US list price, shown but not scored.', "Prices are PriceCharting's, built from eBay sales; the changes compare with its month-end prices."],
-  basket_retro: ['N64 & GameCube (used)', "136 games, loose and complete in box: PriceCharting's most popular on each console, minus hardware and variant editions.", "Prices come from PriceCharting's console price lists, one page per console, built from eBay sales; the changes compare with its month-end prices."],
+  basket_retro: ['N64 & GameCube (used)', "136 games, loose and complete in box: PriceCharting's most popular on each console, minus hardware and variant editions.", "Prices come from PriceCharting, built from eBay sales; the changes compare with its month-end prices."],
   rebal: ['Rebalanced', "At each month end the basket's money is moved around so every item holds an equal share again."],
   breadth: ['Games rising', "The share of the basket's games whose price rose over the past month. Flat ones count half."],
   breadth_box: ['Boxes rising', "The share of the basket's boxes whose price rose over the past month. Flat ones count half."],
@@ -1071,18 +1080,18 @@ const VC_TEXT = {
   right: ['Right', 'A buy counts as right if the price rose over the time after it was picked, 30 days for markets and 3 months for collectibles; a sell, if it fell.', 'Luck alone: how often each asset moved the call\u2019s way over the same length of time in the three years before, averaged over the picks. Prices rise in most months, so a buy can be right more than half the time by chance. Beating this number is what counts.'],
 };
 const VC_BAND_RANGE = { 'Very low': '0 to 19', 'Low': '20 to 39', 'Normal': '40 to 59', 'High': '60 to 79', 'Very high': '80 to 100' };
-const VC_BAND_MEAN = { 'Very low': 'Far under its usual level, after a hard fall.', 'Low': 'Under its usual level.', 'Normal': 'Near its usual level.', 'High': 'Over its usual level.', 'Very high': 'Far over its usual level, after a strong run.' };
+const VC_BAND_MEAN = { 'Very low': 'Among the coldest days of its past 3 years.', 'Low': 'Colder than usual for its past 3 years.', 'Normal': 'Near the middle of its past 3 years.', 'High': 'Hotter than usual for its past 3 years.', 'Very high': 'Among the hottest days of its past 3 years.' };
+const VC_BAND_SPCX = { 'Very low': 'Far under its usual level, after a hard fall.', 'Low': 'Under its usual level.', 'Normal': 'Near its usual level.', 'High': 'Over its usual level.', 'Very high': 'Far over its usual level, after a strong run.' };
 const VC_BAND_FNG = { 'Very low': 'Deep fear.', 'Low': 'Fear.', 'Normal': 'Neither fear nor greed.', 'High': 'Greed.', 'Very high': 'Deep greed.' };
 const VC_BAND_COLL = { 'Very low': 'Prices far under their usual level.', 'Low': 'Prices under their usual level.', 'Normal': 'Prices near their usual level.', 'High': 'Prices over their usual level.', 'Very high': 'Prices far over their usual level.' };
-const VC_BAND_COLOR = { 'Very low': 'Green leans buy.', 'Low': 'Light green: a mild lean to buy.', 'Normal': 'No lean either way.', 'High': 'Orange: a mild lean to sell.', 'Very high': 'Red leans sell.' };
+const VC_BAND_COLOR = { 'Very low': 'Green means cold.', 'Low': 'Light green means cool.', 'Normal': '', 'High': 'Orange means warm.', 'Very high': 'Red means hot.' };
 const VC_TESTED = {
-  stock: { 'Very low': 'In the tests, the biggest 30-day gains of any band followed.', 'Low': 'In the tests, about an ordinary month followed, so this is not a buy signal on its own.', 'Normal': 'In the tests, about an ordinary month followed.', 'High': 'In the tests, weaker months than usual followed, though not falls on average.', 'Very high': 'In the tests, weaker months than usual followed, though not falls on average.' },
-  cnnfg: { 'Very low': 'In the tests, the S&P 500 gained more than usual over the next 30 days.', 'Low': 'In the tests, about an ordinary month followed for the S&P 500.', 'Normal': 'In the tests, about an ordinary month followed for the S&P 500.', 'High': 'In the tests, about an ordinary month followed for the S&P 500.', 'Very high': 'Too few readings this high in the tests to say.' },
-  fng: { 'Very low': 'In the tests, Bitcoin rose over the next 30 days more often than usual.', 'Low': 'In the tests, weaker months than usual followed for Bitcoin.', 'Normal': 'In the tests, about an ordinary month followed for Bitcoin.', 'High': 'In the tests, about an ordinary month followed for Bitcoin.', 'Very high': 'In the tests, flat months followed for Bitcoin.' },
+  stock: { 'Very low': "In the tests, prices were higher a month later about as often as after any other day: a low score doesn't mean a rise is near.", 'Low': 'In the tests, about an ordinary month followed.', 'Normal': 'In the tests, about an ordinary month followed.', 'High': 'In the tests, about an ordinary month followed.', 'Very high': "In the tests, about an ordinary month followed: a high score doesn't mean a fall is near." },
+  fng: { 'Very low': 'In the tests, Bitcoin was lower a month after deep fear began more often than higher, but only a few such spells are on record.', 'Low': 'In the tests, about an ordinary month followed for Bitcoin.', 'Normal': 'In the tests, about an ordinary month followed for Bitcoin.', 'High': 'In the tests, about an ordinary month followed for Bitcoin.', 'Very high': 'Too few readings this high in the tests to say.' },
 };
 const VC_BAND_ID = { 'Very low': 'vlow', 'Low': 'low', 'Normal': 'norm', 'High': 'high', 'Very high': 'vhigh' };
 const vcTestedNote = (key, band) => {
-  const blk = { stock: 'stocks', cnnfg: 'cnn', fng: 'fng' }[key]; if (!blk || !VC_BAND_ID[band]) return null;
+  const blk = { stock: 'stocks', fng: 'fng' }[key]; if (!blk || !VC_BAND_ID[band]) return null;
   const d = vcData('evidence'); if (d.status !== 'ok') return null;
   const r = d.data.find((x) => x.id === blk + '-' + VC_BAND_ID[band]);
   return r && r.note ? r.note : null;
@@ -1093,11 +1102,10 @@ const VC_TESTED_ALL = {
   pokemon: 'A mood gauge only. In the tests, hot boxes kept rising, so this is not a buy or sell call.',
   sports: 'A mood gauge only. Sold prices for sports boxes are thin, and the tests on them are too small to trust yet.',
 };
-const VC_KEY = { btc: 'fng', fng: 'fng', cnnfg: 'cnnfg', sol: 'stock', tsla: 'stock', googl: 'stock', amzn: 'stock', coin: 'stock', nvda: 'stock', ceg: 'stock', spcx: 'spcx', retro: 'retro', pokemon: 'pokemon', sports: 'sports' };
+const VC_KEY = { btc: 'stock', fng: 'fng', cnnfg: 'cnnfg', sol: 'stock', tsla: 'stock', googl: 'stock', amzn: 'stock', coin: 'stock', nvda: 'stock', ceg: 'stock', spcx: 'spcx', retro: 'retro', pokemon: 'pokemon', sports: 'sports' };
 const VC_SCORE = {
-  stock: 'From three gauges: RSI (35%), place in the one-year range (30%) and gap to the 200-day average (35%). Higher means more stretched.',
-  spcx: 'From RSI, place in the range since the June IPO and the gap to the average since then. Higher means more stretched.',
-  btc: "Bitcoin's score is the official Fear & Greed index, used as is. Higher means more greed.",
+  stock: 'Four equal parts, each ranked against its own past 3 years: RSI, place in the one-year range, gap to the 200-day average, and how sharp the past month\u2019s down days were. 0 is the coldest, 100 the hottest.',
+  spcx: 'From RSI, place in the range since the June IPO and the gap to the average since then, on fixed lines: too little past yet to rank it against. Higher means hotter.',
   fng: "alternative.me's daily index. Higher means more greed.",
   retro: "Across {n} games, loose and boxed: the typical game's gap to its own 12-month average (about half), the typical move over the past month (about a third) and the share of games rising.",
   pokemon: "Across {n} boxes: the typical box's gap to its own 12-month average (about half), the typical move over the past month (about a third) and the share of boxes rising.",
@@ -1112,8 +1120,8 @@ const vcTipContent = (el) => {
     const band = el.dataset.band || (r && r.rating) || el.textContent.trim();
     if (!VC_BAND_RANGE[band]) return null;
     const key = id ? VC_KEY[id] : null;
-    const mean = (key === 'fng' || key === 'cnnfg') ? VC_BAND_FNG[band] : (key === 'retro' || key === 'pokemon' || key === 'sports') ? VC_BAND_COLL[band] : VC_BAND_MEAN[band];
-    const out = [band + ' · ' + VC_BAND_RANGE[band], mean + ' ' + VC_BAND_COLOR[band]];
+    const mean = (key === 'fng' || key === 'cnnfg') ? VC_BAND_FNG[band] : (key === 'retro' || key === 'pokemon' || key === 'sports') ? VC_BAND_COLL[band] : key === 'spcx' ? VC_BAND_SPCX[band] : VC_BAND_MEAN[band];
+    const out = [band + ' · ' + VC_BAND_RANGE[band], (mean + ' ' + VC_BAND_COLOR[band]).trim()];
     if (key) out.push(vcTestedNote(key, band) || (VC_TESTED[key] && VC_TESTED[key][band]) || VC_TESTED_ALL[key] || '');
     else out.push("Hover a market's rating for what this band has meant there.");
     return out;
@@ -1137,7 +1145,7 @@ const vcTipContent = (el) => {
     if (!id) return VC_TEXT.score;
     const r = vcSnapRow(id);
     const txt = String(VC_SCORE[id] || VC_SCORE[VC_KEY[id]] || VC_TEXT.score[1]);
-    return ['Score' + (r && r.heat != null ? ' ' + vcF('.0f')(r.heat) + ' of 100' : ''), txt.includes('{n}') ? txt.replace('{n}', vcBasketCount(id) || 'all the') : txt];
+    return ['Score' + (r && r.heat != null ? ' ' + vcF('.0f')(r.heat) + ' of 100' : ''), r && r.share ? r.share + '.' : '', txt.includes('{n}') ? txt.replace('{n}', vcBasketCount(id) || 'all the') : txt];
   }
   return VC_TEXT[k] || null;
 };
@@ -1214,6 +1222,15 @@ const vcSince = (el) => {
     return row(r.name, rt);
   });
   block('Rating changes', moved, 'No rating changed.');
+  if (scope === 'markets') {  // markets are no longer picks (Dec 22, 2026): the biggest score moves take the new picks' place
+    const sm = snap.filter((r) => r.id !== 'fng' && vcNum(r.heat) != null && vcNum(r.prev_heat) != null && Math.abs(r.heat - r.prev_heat) >= 3)
+      .sort((x, y) => Math.abs(y.heat - y.prev_heat) - Math.abs(x.heat - x.prev_heat)).slice(0, 3).map((r) => {
+        const t = document.createElement('span'); t.className = 'v'; const from = document.createElement('span'); from.className = 'from';
+        from.textContent = vcFmt(r.prev_heat, 'int') + ' → '; const to = document.createElement('span'); to.textContent = vcFmt(r.heat, 'int'); to.style.color = vcInk(vcBand(r.heat)[2]);
+        t.append(from, to); return row(r.name, t);
+      });
+    block('Score moves', sm, 'No score moved much.');
+  }
   const runDate = all.map((r) => r.asof).filter(Boolean).sort().pop();
   const short = (n) => String(n).replace(/, (loose|boxed)\)$/, ')');
   const seen = new Set();
@@ -1224,15 +1241,17 @@ const vcSince = (el) => {
     vcChipStyle(t, r.side === 'buy' ? 'Very low' : 'Very high');
     return row(short(r.name), t);
   });
-  block('New picks', fresh, 'No new picks.');
+  if (scope !== 'markets') block('New picks', fresh, 'No new picks.');
   const mv = [];
-  if (want(false)) snap.forEach((r) => { if (vcNum(r.chg1d) != null && VC_UNIT[r.id] === 'usd') mv.push([r.name, vcNum(r.chg1d)]); });
+  if (want(false)) snap.forEach((r) => { if (vcNum(r.chg1d) != null && VC_UNIT[r.id] === 'usd') mv.push([r.name, vcNum(r.chg1d), vcNum(r.usual_day)]); });
   if (want(true) && b.status === 'ok') b.data.forEach((r) => { if (vcNum(r.chg1d) != null) mv.push([r.market === 'retro' && r.platform ? r.name + ' (' + r.platform + ')' : r.name, vcNum(r.chg1d)]); });
   mv.sort((a, c) => Math.abs(c[1]) - Math.abs(a[1]));
   const seenMv = new Set();
-  block('Biggest moves', mv.filter(([n]) => !seenMv.has(n) && seenMv.add(n)).slice(0, 4).map(([n, v]) => {
+  block('Biggest moves', mv.filter(([n]) => !seenMv.has(n) && seenMv.add(n)).slice(0, 4).map(([n, v, us]) => {
     const t = document.createElement('span'); t.className = 'v ' + vcCls(v); t.textContent = vcFmt(v, 'spct');
-    return row(n, t);
+    const line = row(n, t);
+    if (us != null) { const u = document.createElement('span'); u.className = 'us'; u.textContent = 'usual day ' + vcF('.1f')(us) + '%'; line.firstChild.appendChild(u); }
+    return line;
   }), 'Nothing moved.');
 };
 dash.draw('since', vcSince);
@@ -2217,6 +2236,8 @@ const vcLookCapsule = (body, d, it) => {
     });
   };
   items('The write-up', kind('para'), (r) => [null, r.short || r.text, r.text]);
+  items('Coldest', kind('cold'), (r) => [r.name, r.short || r.text, r.text]);
+  items('Hottest', kind('hot'), (r) => [r.name, r.short || r.text, r.text]);
   items('Buys', kind('buy'), (r) => [r.name, r.short || r.text, r.text]);
   items('Sells', kind('sell'), (r) => [r.name, r.short || r.text, r.text]);
   items('Connecting dots', kind('dot'), (r) => [r.name, r.short || r.text, r.text]);

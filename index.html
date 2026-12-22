@@ -204,6 +204,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg)}
 .vc-heatbar .dot{position:absolute;top:2px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--color-panel);border:2.5px solid var(--vc-c,var(--color-fg));box-sizing:border-box}
 .vc-heatnum{font-size:13px;font-weight:700;font-variant-numeric:tabular-nums;min-width:1.6rem;text-align:right}
 .vc-why{font-size:12.5px;line-height:1.55;color:var(--color-fg-muted)}
+.vc-past{display:block}
 /* old or missing numbers (owner, Dec 10, 2026): said in words, never passed off as today's */
 .vc-stale{margin:-.45rem 0 0;font-size:12px;font-weight:600;line-height:1.35;color:color-mix(in srgb,var(--vc-norm) var(--vc-chipink),var(--color-fg));cursor:help}
 .vc-stale::before{content:"";display:inline-block;width:.42rem;height:.42rem;border-radius:50%;background:var(--vc-norm);margin-right:.4rem;vertical-align:.08em}
@@ -377,6 +378,8 @@ td.vc-wait{padding:.8rem .45rem!important}
 .vc-since-row .vc-chip{font-size:11.5px;padding:.15rem .55rem}
 .vc-since-row .v{flex:none;font-weight:600;font-variant-numeric:tabular-nums}
 .vc-since-row .tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;border-radius:999px}
+.vc-since-row .from{color:var(--color-fg-muted);font-weight:500}
+.vc-since-row .nm .us{margin-left:.5rem;font-size:12px;font-weight:400;letter-spacing:0;color:var(--color-fg-muted)}
 .vc-since-none{font-size:13px;color:var(--color-fg-muted)}
 .vc-board .sc span{font-weight:700}
 .vc-longlist{display:flex;flex-direction:column;margin-top:.4rem}
@@ -403,6 +406,7 @@ td.vc-wait{padding:.8rem .45rem!important}
 .vc-moon-body p{font-size:13.5px;line-height:1.5;margin:0}
 .vc-moon-body .lbl{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-fg-muted);margin-bottom:.1rem}
 .vc-moon-body .nxs{display:none;font-size:13px;font-weight:600}
+@media (max-width:640px){.vc-moon .nmw b .tk{margin-left:0}}
 .vc-moon-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem .9rem;font-size:12.5px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
 /* look back (Dec 13, 2026): every saved morning and evening update, shown as the page read then */
 /* top-row side doors (Dec 15, 2026): the Bitcoin chart a little louder than Look back, both quieter than the page */
@@ -473,9 +477,9 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
   </section>
 
   <section class="vc-panel" id="meter">
-    <header class="vc-panel-head"><h2><span class="vc-tipt" data-tip="meter" tabindex="0">Buy or sell</span></h2></header>
+    <header class="vc-panel-head"><h2><span class="vc-tipt" data-tip="meter" tabindex="0">Cold or hot</span></h2></header>
     <div class="vc-meter" data-draw="meter" data-source="snapshot"></div>
-    <div class="vc-scale"><span>Buy</span><span data-tip="band" data-band="Very low">Very low</span><span data-tip="band" data-band="Low">Low</span><span data-tip="band" data-band="Normal">Normal</span><span data-tip="band" data-band="High">High</span><span data-tip="band" data-band="Very high">Very high</span><span>Sell</span></div>
+    <div class="vc-scale"><span>Cold</span><span data-tip="band" data-band="Very low">Very low</span><span data-tip="band" data-band="Low">Low</span><span data-tip="band" data-band="Normal">Normal</span><span data-tip="band" data-band="High">High</span><span data-tip="band" data-band="Very high">Very high</span><span>Hot</span></div>
   </section>
 
   <section class="vc-panel vc-today" id="today">
@@ -560,7 +564,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <a class="vc-sparklink" href="#bitcoin" aria-label="Bitcoin: full chart"><div class="vc-spark" data-draw="spark" data-source="history" data-series="btc" data-days="90" aria-label="Last 90 days"></div></a>
         <div class="vc-heat" data-tip="score" data-id="btc" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=btc"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=btc">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=btc" hidden></p>
-        <p class="vc-why">Rating follows the official <span class="vc-tipt" data-tip="fng" tabindex="0">Fear &amp; Greed index</span>: <b data-draw="num" data-source="snapshot" data-field="c_fng" data-where="id=btc" data-fmt="int">—</b>, <b data-draw="text" data-source="snapshot" data-field="fng_label" data-where="id=btc">—</b>.</p>
+        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=btc" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=btc" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=btc" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span><span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=btc" hidden></span></p>
       </article>
 
       <article class="vc-card" id="card-sol">
@@ -581,7 +585,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <a class="vc-sparklink" href="#chart-sol" aria-label="Solana: full chart"><div class="vc-spark" data-draw="spark" data-source="history" data-series="sol" data-days="90" aria-label="Last 90 days"></div></a>
         <div class="vc-heat" data-tip="score" data-id="sol" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=sol"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=sol">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=sol" hidden></p>
-        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=sol" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=sol" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=sol" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span></p>
+        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=sol" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=sol" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=sol" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span><span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=sol" hidden></span></p>
       </article>
 
       <article class="vc-card" id="card-fng">
@@ -600,7 +604,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <div class="vc-spark" data-draw="spark" data-source="history" data-series="fng" data-days="90" aria-label="Last 90 days"></div>
         <div class="vc-heat" data-tip="score" data-id="fng" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=fng"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=fng">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=fng" hidden></p>
-        <p class="vc-why">Official <span class="vc-tipt" data-tip="fng" tabindex="0">alternative.me</span> reading: <b data-draw="text" data-source="snapshot" data-field="label" data-where="id=fng">—</b>.</p>
+        <p class="vc-why">Official <span class="vc-tipt" data-tip="fng" tabindex="0">alternative.me</span> reading: <b data-draw="text" data-source="snapshot" data-field="label" data-where="id=fng">—</b>.<span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=fng" hidden></span></p>
       </article>
   </div>
   <div class="vc-sec" id="stocks"><h2 class="vc-label">Stocks</h2></div>
@@ -624,7 +628,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <a class="vc-sparklink" href="#chart-tsla" aria-label="Tesla: full chart"><div class="vc-spark" data-draw="spark" data-source="history" data-series="tsla" data-days="90" aria-label="Last 90 days"></div></a>
         <div class="vc-heat" data-tip="score" data-id="tsla" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=tsla"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=tsla">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=tsla" hidden></p>
-        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=tsla" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=tsla" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=tsla" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span></p>
+        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=tsla" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=tsla" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=tsla" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span><span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=tsla" hidden></span></p>
       </article>
 
       <article class="vc-card" id="card-spcx">
@@ -645,7 +649,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <a class="vc-sparklink" href="#chart-spcx" aria-label="SpaceX: full chart"><div class="vc-spark" data-draw="spark" data-source="history" data-series="spcx" data-days="90" aria-label="Last 90 days"></div></a>
         <div class="vc-heat" data-tip="score" data-id="spcx" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=spcx"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=spcx">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=spcx" hidden></p>
-        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=spcx" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=spcx" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range_ipo" tabindex="0">range since IPO</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=spcx" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma_ipo" tabindex="0">avg since IPO</span></p>
+        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=spcx" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=spcx" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range_ipo" tabindex="0">range since IPO</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=spcx" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma_ipo" tabindex="0">avg since IPO</span><span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=spcx" hidden></span></p>
       </article>
 
       <article class="vc-card" id="card-googl">
@@ -666,7 +670,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <a class="vc-sparklink" href="#chart-googl" aria-label="Google: full chart"><div class="vc-spark" data-draw="spark" data-source="history" data-series="googl" data-days="90" aria-label="Last 90 days"></div></a>
         <div class="vc-heat" data-tip="score" data-id="googl" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=googl"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=googl">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=googl" hidden></p>
-        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=googl" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=googl" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=googl" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span></p>
+        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=googl" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=googl" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=googl" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span><span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=googl" hidden></span></p>
       </article>
 
       <article class="vc-card" id="card-amzn">
@@ -687,7 +691,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <a class="vc-sparklink" href="#chart-amzn" aria-label="Amazon: full chart"><div class="vc-spark" data-draw="spark" data-source="history" data-series="amzn" data-days="90" aria-label="Last 90 days"></div></a>
         <div class="vc-heat" data-tip="score" data-id="amzn" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=amzn"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=amzn">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=amzn" hidden></p>
-        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=amzn" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=amzn" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=amzn" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span></p>
+        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=amzn" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=amzn" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=amzn" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span><span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=amzn" hidden></span></p>
       </article>
 
       <article class="vc-card" id="card-coin">
@@ -708,7 +712,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <a class="vc-sparklink" href="#chart-coin" aria-label="Coinbase: full chart"><div class="vc-spark" data-draw="spark" data-source="history" data-series="coin" data-days="90" aria-label="Last 90 days"></div></a>
         <div class="vc-heat" data-tip="score" data-id="coin" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=coin"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=coin">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=coin" hidden></p>
-        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=coin" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=coin" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=coin" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span></p>
+        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=coin" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=coin" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=coin" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span><span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=coin" hidden></span></p>
       </article>
 
       <article class="vc-card" id="card-nvda">
@@ -729,7 +733,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <a class="vc-sparklink" href="#chart-nvda" aria-label="NVIDIA: full chart"><div class="vc-spark" data-draw="spark" data-source="history" data-series="nvda" data-days="90" aria-label="Last 90 days"></div></a>
         <div class="vc-heat" data-tip="score" data-id="nvda" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=nvda"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=nvda">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=nvda" hidden></p>
-        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=nvda" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=nvda" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=nvda" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span></p>
+        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=nvda" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=nvda" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=nvda" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span><span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=nvda" hidden></span></p>
       </article>
 
       <article class="vc-card" id="card-ceg">
@@ -750,7 +754,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <a class="vc-sparklink" href="#chart-ceg" aria-label="Constellation Energy: full chart"><div class="vc-spark" data-draw="spark" data-source="history" data-series="ceg" data-days="90" aria-label="Last 90 days"></div></a>
         <div class="vc-heat" data-tip="score" data-id="ceg" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=ceg"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=ceg">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=ceg" hidden></p>
-        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=ceg" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=ceg" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=ceg" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span></p>
+        <p class="vc-why"><span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span> <b data-draw="num" data-source="snapshot" data-field="rsi" data-where="id=ceg" data-fmt="int">—</b> · <b data-draw="num" data-source="snapshot" data-field="c_range" data-where="id=ceg" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="range" tabindex="0">1-yr range</span> · <b data-draw="num" data-source="snapshot" data-field="ma_gap" data-where="id=ceg" data-fmt="spct">—</b> vs <span class="vc-tipt" data-tip="ma" tabindex="0">200-day avg</span><span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=ceg" hidden></span></p>
       </article>
   </div>
 
@@ -758,7 +762,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
   <section class="vc-panel" id="record">
     <header class="vc-panel-head"><h2><span class="vc-tipt" data-tip="record" tabindex="0">Are the picks working?</span></h2></header>
     <div class="vc-recgroup" data-group="markets">
-      <p class="vc-pg-name"><b><span class="vc-tipt" data-tip="pg_markets" tabindex="0">Markets</span></b><span> · crypto and stocks, judged after 30 days</span></p>
+      <p class="vc-pg-name"><b><span class="vc-tipt" data-tip="rec_markets" tabindex="0">Markets</span></b><span> · the buys made before Dec 22, judged after 30 days</span></p>
       <dl class="vc-chg vc-score" data-draw="scorecard" data-group="markets" data-source="picks history"></dl>
       <div class="vc-openpicks" data-draw="openpicks" data-group="markets" data-source="picks"></div>
     </div>
@@ -770,7 +774,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
     <details class="vc-ctx" id="record-context">
       <summary><span>Every pick and the charts</span><span class="vc-ctx-alert" data-draw="ctxbadge" data-ctx="record" data-source="summary" hidden aria-label="Needs a look today">!</span><svg class="vc-fold-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
       <div class="vc-ctx-body"><div class="vc-ctx-alerts" data-draw="ctxalerts" data-ctx="record" data-source="summary" hidden></div>
-        <p class="vc-note">Every buy and sell from Best buys and sells is tracked from its first day on the list, in two groups. Markets get a verdict 30 days later; collectibles 3 months later, with a second look at 6. A buy is right if the price rose, a sell if it fell. A pick that stays on the list for days counts once. Green means the price moved the way the pick said.</p>
+        <p class="vc-note">Every game buy and sell is tracked from its first day on the list and gets a verdict 3 months later, with a second look at 6. The market buys made before Dec 22, 2026 get theirs after 30 days; no new ones are added. A buy is right if the price rose, a sell if it fell. A pick that stays on the list for days counts once. Green means the price moved the way the pick said.</p>
         <div class="vc-legend2"><span><i style="background:var(--vc-vlow)"></i>Buys</span><span><i style="background:var(--vc-vhigh)"></i>Sells</span></div>
         <h3 class="vc-rec-h">Markets</h3>
         <div class="vc-pickchart" data-draw="pickchart" data-group="markets" data-source="picks"></div>
@@ -810,7 +814,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <div class="vc-spark" data-draw="spark" data-source="history" data-series="retro" data-days="365" aria-label="Last 12 months"></div>
         <div class="vc-heat" data-tip="score" data-id="retro" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=retro"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=retro">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=retro" hidden></p>
-        <p class="vc-why">Prices <b data-draw="num" data-source="snapshot" data-field="med_mom" data-where="id=retro" data-fmt="spct">—</b> <span class="vc-tipt" data-tip="mom" tabindex="0">in a month</span> · <b data-draw="num" data-source="snapshot" data-field="med_stretch" data-where="id=retro" data-fmt="spct">—</b> against their <span class="vc-tipt" data-tip="avg12" tabindex="0">12-month average</span> · <b data-draw="num" data-source="snapshot" data-field="c_breadth" data-where="id=retro" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="breadth" tabindex="0">games rising</span> · <b data-draw="num" data-source="snapshot" data-field="per_day" data-where="id=retro" data-fmt="dec1">—</b> <span class="vc-tipt" data-tip="pace" tabindex="0">sales a day</span></p>
+        <p class="vc-why">Prices <b data-draw="num" data-source="snapshot" data-field="med_mom" data-where="id=retro" data-fmt="spct">—</b> <span class="vc-tipt" data-tip="mom" tabindex="0">in a month</span> · <b data-draw="num" data-source="snapshot" data-field="med_stretch" data-where="id=retro" data-fmt="spct">—</b> against their <span class="vc-tipt" data-tip="avg12" tabindex="0">12-month average</span> · <b data-draw="num" data-source="snapshot" data-field="c_breadth" data-where="id=retro" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="breadth" tabindex="0">games rising</span> · <b data-draw="num" data-source="snapshot" data-field="per_day" data-where="id=retro" data-fmt="dec1">—</b> <span class="vc-tipt" data-tip="pace" tabindex="0">sales a day</span><span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=retro" hidden></span></p>
       </article>
 
       <article class="vc-card" id="card-pokemon">
@@ -829,7 +833,7 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
         <div class="vc-spark" data-draw="spark" data-source="history" data-series="pokemon" data-days="365" aria-label="Last 12 months"></div>
         <div class="vc-heat" data-tip="score" data-id="pokemon" tabindex="0"><div class="vc-heatbar" data-draw="heatbar" data-source="snapshot" data-field="heat" data-where="id=pokemon"></div><span class="vc-heatnum" data-draw="num" data-fmt="int" data-source="snapshot" data-field="heat" data-where="id=pokemon">—</span></div>
         <p class="vc-cardnote" data-draw="cardnote" data-source="snapshot" data-where="id=pokemon" hidden></p>
-        <p class="vc-why">Prices <b data-draw="num" data-source="snapshot" data-field="med_mom" data-where="id=pokemon" data-fmt="spct">—</b> <span class="vc-tipt" data-tip="mom" tabindex="0">in a month</span> · <b data-draw="num" data-source="snapshot" data-field="med_stretch" data-where="id=pokemon" data-fmt="spct">—</b> against their <span class="vc-tipt" data-tip="avg12" tabindex="0">12-month average</span> · <b data-draw="num" data-source="snapshot" data-field="c_breadth" data-where="id=pokemon" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="breadth_box" tabindex="0">boxes rising</span></p>
+        <p class="vc-why">Prices <b data-draw="num" data-source="snapshot" data-field="med_mom" data-where="id=pokemon" data-fmt="spct">—</b> <span class="vc-tipt" data-tip="mom" tabindex="0">in a month</span> · <b data-draw="num" data-source="snapshot" data-field="med_stretch" data-where="id=pokemon" data-fmt="spct">—</b> against their <span class="vc-tipt" data-tip="avg12" tabindex="0">12-month average</span> · <b data-draw="num" data-source="snapshot" data-field="c_breadth" data-where="id=pokemon" data-fmt="pct0">—</b> of <span class="vc-tipt" data-tip="breadth_box" tabindex="0">boxes rising</span><span class="vc-past" data-draw="past" data-source="snapshot" data-where="id=pokemon" hidden></span></p>
       </article>
   </div>
   <section class="vc-panel vc-since vc-colltoday" id="coll-today">
@@ -848,16 +852,17 @@ html.vc-look-open,html.vc-look-open body{overflow:hidden}
     <div class="vc-panel vc-method">
     <p class="vc-note">Every market gets a score out of 100 and a rating:</p>
     <div class="vc-legend" data-draw="bands"></div>
-    <p><b>Bitcoin</b> uses the official alternative.me Fear &amp; Greed index as is.</p>
-    <p><b>Solana and the stocks</b> use <span class="vc-tipt" data-tip="fixed" tabindex="0">fixed lines</span>: <span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span>, place in the <span class="vc-tipt" data-tip="range" tabindex="0">one-year range</span>, and distance from the <span class="vc-tipt" data-tip="ma" tabindex="0">200-day average</span>. SpaceX uses its range and average since the June IPO; it has too little history to test.</p>
+    <p><b>Bitcoin, Solana and the stocks</b> are scored on how they feel next to their own past 3 years, from 0, the coldest, to 100, the hottest. Four parts count the same, each <span class="vc-tipt" data-tip="ranked" tabindex="0">ranked against its own past</span>: <span class="vc-tipt" data-tip="rsi" tabindex="0">RSI</span>, place in the <span class="vc-tipt" data-tip="range" tabindex="0">one-year range</span>, gap to the <span class="vc-tipt" data-tip="ma" tabindex="0">200-day average</span>, and how sharp the past month's <span class="vc-tipt" data-tip="downdays" tabindex="0">down days</span> were. The score says how a market feels, not where it goes next. Coinbase and Constellation have scores since 2025. SpaceX keeps an older recipe with <span class="vc-tipt" data-tip="fixed" tabindex="0">fixed lines</span> until it has enough past.</p>
+    <p>This recipe took over on Dec 22, 2026. The old one held every market to the same lines, so jumpy ones read Very low far more often than calm ones. Past scores were worked out again with the new one. <b>Bitcoin Fear &amp; Greed</b> is the official alternative.me index, on its own row.</p>
     <p><b>The collectible scores</b> share one recipe, built from each item's own past sale prices: the typical item's gap to its own 12-month average (about half the weight), the typical move over the past month (about a third) and the share of items rising (the rest). It reads how hot each market runs against its own past. The premium over launch price still shows for boxes but is not scored.</p>
-    <p><b>N64 &amp; GameCube</b> covers <span data-draw="bcount" data-source="basket" data-market="retro">136</span> games, loose and boxed: PriceCharting's most popular on each console, minus hardware and variant editions. Their prices come from PriceCharting's console price lists, one page per console. Single game prices snap back, the clearest pattern in the tests, so the game picks lean on it.</p>
+    <p><b>N64 &amp; GameCube</b> covers <span data-draw="bcount" data-source="basket" data-market="retro">136</span> games, loose and boxed: PriceCharting's most popular on each console, minus hardware and variant editions. Their prices come from PriceCharting. Single game prices snap back, the clearest pattern in the tests, so the game picks lean on it.</p>
     <p><b>Pokémon sealed</b> covers <span data-draw="bcount" data-source="basket" data-market="pokemon">40</span> boxes: every English main-set booster box since 2020, plus each special set's Elite Trainer Box. Hot boxes kept rising in the tests, so read this score as the market's <span class="vc-tipt" data-tip="mood" tabindex="0">mood</span>, not a signal to time.</p>
     <p><b>Sales a day</b> is PriceCharting's own count, shown but not scored.</p>
-    <p><b>Best buys and sells</b> come in two groups. Markets: crypto and stocks, only at the extremes, Very low or Very high, judged after 30 days. Collectibles: up to three games a side, far under or over their usual price, judged after 3 months with a second look at 6, since games sell slowly and eBay's fee of about 13% plus shipping eats a quick flip.</p>
+    <p><b>Coldest and hottest</b> are the crypto and the stock with the lowest score under 20 and the highest at 80 or more, with what followed in their own past. <b>Best buys and sells</b> are single games far under or over their usual price, their 12-month average: up to three a side, judged after 3 months with a second look at 6. Each shows how often games with that score went the same way a month later. "Resale room" is what would be left after selling a copy at its usual price, less eBay's 13.6% fee and $6 postage; it shows only when something is left.</p>
+    <p><b>Checks.</b> Every run compares the closing prices saved the day before with what the source says now and fixes any that differ, and a stock split rescales the saved past.</p>
     <p><b>Connecting dots</b> are patterns Claude finds across the page's data and history, checked against the numbers. <b>Moon shots</b> are the ten most undervalued assets it has found outside this page, where a win could pay several times what a loss would cost, ranked by how sure it is. A pick keeps its place until news changes its case; every Monday Claude searches for stronger ones. Neither is scored. Each moon shot is checked against the S&amp;P 500 over the same days: while listed, and at fixed checks 30 and 90 days after it was spotted. <b>Are the picks working?</b> compares each group's hit rate with luck: how often each asset moved the call’s way over the same length of time, 30 days or 3 months, in the three years before.</p>
-    <p><b>Since yesterday</b> compares with the previous morning's run. <b>10k Relay</b> and <b>Are the picks working?</b> keep every day, so the long ranges grow each morning.</p>
-    <p class="vc-note">Sources, read straight from each site by the scheduled runs: alternative.me and Coinbase, with CoinGecko as backup (crypto), Stock Analysis (stocks, VOO and the metal funds) and PriceCharting (console price lists for the games, search lists and item pages for the Pokémon boxes). Every stock and fund price carries its trading date. CNN's stock market Fear &amp; Greed left the page on Dec 12, 2026: CNN turns automatic reads away. Past prices come from Yahoo Finance and PriceCharting. Scheduled Claude runs update the page at 8:40 AM and 4:30 PM New York time, and another checks prices four times a day for very big moves.</p>
+    <p><b>Since yesterday</b> compares with the day before. <b>10k Relay</b> and <b>Are the picks working?</b> keep every day, so the long ranges grow each morning.</p>
+    <p class="vc-note">Sources, read straight from each site by the scheduled runs: alternative.me and Coinbase, with CoinGecko as backup (crypto), Stock Analysis (stocks, VOO and the metal funds) and PriceCharting (its price lists, or each item's own page on days the lists can't be read). Every stock and fund price carries its trading date. CNN's stock market Fear &amp; Greed left the page on Dec 12, 2026: CNN turns automatic reads away. Past prices come from Yahoo Finance and PriceCharting, and the older stock and coin prices behind the 3-year ranks from public price files on GitHub and from Coinbase. Scheduled Claude runs update the page at 8:40 AM and 4:30 PM New York time, and another checks prices four times a day for very big moves.</p>
     </div>
     </div>
   </details>
