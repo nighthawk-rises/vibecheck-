@@ -105,16 +105,16 @@
   {
    "kind": "dot",
    "n": 1,
-   "name": "Longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 39 days, the longest since 2023.",
-   "text": "The gauge has read under 20 every day since Nov 14; today it reads 12. That passes the 32 days from Feb 1 to Mar 4, 2026, the longest run before it in readings back to Oct 2023 (checked on the stored daily readings).",
+   "name": "Second-longest run of deep fear",
+   "short": "Crypto Fear & Greed has stayed under 20 for 39 days, the longest since 2022.",
+   "text": "The gauge has read under 20 every day since Nov 14; today it reads 12. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
   {
    "kind": "dot",
    "n": 2,
    "name": "Constellation climbs back",
-   "short": "Constellation rose 23.9% in seven sessions, the S&P 500 fund 3.3%.",
+   "short": "Constellation rose 23.8% in seven sessions, the S&P 500 fund 3.3%.",
    "text": "It went from $225.93 on Dec 11 to $279.81 on Dec 22; the S&P 500 fund (VOO) went from $648.43 to $669.94 (checked on the stored closes).",
    "since": "Dec 17, 2026"
   },
