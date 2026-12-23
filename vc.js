@@ -381,7 +381,7 @@ const vcStale = (r) => {
 dash.draw('stale', (el) => {
   const S = vcSnapRows(), r = S ? S.find((x) => x && x.id === el.dataset.mk) || null : null, st = vcStale(r);
   el.textContent = st ? st.text : '';
-  el.hidden = !st;
+  vcOff(el, !st);
   el.classList.toggle('miss', !!st && st.lvl === 'missing');
   if (st) el.setAttribute('aria-label', st.text + '. Tap for where the prices come from.'); else el.removeAttribute('aria-label');
   const card = el.closest('.vc-card');
@@ -389,11 +389,11 @@ dash.draw('stale', (el) => {
 });
 // one line under the chips, only when something is off: a late build, a failed load, or old and missing numbers
 const vcStaleLine = (el) => {
-  const say = (text, bad) => { el.textContent = text; el.hidden = false; el.classList.toggle('bad', !!bad); };
+  const say = (text, bad) => { el.textContent = text; vcOff(el, false); el.classList.toggle('bad', !!bad); };
   const snap = vcData('snapshot');
   if (snap.status === 'error') { say('Today\u2019s prices didn\u2019t load. Try again in a minute.', true); return; }
   const S = vcSnapRows(), run = vcRunDay();
-  if (!S || !run) { el.textContent = ''; el.hidden = true; return; }
+  if (!S || !run) { el.textContent = ''; vcOff(el, true); return; }
   // the whole build late, by the update chip's own rule (a new one is due each morning)
   const ny = vcNYParts(new Date()), days = Math.round((vcDate(ny.date) - vcDate(run)) / 864e5), missed = days - (ny.hour < 11 ? 1 : 0);
   if (missed >= 1) { say('No update since ' + vcDay(run) + '. Every number below is from then.', missed >= 2); return; }
@@ -407,7 +407,7 @@ const vcStaleLine = (el) => {
     const d = vcISO(s[s.length - 1].t);
     if (vcSessionsBehind(d, E) > 0) add(d, name);
   });
-  if (!old.size && !miss.length) { el.textContent = ''; el.hidden = true; el.classList.remove('bad'); return; }
+  if (!old.size && !miss.length) { el.textContent = ''; vcOff(el, true); el.classList.remove('bad'); return; }
   const parts = [...old.entries()].sort((a, b) => (a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0)).map(([d, names]) => vcList(names) + ' (' + vcDay(d) + ')');
   const eve = vcEveningDue(run) ? 'The 4:30 PM update ' + (days <= 0 ? "hasn't come in yet. " : "didn't come in. ") : '';
   say(eve + (parts.length ? 'Old today: ' + parts.join('; ') + '. ' : '') + (miss.length ? 'Missing: ' + vcList(miss) + '. ' : '') + 'Marked where they show.', miss.length > 0);
@@ -440,6 +440,10 @@ const vcWait = (el, ...names) => {
 const vcBlack = () => { const h = document.documentElement; for (const k of ['data-mode-pin', 'data-mode']) if (h.getAttribute(k) !== 'dark') h.setAttribute(k, 'dark'); };
 vcBlack();
 if (typeof MutationObserver === 'function') new MutationObserver(vcBlack).observe(document.documentElement, { attributes: true, attributeFilter: ['data-mode', 'data-mode-pin', 'data-theme'] });
+// Claude's viewer never runs a drawing marked hidden, or inside something hidden, so a line that starts out or goes hidden
+// could never come back there (found Dec 22, 2026: the 5Y/10Y line, BANG flags, the lines of past, the old-number warnings).
+// Drawings, and the sections they live in, switch off with this class instead. Never put "hidden" on a data-draw element.
+const vcOff = (el, off) => { el.classList.toggle('vc-off', !!off); };
 const vcInkMode = () => {
   const root = document.querySelector('.vc'); if (!root) return;
   const c = getComputedStyle(root).color;
@@ -468,10 +472,30 @@ dash.draw('text', (el) => { const v = vcVal(el); el.textContent = v == null ? '�
 dash.draw('cardnote', (el) => {
   const r = vcRow(el);
   const t = r && r.note ? String(r.note).replace(/\d{4}-\d{2}-\d{2}/g, (x) => vcShortDate(vcDate(x))) : '';
-  el.textContent = t; el.hidden = !t;
+  el.textContent = t; vcOff(el, !t);
 });
 // the card's line of past, written by the scoring script ("64% under its record · a usual day moves 1.1%")
-dash.draw('past', (el) => { const r = vcRow(el), t = r && r.past ? String(r.past) : ''; el.textContent = t; el.hidden = !t; });
+dash.draw('past', (el) => { const r = vcRow(el), t = r && r.past ? String(r.past) : ''; el.textContent = t; vcOff(el, !t); });
+// the card's flip prices, worked out by the scoring script: where the rating would change ("Turns Low over $52,318")
+// A list inside a row reaches the page as a list on the website and as text (JSON) in Claude's viewer: read both
+const vcListOf = (v) => { if (Array.isArray(v)) return v; try { const x = JSON.parse(v); return Array.isArray(x) ? x : []; } catch (e) { return []; } };
+dash.draw('flips', (el) => {
+  const r = vcRow(el), fl = vcListOf(r && r.flips).filter((f) => f && f.to && vcNum(f.price) != null);
+  el.replaceChildren(); vcOff(el, !fl.length);
+  let was = '';
+  fl.forEach((f, i) => {
+    const w = f.keep ? 'stays' : 'turns', n = vcNum(f.price), b = document.createElement('b');
+    b.textContent = '$' + vcF(n >= 1000 || (n >= 100 && Math.abs(n / vcNum(r.value) - 1) >= 0.01) ? ',.0f' : ',.2f')(n);  // cents only when it's close
+    if (i) el.append(' · ');
+    if (w !== was) {
+      const t = document.createElement('span');
+      t.className = 'vc-tipt'; t.dataset.tip = 'flips'; t.tabIndex = 0; t.textContent = i ? w : w[0].toUpperCase() + w.slice(1);
+      el.append(t, ' ');
+    }
+    el.append(f.to + (f.keep ? ' only ' : ' ') + f.side + ' ', b);
+    was = w;
+  });
+});
 dash.draw('chglabel', (el) => { const v = vcVal(el); el.textContent = v == null ? '1Y' : (v === 'Since IPO' ? 'IPO' : String(v)); });
 dash.draw('num', (el) => {
   const v = vcVal(el);
@@ -920,7 +944,7 @@ dash.draw('idea', (el) => {
   const d = vcData('summary');
   el.replaceChildren();
   const r = d.status === 'ok' ? d.data.find((x) => x.kind === 'idea') : null;
-  el.hidden = !r;
+  vcOff(el, !r);
   if (!r) return;
   const b = document.createElement('b'); b.textContent = 'Idea for you to OK';
   el.append(b, vcExpand(r.short, r.text, 'sub'));
@@ -1029,6 +1053,8 @@ dash.draw('bcount', (el) => { const n = vcBasketCount(el.dataset.market); if (n)
 const VC_TEXT = {
   ratinghdr: ['Rating', 'The band the score falls in: Very low 0 to 19, Low 20 to 39, Normal 40 to 59, High 60 to 79, Very high 80 to 100.', "Green is cold, red is hot. It describes the market; it doesn't say where the price goes next. Hover a market's rating for what it means there."],
   score: ['Score', "Out of 100: how a market feels next to its own past 3 years. 0 is the coldest, 100 the hottest. Hover a market's score to see what goes into it."],
+  flips: ['Flip price', "Where this market's rating would change: at its next close for a stock, at the price right now for a coin.", 'It holds for one day. It shifts a little each day as the past month and year move on.'],
+  btcwatch: ['Bottom watch', "This slump next to Bitcoin's four deepest since 2010, on daily closes. The low so far is the lowest close since the top, and it stands until a lower one comes.", 'Earlier lows count from 40% under the top. A bottom is only sure once a new record follows.'],
   rsi: ['RSI, the Relative Strength Index', "J. Welles Wilder's 1978 gauge of how hard a price has moved. It compares the average size of up days with down days over the last 14 days, on a 0 to 100 scale: under 30 means a sharp fall, over 70 a fast climb.", "Where it comes from: Claude's script works it out each morning from stored daily closes (Yahoo Finance for the past, then Public.com for stocks and Coinbase or CoinGecko for crypto)."],
   range: ['Place in the one-year range', "Where today's price sits between the past year's lowest close (0%) and highest close (100%)."],
   range_ipo: ['Place in the range since the IPO', "Where today's price sits between the lowest close (0%) and highest close (100%) since SpaceX listed in June."],
@@ -1405,7 +1431,7 @@ vcK10.k10missing = (el) => {
   const rows = vcK10Rows(); vcK10Pick();
   const miss = rows.filter((r) => r.range === vcK10Range && !r.eligible);
   el.textContent = miss.length ? 'Not enough history for this range: ' + miss.map((r) => r.name + ' (prices from ' + r.first_label + ')').join(', ') + '.' : '';
-  el.hidden = !miss.length;
+  vcOff(el, !miss.length);
 };
 const vcK10Stale = () => {
   const elig = vcK10Pick(); if (!elig.length) return [];
@@ -1415,16 +1441,16 @@ const vcK10Stale = () => {
 vcK10.k10stale = (el) => {
   const st = vcK10Stale();
   el.textContent = st.length ? 'Old prices: ' + st.map((r) => r.name + ' last updated ' + r.now_label).join(', ') + (st.length > 1 ? '. Their lines stop' : '. Its line stops') + ' there until a fresh price comes in.' : '';
-  el.hidden = !st.length;
+  vcOff(el, !st.length);
 };
 const vcAlertRows = (k) => { const d = vcData('summary'); return d.status === 'ok' ? d.data.filter((r) => r.kind === 'alert' && r.section === k && r.text) : []; };
-dash.draw('ctxbadge', (el) => { el.hidden = !vcAlertRows(el.dataset.ctx).length; });
+dash.draw('ctxbadge', (el) => { vcOff(el, !vcAlertRows(el.dataset.ctx).length); });
 dash.draw('ctxalerts', (el) => {
   const rows = vcAlertRows(el.dataset.ctx);
   el.replaceChildren(...rows.map((r) => { const q = document.createElement('p'); q.textContent = r.text; return q; }));
-  el.hidden = !rows.length;
+  vcOff(el, !rows.length);
 });
-vcK10.k10alert = (el) => { el.hidden = !(vcK10Stale().length || vcAlertRows('k10').length); };
+vcK10.k10alert = (el) => { vcOff(el, !(vcK10Stale().length || vcAlertRows('k10').length)); };
 vcK10.k10chart = (el) => {
   el.replaceChildren();
   if (vcWait(el, 'growth', 'history')) return;
@@ -1675,7 +1701,7 @@ dash.draw('longchg', (el) => {
   const r = vcSnapRow(el.dataset.id);
   el.replaceChildren();
   const parts = r ? [[5, '5Y'], [10, '10Y']].map(([y, lab]) => [lab, vcLongChg(r, y)]).filter((x) => x[1] != null) : [];
-  el.hidden = !parts.length;
+  vcOff(el, !parts.length);
   parts.forEach(([lab, n], i) => {
     if (i) el.append(' · ');
     const b = document.createElement('b'); b.className = vcCls(n, 0); b.textContent = vcBigPct(n);
@@ -1686,7 +1712,7 @@ dash.draw('longchg', (el) => {
 // ---------------------------------------------------------------- BANGs
 dash.draw('bangflag', (el) => {
   const b = vcBang(el.dataset.id), ev = b ? b.last : null;
-  el.replaceChildren(); el.hidden = !ev;
+  el.replaceChildren(); vcOff(el, !ev);
   if (!ev) return;
   const w = document.createElement('b'); w.className = ev.record || ev.dir === 'up' ? 'up' : 'down'; w.textContent = ev.record ? 'New record' : vcBangPct(ev);
   el.append('\u{1F4A5} ', w, ' \u00b7 ' + vcDayT(ev.t));
@@ -1719,7 +1745,7 @@ dash.draw('showtimes', (el) => {
     ? d.data.filter((r) => r && r.kind === 'showtime' && r.name && !isNaN(vcDate(r.date)) && vcDate(r.date) >= today)
       .sort((a, b) => vcDate(a.date) - vcDate(b.date) || (+a.n || 0) - (+b.n || 0))
     : [];
-  if (sec) sec.hidden = !rows.length;
+  if (sec) vcOff(sec, !rows.length);
   rows.forEach((r) => {
     const days = Math.round((vcDate(r.date) - today) / 864e5);
     const row = document.createElement('div'); row.className = 'vc-show';
@@ -1775,8 +1801,8 @@ const vcReport = (el) => {
   el.replaceChildren();
   if (vcWait(el, 'history')) return;
   const sec = el.closest('section'), M = vcRepMonths();
-  if (!M || !M.list.length) { if (sec) sec.hidden = true; return; }
-  if (sec) sec.hidden = false;
+  if (!M || !M.list.length) { if (sec) vcOff(sec, true); return; }
+  if (sec) vcOff(sec, false);
   if (vcRepI == null || !M.list.includes(vcRepI)) vcRepI = M.def;
   const i = vcRepI, pos = M.list.indexOf(i), label = d3.utcFormat('%B %Y')(vcMonthEndT(i));
   const nav = document.createElement('div'); nav.className = 'vc-monthnav';

@@ -5,7 +5,7 @@
    #chart-<id>: another market's chart from history (daily closes since Oct 2023, month-end closes "m:<id>" before).
    Views: Price, Cycles (Bitcoin) and From the top. Options, all off until someone turns them on: Events, 200-week avg,
    Fear & Greed and Market cap (Bitcoin), and Log scale.
-   Drawings: btcchart, btcevlist, mktchart, mkttitle. Outside them it only listens (buttons, keys, the address) and sets
+   Drawings: btcchart, btcevlist, btcwatch, mktchart, mkttitle. Outside them it only listens (buttons, keys, the address) and sets
    hidden, class, style, disabled and aria-*. Needs only dash and d3, so it can load before or after the page script.
    Touch: one finger reads a day; two fingers (or a mouse drag) measure between two days; the strip under the chart
    moves the window and its ends resize it; the ⤢ button fills the screen, turned sideways on a phone held upright. */
@@ -26,6 +26,8 @@
   const RANGE_NAME = { '1m': 'Past month', '6m': 'Past 6 months', '1y': 'Past year', '5y': 'Past 5 years', '10y': 'Past 10 years' };
   const MIN_SPAN = 14 * DAY;
   const FALL = 0.2; // From the top shows falls of 20% or more: the four deepest, and today's
+  const WATCH = 0.4; // Bottom watch shows while Bitcoin's fall has gone past 40%, and counts earlier lows from there
+  const LATE = 360; // days after the top: about a year. The last three bottoms all came that late
   // Claude's Dashboard host reruns a drawing on dash.draw(name); the website's stand-in for it only registers drawings
   const IN_HOST = typeof dash.setLink === 'function' || typeof dash.params === 'function';
   // every other market with a chart: its id in history, its name and ticker
@@ -44,6 +46,7 @@
   const bigMoney = (v) => (v >= 1e12 ? '$' + d3.format('.2f')(v / 1e12) + 'T' : v >= 1e9 ? '$' + d3.format(v >= 1e11 ? '.0f' : '.1f')(v / 1e9) + 'B'
     : v >= 1e6 ? '$' + d3.format(v >= 1e8 ? '.0f' : '.1f')(v / 1e6) + 'M' : '$' + d3.format(',.0f')(v));
   const pct = (f) => { const a = Math.abs(f * 100); return (f >= 0 ? '+' : '−') + (a >= 100 ? d3.format(',.0f')(a) : d3.format('.1f')(a)) + '%'; };
+  const pct0 = (f) => (f >= 0 ? '+' : '−') + d3.format('.0f')(Math.abs(f) * 100) + '%';
   const drop = (p, dec) => (p > -0.0005 ? '0%' : '−' + d3.format(dec ? '.1f' : '.0f')(-p * 100) + '%'); // a fall from the top
   const mult = (x) => (x >= 10 ? d3.format(',.0f')(x) : x >= 2 ? d3.format('.2~r')(x) : d3.format('.2~f')(x)) + '×';
   const days = (n) => d3.format(',')(Math.round(n));
@@ -980,6 +983,52 @@
       }
       el.replaceChildren(ol);
     };
+    // ---------------------------------------------------------------- Bottom watch (Bitcoin): this slump next to the same falls
+    // every closing low 40% or more under the top: its day in the slump, how many days it stood, and whether it was the last
+    const lowsOf = (e) => {
+      const out = [];
+      let lo = null;
+      for (const q of e.pts) {
+        if (lo && q.p >= lo.p) continue;
+        if (lo && lo.p <= -WATCH) out.push({ n: lo.n, stood: q.n - lo.n, last: false });
+        lo = q;
+      }
+      if (lo && lo.p <= -WATCH) out.push({ n: lo.n, stood: e.pts[e.pts.length - 1].n - lo.n, last: true });
+      return out;
+    };
+    const drawWatch = (el) => {
+      const D = series(), box = el.closest('.vc-btc-watch');
+      if (!D.rows) { el.replaceChildren(mk('p', 'vc-why', D.wait === 'error' ? 'The price data didn’t load.' : 'Loading prices…')); return; }
+      const F = falls(D), e = F.cur, on = !!e && e.depth >= WATCH;
+      if (box) box.classList.toggle('vc-off', !on); // a class, not hidden: Claude's viewer never runs a drawing inside something hidden
+      if (!on) { el.replaceChildren(); return; }
+      const age = Math.round((D.last.t - e.low.t) / DAY), bold = (t) => mk('b', '', t), when = d3.utcFormat(age > 300 ? '%b %-d, %Y' : '%b %-d')(new Date(e.low.t));
+      const lead = mk('p', 'vc-why');
+      lead.append('Day ', bold(days((D.last.t - e.top.t) / DAY)), ' since the top. The low so far is ', bold(money(e.low.c)));
+      if (age) lead.append(', on ' + when + ', ', bold(days(age)), age === 1 ? ' day ago.' : ' days ago.'); else lead.append(', set today.');
+      const table = mk('table'), head = mk('tr'), body = mk('tbody'), thead = mk('thead');
+      ['Top', 'Fall', 'Days to low', 'vs 200-wk avg'].forEach((t, i) => head.append(mk('th', i ? 'r' : '', t)));
+      F.past.concat([e]).forEach((f) => {
+        const tr = mk('tr', f.now ? 'now' : ''), name = mk('td'), dot = mk('i');
+        dot.style.background = f.col;
+        name.append(dot, f.name);
+        tr.append(name, mk('td', 'r', drop(-f.depth)), mk('td', 'r', days(f.dLow)), mk('td', 'r', f.low.w ? (f.low.c / f.low.w > 0.995 && f.low.c / f.low.w < 1.005 ? '0%' : pct0(f.low.c / f.low.w - 1)) : '—'));
+        body.append(tr);
+      });
+      thead.append(head); table.append(thead, body);
+      const wrap = mk('div', 'vc-tablewrap'); wrap.append(table);
+      // how earlier lows that stood this long turned out: all of them, then the ones set about a year or more after the top
+      const mine = lowsOf(e).filter((q) => !q.last), old = F.past.flatMap(lowsOf).concat(mine).filter((q) => q.stood >= age);
+      const won = old.filter((q) => q.last).length, late = old.filter((q) => q.n >= LATE), lateWon = late.filter((q) => q.last).length, stood = ' that stood ' + days(age) + ' days';
+      let say = '';
+      if (age < 7) say = 'This low is ' + (age ? days(age) + (age === 1 ? ' day' : ' days') + ' old' : 'new') + ', too soon to judge.';
+      else if (old.length && won === old.length) say = won === 1 ? 'The one earlier low' + stood + ' was the bottom.' : 'All ' + won + ' earlier lows' + stood + ' were the bottom.';
+      else if (old.length) {
+        say = 'Of ' + old.length + ' earlier lows' + stood + ', ' + won + (won === 1 ? ' was' : ' were') + ' the bottom.';
+        if (e.dLow >= LATE && late.length) say += ' Of the ' + late.length + ' that came about a year or more after the top, ' + (lateWon === late.length && lateWon > 1 ? 'all ' : '') + lateWon + (lateWon === 1 ? ' was.' : ' were.');
+      }
+      el.replaceChildren(lead, wrap, ...(say ? [mk('p', 'vc-verdict', say)] : []));
+    };
     // the market's name over its chart
     const drawTitle = (el) => {
       const n = MKTS[S.id];
@@ -1004,13 +1053,14 @@
       if (C.list) { const list = pg.querySelector('[data-draw="' + C.list + '"]'); if (list) list.hidden = !(S.ev && price); }
     };
 
-    const names = () => [C.draw].concat(C.list ? [C.list] : [], C.title ? [C.title] : []);
+    const names = () => [C.draw].concat(C.list ? [C.list] : [], C.watch ? [C.watch] : [], C.title ? [C.title] : []);
     const drawAll = () => {
       const pg = page();
       if (!pg || pg.hidden) return;
       if (C.title) pg.querySelectorAll('[data-draw="' + C.title + '"]').forEach(drawTitle);
       drawChart();
       if (C.list) { const list = pg.querySelector('[data-draw="' + C.list + '"]'); if (list && !list.hidden) drawEvList(list); }
+      if (C.watch) pg.querySelectorAll('[data-draw="' + C.watch + '"]').forEach(drawWatch);
     };
     const redraw = () => {
       if (!IN_HOST) { drawAll(); return; }
@@ -1079,6 +1129,7 @@
     if (C.btc) {
       dash.draw(C.draw, () => drawChart());
       dash.draw(C.list, (el) => { if (!el.hidden) drawEvList(el); });
+      dash.draw(C.watch, (el) => drawWatch(el));
     } else {
       dash.draw(C.draw, () => drawChart());
       dash.draw(C.title, (el) => drawTitle(el));
@@ -1089,7 +1140,7 @@
     };
   };
 
-  const BTC = chart({ page: 'bitcoin', draw: 'btcchart', list: 'btcevlist', btc: true, keep: 'vc-btc-range' });
+  const BTC = chart({ page: 'bitcoin', draw: 'btcchart', list: 'btcevlist', watch: 'btcwatch', btc: true, keep: 'vc-btc-range' });
   const MKT = chart({ page: 'market', draw: 'mktchart', title: 'mkttitle', btc: false, keep: 'vc-mkt-range' });
   const ALL = [BTC, MKT];
 
