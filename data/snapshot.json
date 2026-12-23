@@ -5,89 +5,89 @@
    "name": "Bitcoin",
    "group": "Crypto",
    "unit": "usd",
-   "value": 47740,
-   "asof": "2026-12-22",
-   "chg1d": 6.4,
-   "chg30d": -20.4,
-   "chg1y": -46.1,
+   "value": 46945,
+   "asof": "2026-12-23",
+   "chg1d": 4.1,
+   "chg30d": -21.8,
+   "chg1y": -46.3,
    "chg1y_label": "1Y",
-   "chg5y": 3.1,
-   "chg10y": 4853.6,
-   "heat": 10,
+   "chg5y": 1.4,
+   "chg10y": 4771.1,
+   "heat": 8,
    "rating": "Very low",
    "rank": 1,
    "basis": "own 3 years",
-   "rsi": 42,
-   "c_range": 10,
-   "ma_gap": -30.6,
+   "rsi": 40,
+   "c_range": 9,
+   "ma_gap": -31.7,
    "ma_days": 200,
-   "p_rsi": 34,
-   "p_gap": 12,
-   "p_r30": 20,
-   "off_high": -61.7,
+   "p_rsi": 31,
+   "p_gap": 8,
+   "p_r30": 17,
+   "off_high": -62.4,
    "usual_day": 1.1,
    "past": "62% under its record · a usual day moves 1.1%",
-   "share": "Colder than on 91% of days in 3 years",
+   "share": "Colder than on 92% of days in 3 years",
    "facts": {
-    "off_high": -61.7,
+    "off_high": -62.4,
     "high": 124753,
     "high_date": "2025-10-06",
     "usual_day": 1.1,
     "side": "cold",
-    "share": 91,
+    "share": 92,
     "share_since": null,
-    "line": 20,
-    "spells": 13,
-    "spells_up": 9,
+    "line": 10,
+    "spells": 15,
+    "spells_up": 7,
     "spells_since": 2013,
     "any_up": 56
    },
-   "source": "Coinbase",
-   "prev_heat": 4,
-   "prev_rating": "Very low",
    "flips": [
     {
      "to": "Low",
      "side": "over",
-     "price": 52313
+     "price": 51998
     }
-   ]
+   ],
+   "source": "Coinbase",
+   "prev_heat": 10,
+   "prev_rating": "Very low"
   },
   {
    "id": "sol",
    "name": "Solana",
    "group": "Crypto",
    "unit": "usd",
-   "value": 60.47,
-   "asof": "2026-12-22",
-   "chg1d": 5.1,
-   "chg30d": -14.3,
-   "chg1y": -51.9,
+   "value": 58.59,
+   "asof": "2026-12-23",
+   "chg1d": 2.6,
+   "chg30d": -17.0,
+   "chg1y": -52.7,
    "chg1y_label": "1Y",
    "chg5y": null,
    "chg10y": null,
-   "heat": 19,
+   "heat": 14,
    "rating": "Very low",
    "rank": 1,
    "basis": "own 3 years",
-   "rsi": 45,
-   "c_range": 7,
-   "ma_gap": -29.0,
+   "rsi": 42,
+   "c_range": 5,
+   "ma_gap": -31.2,
    "ma_days": 200,
-   "p_rsi": 48,
-   "p_gap": 35,
-   "p_r30": 30,
-   "off_high": -76.9,
+   "p_rsi": 38,
+   "p_gap": 28,
+   "p_r30": 28,
+   "off_high": -77.6,
    "usual_day": 1.7,
-   "past": "77% under its record · a usual day moves 1.7%",
-   "share": "Colder than on 90% of days in 3 years",
+   "past": "78% under its record · a usual day moves 1.7%",
+   "share": "Colder than on 94% of days in 3 years",
    "facts": {
-    "off_high": -76.9,
+    "off_high": -77.6,
     "high": 261.87,
     "high_date": "2025-01-18",
     "usual_day": 1.7,
     "side": "cold",
-    "share": 90,
+    "share": 94,
     "share_since": null,
     "line": 20,
     "spells": 5,
@@ -95,36 +95,36 @@
     "spells_since": 2022,
     "any_up": 51
    },
-   "source": "Coinbase",
-   "prev_heat": 9,
-   "prev_rating": "Very low",
    "flips": [
     {
      "to": "Low",
      "side": "over",
-     "price": 60.88
+     "price": 60.79
     }
-   ]
+   ],
+   "source": "Coinbase",
+   "prev_heat": 19,
+   "prev_rating": "Very low"
   },
   {
    "id": "fng",
    "name": "BTC Fear & Greed",
    "group": "Crypto",
    "unit": "pts",
-   "value": 12,
-   "asof": "2026-12-22",
+   "value": 10,
+   "asof": "2026-12-23",
    "chg1d": -2,
-   "chg30d": 1,
-   "chg1y": -13,
+   "chg30d": -1,
+   "chg1y": -14,
    "chg1y_label": "1Y",
-   "heat": 12,
+   "heat": 10,
    "rating": "Very low",
    "rank": 1,
    "label": "Extreme Fear",
    "basis": "official",
-   "past": "More fear than on 94% of days since Feb 2018",
+   "past": "More fear than on 97% of days since Feb 2018",
    "source": "alternative.me",
-   "prev_heat": 14,
+   "prev_heat": 12,
    "prev_rating": "Very low"
   },
   {
@@ -164,9 +164,6 @@
     "share": 55,
     "share_since": null
    },
-   "source": "Stock Analysis",
-   "prev_heat": 46,
-   "prev_rating": "Normal",
    "flips": [
     {
      "to": "Low",
@@ -178,7 +175,10 @@
      "side": "over",
      "price": 414.85
     }
-   ]
+   ],
+   "source": "Stock Analysis",
+   "prev_heat": 48,
+   "prev_rating": "Normal"
   },
   {
    "id": "spcx",
@@ -214,9 +214,6 @@
     "high_date": "2026-06-16",
     "usual_day": 2.6
    },
-   "source": "Stock Analysis",
-   "prev_heat": 54,
-   "prev_rating": "Normal",
    "flips": [
     {
      "to": "Low",
@@ -228,7 +225,10 @@
      "side": "over",
      "price": 157.34
     }
-   ]
+   ],
+   "source": "Stock Analysis",
+   "prev_heat": 53,
+   "prev_rating": "Normal"
   },
   {
    "id": "googl",
@@ -267,9 +267,6 @@
     "share": 86,
     "share_since": null
    },
-   "source": "Stock Analysis",
-   "prev_heat": 21,
-   "prev_rating": "Low",
    "flips": [
     {
      "to": "Very low",
@@ -281,7 +278,10 @@
      "side": "over",
      "price": 330.89
     }
-   ]
+   ],
+   "source": "Stock Analysis",
+   "prev_heat": 23,
+   "prev_rating": "Low"
   },
   {
    "id": "amzn",
@@ -320,9 +320,6 @@
     "share": 64,
     "share_since": null
    },
-   "source": "Stock Analysis",
-   "prev_heat": 54,
-   "prev_rating": "Normal",
    "flips": [
     {
      "to": "Normal",
@@ -334,7 +331,10 @@
      "side": "over",
      "price": 288.97
     }
-   ]
+   ],
+   "source": "Stock Analysis",
+   "prev_heat": 65,
+   "prev_rating": "High"
   },
   {
    "id": "coin",
@@ -378,16 +378,16 @@
     "spells_since": 2025,
     "any_up": 40
    },
-   "source": "Stock Analysis",
-   "prev_heat": 15,
-   "prev_rating": "Very low",
    "flips": [
     {
      "to": "Low",
      "side": "over",
      "price": 99.51
     }
-   ]
+   ],
+   "source": "Stock Analysis",
+   "prev_heat": 16,
+   "prev_rating": "Very low"
   },
   {
    "id": "nvda",
@@ -431,16 +431,16 @@
     "spells_since": 2000,
     "any_up": 59
    },
-   "source": "Stock Analysis",
-   "prev_heat": 8,
-   "prev_rating": "Very low",
    "flips": [
     {
      "to": "Low",
      "side": "over",
      "price": 158.7
     }
-   ]
+   ],
+   "source": "Stock Analysis",
+   "prev_heat": 8,
+   "prev_rating": "Very low"
   },
   {
    "id": "ceg",
@@ -479,9 +479,6 @@
     "share": 75,
     "share_since": "2025-04-01"
    },
-   "source": "Stock Analysis",
-   "prev_heat": 45,
-   "prev_rating": "Normal",
    "flips": [
     {
      "to": "Low",
@@ -493,35 +490,38 @@
      "side": "over",
      "price": 317.21
     }
-   ]
+   ],
+   "source": "Stock Analysis",
+   "prev_heat": 48,
+   "prev_rating": "Normal"
   },
   {
    "id": "retro",
    "name": "N64 & GameCube",
    "group": "Collectibles",
    "unit": "score",
-   "value": 55,
-   "asof": "2026-12-22",
-   "chg1d": -1,
-   "chg30d": 6,
-   "chg1y": -19,
+   "value": 56,
+   "asof": "2026-12-23",
+   "chg1d": 1,
+   "chg30d": 7,
+   "chg1y": -18,
    "chg1y_label": "1Y",
-   "heat": 55,
+   "heat": 56,
    "rating": "Normal",
    "rank": 3,
    "basis": "collectible",
-   "c_mom": 58,
-   "c_breadth": 57,
-   "c_stretch": 53,
+   "c_mom": 57,
+   "c_breadth": 56,
+   "c_stretch": 54,
    "c_prem": null,
-   "med_mom": 1.2,
-   "med_stretch": 1.6,
+   "med_mom": 1.1,
+   "med_stretch": 2.1,
    "med_mult": null,
    "n_items": 272,
-   "per_day": 377.5,
-   "past": "Hotter than 21 of the last 36 month ends",
+   "per_day": 375.5,
+   "past": "Hotter than 22 of the last 36 month ends",
    "source": "PriceCharting",
-   "prev_heat": 56,
+   "prev_heat": 55,
    "prev_rating": "Normal"
   },
   {
@@ -529,22 +529,22 @@
    "name": "Pokémon sealed",
    "group": "Collectibles",
    "unit": "score",
-   "value": 57,
-   "asof": "2026-12-22",
-   "chg1d": 0,
-   "chg30d": 12,
-   "chg1y": -16,
+   "value": 58,
+   "asof": "2026-12-23",
+   "chg1d": 1,
+   "chg30d": 13,
+   "chg1y": -15,
    "chg1y_label": "1Y",
-   "heat": 57,
+   "heat": 58,
    "rating": "Normal",
    "rank": 3,
    "basis": "collectible",
-   "c_mom": 56,
-   "c_breadth": 62,
+   "c_mom": 58,
+   "c_breadth": 65,
    "c_stretch": 56,
    "c_prem": 53,
-   "med_mom": 1.2,
-   "med_stretch": 3.1,
+   "med_mom": 1.6,
+   "med_stretch": 2.8,
    "med_mult": 2.17,
    "n_items": 40,
    "per_day": 39.1,

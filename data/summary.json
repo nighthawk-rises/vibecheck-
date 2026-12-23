@@ -3,24 +3,24 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Tue, Dec 22 · data as of 4:34 PM ET · stocks at Tuesday's close"
+   "text": "Wed, Dec 23 · data as of 8:41 AM ET · stocks at Tuesday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "NVIDIA fell 4.6% and ended the S&P 500's four-day run of gains, while Bitcoin rose 6.4% to $47,740."
+   "text": "Bitcoin rose 4.1% in 24 hours to $46,945, yet crypto Fear & Greed fell to 10, more fear than on 97% of days since 2018."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "NVIDIA fell 4.6%, 2.9 times a usual day, as chip stocks fell.",
-   "text": "NVIDIA fell 4.6% to $134.93, 2.9 times a usual day, as chip stocks fell after Congress passed a chip export bill that China criticized, Yahoo Finance said. The S&P 500 fund VOO lost 0.4%, ending four days of gains. Bitcoin rose 6.4% to $47,740 and Solana 5.1%. Amazon gained 1.2% to $272.83, its highest close since Aug 10."
+   "short": "Bitcoin rose 4.1% in 24 hours, 3.7 times a usual day.",
+   "text": "Bitcoin rose 4.1% in 24 hours to $46,945, 3.7 times a usual day, and Solana 2.6% to $58.59. Stocks have not traded since Tuesday, when NVIDIA fell 4.6% after Congress passed a bill to curb China's access to US chips and S&P Global cut NVIDIA's credit rating to AA-, Trading Economics said. The S&P 500 fell 0.4% that day, ending four days of gains."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "Bitcoin scores 10, colder than on 91% of days in 3 years.",
-   "text": "Bitcoin scores 10: colder than on 91% of days in 3 years, 62% under its record. NVIDIA scores 8: colder than on 96% of days, 44% under its record. Crypto Fear & Greed reads 12, extreme fear for 40 days. A score shows the past, not a call."
+   "short": "Bitcoin scores 8, colder than on 92% of days in 3 years.",
+   "text": "Bitcoin scores 8: colder than on 92% of days in 3 years, 62% under its record. NVIDIA scores 8: colder than on 96% of days, 44% under its record. Crypto Fear & Greed reads 10, under 20 for 40 days in a row. A score shows the past, not a call."
   },
   {
    "kind": "cold",
@@ -36,9 +36,9 @@
    "kind": "cold",
    "group": "markets",
    "id": "btc",
-   "name": "Bitcoin · score 10",
-   "short": "Colder than on 91% of days in 3 years",
-   "text": "The price is 62% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
+   "name": "Bitcoin · score 8",
+   "short": "Colder than on 92% of days in 3 years",
+   "text": "The price is 62% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 10) 15 times before since 2013, and a month later the price was higher 7 of those times. On any day, that happens 56% of the time.",
    "auto": true,
    "n": 2
   },
@@ -65,10 +65,10 @@
   {
    "kind": "buy",
    "group": "collectibles",
-   "id": "gauntlet-legends:loose",
-   "name": "Gauntlet Legends (N64, loose) · $51.12",
-   "short": "Usually $61 · score 11 · 74% rose next month",
-   "text": "PriceCharting has it at $51.12, 16% under its 12-month average of $60.71, after falling 12% in a month. In 49 months of tests, games scoring 10 to 15 rose the next month 74% of the time; any game, 49%. It sells about 2 a day.",
+   "id": "mystical-ninja-starring-goemon:loose",
+   "name": "Mystical Ninja Starring Goemon (N64, loose) · $93.84",
+   "short": "Usually $116 · score 7 · 76% rose next month",
+   "text": "PriceCharting has it at $93.84, 19% under its 12-month average of $115.57, after falling 12% in a month. In 49 months of tests, games scoring 5 to 10 rose the next month 76% of the time; any game, 49%. It sells about 1 a day.",
    "auto": true,
    "n": 3
   },
@@ -106,8 +106,8 @@
    "kind": "dot",
    "n": 1,
    "name": "Second-longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 39 days, the longest since 2022.",
-   "text": "The gauge has read under 20 every day since Nov 14; today it reads 12. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
+   "short": "Crypto Fear & Greed has stayed under 20 for 40 days, the longest run since 2022.",
+   "text": "The gauge has read under 20 every day since Nov 14; today it reads 10. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
   {
@@ -300,11 +300,11 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-22T16:10:40-05:00",
+   "at": "2026-12-22T20:12:00-05:00",
    "missing": [],
-   "mode": "full",
-   "of": 13,
-   "read": 13,
+   "mode": "coins",
+   "of": 2,
+   "read": 2,
    "stale": [],
    "stocks_dated": "2026-12-22"
   }
