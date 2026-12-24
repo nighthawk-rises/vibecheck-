@@ -3,34 +3,24 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Wed, Dec 23 · data as of 4:34 PM ET · stocks at Wednesday's close"
+   "text": "Thu, Dec 24 · data as of 8:42 AM ET · stocks at Wednesday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "NVIDIA rose 4.4% and the S&P 500 0.8% at the close, while Bitcoin fell 2.2% to $46,920 and crypto Fear & Greed read 10."
+   "text": "Bitcoin rose 3.7% overnight to $48,577, three times a usual day, and crypto Fear & Greed edged up to 13."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "NVIDIA rose 4.4% to $140.81, winning back most of Tuesday's fall.",
-   "text": "NVIDIA won back most of Tuesday's fall. The S&P 500 rose 0.8% to 7,378 and the Nasdaq 1.1%. The chip export bill Congress passed still needs President Trump's signature, and he has signaled some resistance. Bitcoin fell 2.2% in 24 hours to $46,920, giving back part of Tuesday's jump."
+   "short": "Bitcoin rose 3.7% overnight to $48,577; Solana 3.6% to $60.63.",
+   "text": "Bitcoin rose 3.7% to $48,577 and Solana 3.6% to $60.63 in thin holiday trade, with no clear news behind the move. Stocks hold at Wednesday's close: US markets close early today and stay shut for Christmas. The chip export bill Congress passed still awaits President Trump's signature."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "NVIDIA still scores 10, colder than on 95% of days in 3 years.",
-   "text": "NVIDIA scores 10 even after today's jump: colder than on 95% of days in 3 years, 41% under its record. Bitcoin scores 8, colder than on 92% of days. Crypto Fear & Greed reads 10, under 20 for 40 days. A score shows the past, not a call."
-  },
-  {
-   "kind": "cold",
-   "group": "markets",
-   "id": "btc",
-   "name": "Bitcoin · score 8",
-   "short": "Colder than on 92% of days in 3 years",
-   "text": "The price is 62% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 10) 15 times before since 2013, and a month later the price was higher 7 of those times. On any day, that happens 56% of the time.",
-   "auto": true,
-   "n": 1
+   "short": "Solana's score rose to 20, out of very low; Bitcoin's to 13.",
+   "text": "Bitcoin's move is 3.1 times a usual day and Solana's 2.0 times. Solana now scores 20 and Bitcoin 13, both colder than on 88% of days in 3 years; Bitcoin sits 61% under its record. NVIDIA, at 10, is still the coldest market here. A score shows the past, not a call."
   },
   {
    "kind": "cold",
@@ -40,15 +30,25 @@
    "short": "Colder than on 95% of days in 3 years",
    "text": "The price is 41% under its record close of $239, set Oct 6, 2026. It has been this cold (score under 20) 29 times before since 2000, and a month later the price was higher 19 of those times. On any day, that happens 59% of the time.",
    "auto": true,
+   "n": 1
+  },
+  {
+   "kind": "cold",
+   "group": "markets",
+   "id": "btc",
+   "name": "Bitcoin · score 13",
+   "short": "Colder than on 88% of days in 3 years",
+   "text": "The price is 61% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
+   "auto": true,
    "n": 2
   },
   {
    "kind": "buy",
    "group": "collectibles",
    "id": "pokemon-channel:cib",
-   "name": "Pokemon Channel (GameCube, boxed) · $66.04",
-   "short": "Usually $84 · score 4 · 81% rose next month",
-   "text": "PriceCharting has it at $66.04, 22% under its 12-month average of $84.13, after falling 20% in a month. In 49 months of tests, games scoring 0 to 5 rose the next month 81% of the time; any game, 49%. It sells about 1 a day.",
+   "name": "Pokemon Channel (GameCube, boxed) · $63.63",
+   "short": "Usually $84 · score 1 · 81% rose next month · resale room $3",
+   "text": "PriceCharting has it at $63.63, 24% under its 12-month average of $84.17, after falling 23% in a month. In 49 months of tests, games scoring 0 to 5 rose the next month 81% of the time; any game, 49%. It sells about 1 a day. Sold again at its usual price, about $3 would be left after eBay's 13.6% fee and $6 postage.",
    "auto": true,
    "n": 1
   },
@@ -65,22 +65,32 @@
   {
    "kind": "buy",
    "group": "collectibles",
-   "id": "mystical-ninja-starring-goemon:loose",
-   "name": "Mystical Ninja Starring Goemon (N64, loose) · $93.84",
-   "short": "Usually $116 · score 7 · 76% rose next month",
-   "text": "PriceCharting has it at $93.84, 19% under its 12-month average of $115.57, after falling 12% in a month. In 49 months of tests, games scoring 5 to 10 rose the next month 76% of the time; any game, 49%. It sells about 1 a day.",
+   "id": "hey-you-pikachu:loose",
+   "name": "Hey You Pikachu (N64, loose) · $9.99",
+   "short": "Usually $12 · score 8 · 76% rose next month",
+   "text": "PriceCharting has it at $9.99, 18% under its 12-month average of $12.21, after falling 18% in a month. In 49 months of tests, games scoring 5 to 10 rose the next month 76% of the time; any game, 49%. It sells about 1 a day.",
    "auto": true,
    "n": 3
   },
   {
    "kind": "sell",
    "group": "collectibles",
-   "id": "mario-party-6:cib",
-   "name": "Mario Party 6 (GameCube, boxed) · $121.99",
-   "short": "Usually $92 · score 100 · 76% fell next month",
-   "text": "PriceCharting has it at $121.99, 33% over its 12-month average of $92.00, after rising 22% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 2 a day.",
+   "id": "the-simpsons-hit-and-run:cib",
+   "name": "The Simpsons Hit and Run (GameCube, boxed) · $112.80",
+   "short": "Usually $86 · score 100 · 76% fell next month",
+   "text": "PriceCharting has it at $112.80, 31% over its 12-month average of $86.30, after rising 41% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 2 a day.",
    "auto": true,
    "n": 1
+  },
+  {
+   "kind": "sell",
+   "group": "collectibles",
+   "id": "animal-crossing:cib",
+   "name": "Animal Crossing (GameCube, boxed) · $92.50",
+   "short": "Usually $70 · score 100 · 76% fell next month",
+   "text": "PriceCharting has it at $92.50, 32% over its 12-month average of $69.81, after rising 42% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 3 a day.",
+   "auto": true,
+   "n": 2
   },
   {
    "kind": "sell",
@@ -90,24 +100,14 @@
    "short": "Usually $26 · score 100 · 76% fell next month",
    "text": "PriceCharting has it at $40.00, 54% over its 12-month average of $26.02, after rising 16% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 3 a week.",
    "auto": true,
-   "n": 2
-  },
-  {
-   "kind": "sell",
-   "group": "collectibles",
-   "id": "007-world-is-not-enough:loose",
-   "name": "007 World Is Not Enough (N64, loose) · $24.13",
-   "short": "Usually $19 · score 100 · 76% fell next month",
-   "text": "PriceCharting has it at $24.13, 28% over its 12-month average of $18.84, after rising 34% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 2 a day.",
-   "auto": true,
    "n": 3
   },
   {
    "kind": "dot",
    "n": 1,
    "name": "Second-longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 40 days, the longest run since 2022.",
-   "text": "The gauge has read under 20 every day since Nov 14; today it reads 10. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
+   "short": "Crypto Fear & Greed has stayed under 20 for 41 days, the longest run since 2022.",
+   "text": "The gauge has read under 20 every day since Nov 14; today it reads 13. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
   {
@@ -300,11 +300,11 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-23T16:10:00-05:00",
+   "at": "2026-12-23T20:10:19-05:00",
    "missing": [],
-   "mode": "full",
-   "of": 13,
-   "read": 13,
+   "mode": "coins",
+   "of": 2,
+   "read": 2,
    "stale": [],
    "stocks_dated": "2026-12-23"
   }
