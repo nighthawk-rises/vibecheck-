@@ -3,24 +3,24 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Fri, Dec 25 · data as of 8:42 AM ET · stocks at Thursday's close"
+   "text": "Fri, Dec 25 · data as of 4:34 PM ET · stocks at Thursday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Bitcoin rose 2.2% to $49,603 on a quiet Christmas morning, after $10 billion of its options expired."
+   "text": "Bitcoin rose 2.5% to $49,768 on Christmas Day while US stocks stayed shut."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin rose 2.2% and Coinbase 3.6% as quantum fears eased.",
-   "text": "Bitcoin rose 2.2% to $49,603 and Solana 1.7% to $61.43. Bitcoin broke back above $49,000 on Christmas Eve as fears that quantum computers could crack it eased after Anthropic published 222 cryptography notes written by Claude, and short sellers were forced out. About $10 billion of Bitcoin options expired on Deribit at 3 AM New York time. Coinbase rose 3.6% to $101.72 in Thursday's short session. US stock markets are shut today for Christmas, so stock prices are Thursday's close."
+   "short": "Bitcoin rose 2.5% to $49,768, about twice a usual day.",
+   "text": "Bitcoin rose 2.5% to $49,768 and Solana 1.4% to $61.18. Bitcoin topped $50,000 at 5 AM New York time, two hours after its Christmas options expired, then fell back below it. US stocks were shut. They closed Thursday up, the S&P 500 fund (VOO) by 0.78% to $680.68, and reopen Monday."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "NVIDIA is colder than on 94% of days in 3 years, 41% under its record.",
-   "text": "NVIDIA, at $141.83, is colder than on 94% of days in 3 years and 41% under its record. Bitcoin is colder than on 86% of days and 60% under its record. At the other end, Amazon sits 4% under its record. Solana's score rose to 22, out of the very low band. A score shows how a market feels next to its past, not where it goes next."
+   "short": "Bitcoin is 60% under its record, colder than on 86% of days.",
+   "text": "Bitcoin is colder than on 86% of days in 3 years and 60% under its record. NVIDIA is colder than on 94% of days and 41% under. Solana, at $61.18, would score very low under $60.49. A score says how a market feels, not where it goes."
   },
   {
    "kind": "cold",
@@ -107,7 +107,7 @@
    "n": 1,
    "name": "Second-longest run of deep fear",
    "short": "Crypto Fear & Greed has stayed under 20 for 42 days, longest since 2022.",
-   "text": "The gauge has read under 20 every day since Nov 14, 42 days, and it reads 15 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
+   "text": "It has read under 20 every day since Nov 14, 42 days, and reads 15 at the close. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
   {
@@ -115,7 +115,7 @@
    "n": 2,
    "name": "Constellation climbs back",
    "short": "Constellation rose 24.2% in nine sessions, the S&P 500 fund 5.0%.",
-   "text": "It went from $225.93 on Dec 11 to $280.65 on Dec 24; the S&P 500 fund (VOO) went from $648.43 to $680.68 (checked on the stored closes).",
+   "text": "From $225.93 on Dec 11 to $280.65 on Dec 24, the last close: Constellation up 24.2%. The S&P 500 fund (VOO) went from $648.43 to $680.68 (checked on the stored closes).",
    "since": "Dec 17, 2026"
   },
   {
@@ -300,11 +300,11 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-24T20:12:00-05:00",
+   "at": "2026-12-25T16:12-05:00",
    "missing": [],
-   "mode": "coins",
-   "of": 2,
-   "read": 2,
+   "mode": "full",
+   "of": 13,
+   "read": 13,
    "stale": [],
    "stocks_dated": "2026-12-24"
   }
