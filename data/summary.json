@@ -3,30 +3,30 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Sat, Dec 26 · data as of 8:41 AM ET · stocks at Thursday's close"
+   "text": "Sat, Dec 26 · data as of 4:34 PM ET · stocks at Thursday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Bitcoin slipped 0.8% to $49,324 after briefly topping $50,000 on Christmas Day."
+   "text": "Bitcoin fell 1.3% to $49,114, further below the $50,000 it topped on Christmas Day."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin fell 0.8% to $49,324, Solana 2.4% to $60.16.",
-   "text": "Bitcoin fell 0.8% to $49,324 and Solana 2.4% to $60.16. Bitcoin broke $50,000 early on Christmas Day, as $375M of bets were wiped out in a day, most of them bets on a fall, then gave it back. US stocks were shut Friday and reopen Monday."
+   "short": "Bitcoin fell 1.3% to $49,114, Solana 2.5% to $59.67.",
+   "text": "Bitcoin fell 1.3% to $49,114 and Solana 2.5% to $59.67. Bitcoin topped $50,000 early on Christmas Day, as $375M of bets were wiped out, most of them bets on a fall, then slipped back. US stocks stay shut until Monday."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "Solana's score fell to 19, colder than on 89% of days in 3 years.",
-   "text": "Solana's score fell to 19, very low: colder than on 89% of days in 3 years and 77% under its record. Bitcoin is colder than on 87% of days and 60% under its record; NVIDIA, at Thursday's close, 94% and 41%. A score says how a market feels, not where it goes."
+   "short": "Solana's score fell to 17, colder than on 91% of days in 3 years.",
+   "text": "Solana's score fell to 17: colder than on 91% of days in 3 years, 77% under its record. Bitcoin, at 15, is colder than on 87% of days and 61% under its record; NVIDIA, at Thursday's close, 94% and 41%. Scores are not calls to buy or sell."
   },
   {
    "kind": "para",
    "n": 3,
-   "short": "Transformers Beast Wars Transmetals (N64) rose 33.8% to $110.39.",
-   "text": "In PriceCharting's movers sweep, Transformers Beast Wars Transmetals (N64) rose 33.8% to $110.39. No new sealed Pokémon product from 2021 on rose 10% or more."
+   "short": "N64 & GameCube scores 54, Pokémon sealed 58, both normal.",
+   "text": "Collectibles update each morning, so they stand as of 8:40 AM: N64 & GameCube scores 54, hotter than 19 of the last 36 month ends; Pokémon sealed scores 58, colder than 27."
   },
   {
    "kind": "cold",
@@ -44,7 +44,7 @@
    "id": "btc",
    "name": "Bitcoin · score 15",
    "short": "Colder than on 87% of days in 3 years",
-   "text": "The price is 60% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
+   "text": "The price is 61% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
    "auto": true,
    "n": 2
   },
@@ -306,7 +306,7 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-25T20:12-05:00",
+   "at": "2026-12-26T16:12-05:00",
    "missing": [],
    "mode": "coins",
    "of": 2,

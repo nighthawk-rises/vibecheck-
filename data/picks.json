@@ -1490,7 +1490,7 @@
    "due": "2027-02-18",
    "verdict_pct": null,
    "worked": null,
-   "chance": 41,
+   "chance": 42,
    "d90_pct": null,
    "d180_pct": null,
    "worked180": null,
@@ -1827,8 +1827,8 @@
    "age": 42,
    "score": 13.0,
    "entry": 67197,
-   "now": 49324,
-   "since_pct": -26.6,
+   "now": 49114,
+   "since_pct": -26.9,
    "d30_pct": -30.9,
    "judge_days": 30,
    "due": "2026-12-14",
@@ -2363,7 +2363,7 @@
    "hit_pct": 0,
    "chance_pct": 55,
    "avg_verdict": -15.7,
-   "avg_since": -4.4
+   "avg_since": -4.5
   },
   {
    "kind": "tally",
