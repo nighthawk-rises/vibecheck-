@@ -3,24 +3,30 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Fri, Dec 25 · data as of 4:34 PM ET · stocks at Thursday's close"
+   "text": "Sat, Dec 26 · data as of 8:41 AM ET · stocks at Thursday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Bitcoin rose 2.5% to $49,768 on Christmas Day while US stocks stayed shut."
+   "text": "Bitcoin slipped 0.8% to $49,324 after briefly topping $50,000 on Christmas Day."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin rose 2.5% to $49,768, about twice a usual day.",
-   "text": "Bitcoin rose 2.5% to $49,768 and Solana 1.4% to $61.18. Bitcoin topped $50,000 at 5 AM New York time, two hours after its Christmas options expired, then fell back below it. US stocks were shut. They closed Thursday up, the S&P 500 fund (VOO) by 0.78% to $680.68, and reopen Monday."
+   "short": "Bitcoin fell 0.8% to $49,324, Solana 2.4% to $60.16.",
+   "text": "Bitcoin fell 0.8% to $49,324 and Solana 2.4% to $60.16. Bitcoin broke $50,000 early on Christmas Day, as $375M of bets were wiped out in a day, most of them bets on a fall, then gave it back. US stocks were shut Friday and reopen Monday."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "Bitcoin is 60% under its record, colder than on 86% of days.",
-   "text": "Bitcoin is colder than on 86% of days in 3 years and 60% under its record. NVIDIA is colder than on 94% of days and 41% under. Solana, at $61.18, would score very low under $60.49. A score says how a market feels, not where it goes."
+   "short": "Solana's score fell to 19, colder than on 89% of days in 3 years.",
+   "text": "Solana's score fell to 19, very low: colder than on 89% of days in 3 years and 77% under its record. Bitcoin is colder than on 87% of days and 60% under its record; NVIDIA, at Thursday's close, 94% and 41%. A score says how a market feels, not where it goes."
+  },
+  {
+   "kind": "para",
+   "n": 3,
+   "short": "Transformers Beast Wars Transmetals (N64) rose 33.8% to $110.39.",
+   "text": "In PriceCharting's movers sweep, Transformers Beast Wars Transmetals (N64) rose 33.8% to $110.39. No new sealed Pokémon product from 2021 on rose 10% or more."
   },
   {
    "kind": "cold",
@@ -36,8 +42,8 @@
    "kind": "cold",
    "group": "markets",
    "id": "btc",
-   "name": "Bitcoin · score 16",
-   "short": "Colder than on 86% of days in 3 years",
+   "name": "Bitcoin · score 15",
+   "short": "Colder than on 87% of days in 3 years",
    "text": "The price is 60% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
    "auto": true,
    "n": 2
@@ -65,10 +71,10 @@
   {
    "kind": "buy",
    "group": "collectibles",
-   "id": "hey-you-pikachu:loose",
-   "name": "Hey You Pikachu (N64, loose) · $9.99",
-   "short": "Usually $12 · score 8 · 76% rose next month",
-   "text": "PriceCharting has it at $9.99, 18% under its 12-month average of $12.21, after falling 18% in a month. In 49 months of tests, games scoring 5 to 10 rose the next month 76% of the time; any game, 49%. It sells about 1 a day.",
+   "id": "wario-world:loose",
+   "name": "Wario World (GameCube, loose) · $49.99",
+   "short": "Usually $60 · score 9 · 76% rose next month",
+   "text": "PriceCharting has it at $49.99, 17% under its 12-month average of $60.37, after falling 12% in a month. In 49 months of tests, games scoring 5 to 10 rose the next month 76% of the time; any game, 49%. It sells about 1 a day.",
    "auto": true,
    "n": 3
   },
@@ -106,8 +112,8 @@
    "kind": "dot",
    "n": 1,
    "name": "Second-longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 42 days, longest since 2022.",
-   "text": "It has read under 20 every day since Nov 14, 42 days, and reads 15 at the close. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
+   "short": "Crypto Fear & Greed has stayed under 20 for 43 days, longest since 2022.",
+   "text": "It has read under 20 every day since Nov 14, 43 days, and reads 15 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
   {
@@ -300,11 +306,11 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-25T16:12-05:00",
+   "at": "2026-12-25T20:12-05:00",
    "missing": [],
-   "mode": "full",
-   "of": 13,
-   "read": 13,
+   "mode": "coins",
+   "of": 2,
+   "read": 2,
    "stale": [],
    "stocks_dated": "2026-12-24"
   }
