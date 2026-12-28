@@ -3,30 +3,30 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Sun, Dec 27 · data as of 4:36 PM ET · stocks at Thursday's close"
+   "text": "Mon, Dec 28 · data as of 8:43 AM ET · stocks at Thursday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Bitcoin rose 0.8% to $49,559 on Sunday as crypto fear stayed under 20 for a 44th day."
+   "text": "Bitcoin fell 1.4% to $48,851 as crypto fear dropped to 13, its 45th day in a row under 20."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin rose 0.8% to $49,559; Solana rose 0.6% to $60.24.",
-   "text": "Bitcoin rose 0.8% to $49,559 and Solana rose 0.6% to $60.24 on a quiet Sunday. Crypto Fear & Greed reads 16, up 1 from Saturday. US stocks stay shut until Monday, so their prices here are still Thursday's close."
+   "short": "Bitcoin fell 1.4% to $48,851; the fear gauge fell 3 to 13.",
+   "text": "Bitcoin fell 1.4% to $48,851 and Solana 1.3% to $59.32 overnight. Crypto Fear & Greed fell 3 to 13, its 45th day in a row under 20. US stocks open again today, so their prices here are still Thursday's close."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "Solana sits 6 cents under the price that ends its Very low rating.",
-   "text": "NVIDIA scores 12: colder than on 94% of days in 3 years. Bitcoin, at 16, is colder than on 86% of days, and Solana, at 19, on 89%; a Solana price over $60.30 would move it from Very low to Low. Bitcoin is 60% under its record."
+   "short": "NVIDIA, Bitcoin and Solana all score under 20 against their past 3 years.",
+   "text": "NVIDIA scores 12, colder than on 94% of days in 3 years; Bitcoin, at 14, is colder than on 87%, and Solana, at 17, on 91%. Bitcoin is 61% under its record and Solana 77%. Fear & Greed shows more fear than on 93% of days since 2018. Amazon, 4% under its record, scores 67."
   },
   {
    "kind": "para",
    "n": 3,
-   "short": "N64 & GameCube scores 57 and Pokémon sealed 58, as this morning.",
-   "text": "PriceCharting prices come once a day, so collectibles read as they did this morning. N64 & GameCube scores 57, hotter than 23 of the last 36 month ends. Pokémon sealed scores 58, colder than 27."
+   "short": "Pokémon sealed rose 3 points to 61; N64 & GameCube rose 1 to 58.",
+   "text": "Pokémon sealed rose 3 points to 61 and N64 & GameCube 1 to 58. In PriceCharting's sweep, Transformers Beast Wars Transmetals (N64) rose 33.8% to $110.39, and the White Flare booster bundle display 12.8% to $1,420.65. Of last week's game picks, Turok rose 26.6% and Gauntlet Legends 15.4%, while Pokemon Channel fell 9.1%; none reaches its 3-month check before March. The market buys stand at 0 of 5 right after 30 days."
   },
   {
    "kind": "cold",
@@ -42,9 +42,9 @@
    "kind": "cold",
    "group": "markets",
    "id": "btc",
-   "name": "Bitcoin · score 16",
-   "short": "Colder than on 86% of days in 3 years",
-   "text": "The price is 60% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
+   "name": "Bitcoin · score 14",
+   "short": "Colder than on 87% of days in 3 years",
+   "text": "The price is 61% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
    "auto": true,
    "n": 2
   },
@@ -71,10 +71,10 @@
   {
    "kind": "buy",
    "group": "collectibles",
-   "id": "wario-world:loose",
-   "name": "Wario World (GameCube, loose) · $49.26",
-   "short": "Usually $60 · score 8 · 76% rose next month",
-   "text": "PriceCharting has it at $49.26, 18% under its 12-month average of $60.37, after falling 12% in a month. In 49 months of tests, games scoring 5 to 10 rose the next month 76% of the time; any game, 49%. It sells about 1 a day.",
+   "id": "banjo-tooie:cib",
+   "name": "Banjo-Tooie (N64, boxed) · $96.00",
+   "short": "Usually $128 · score 6 · 76% rose next month · resale room $8",
+   "text": "PriceCharting has it at $96.00, 25% under its 12-month average of $128.00, after falling 7% in a month. In 49 months of tests, games scoring 5 to 10 rose the next month 76% of the time; any game, 49%. It sells about 3 a week. Sold again at its usual price, about $8 would be left after eBay's 13.6% fee and $6 postage.",
    "auto": true,
    "n": 3
   },
@@ -82,9 +82,9 @@
    "kind": "sell",
    "group": "collectibles",
    "id": "the-simpsons-hit-and-run:cib",
-   "name": "The Simpsons Hit and Run (GameCube, boxed) · $112.80",
+   "name": "The Simpsons Hit and Run (GameCube, boxed) · $122.48",
    "short": "Usually $86 · score 100 · 76% fell next month",
-   "text": "PriceCharting has it at $112.80, 31% over its 12-month average of $86.30, after rising 41% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 2 a day.",
+   "text": "PriceCharting has it at $122.48, 42% over its 12-month average of $86.31, after rising 53% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 2 a day.",
    "auto": true,
    "n": 1
   },
@@ -112,8 +112,8 @@
    "kind": "dot",
    "n": 1,
    "name": "Second-longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 44 days, longest since 2022.",
-   "text": "It has read under 20 every day since Nov 14, 44 days, and reads 16 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
+   "short": "Crypto Fear & Greed has stayed under 20 for 45 days, longest since 2022.",
+   "text": "It has read under 20 every day since Nov 14, 45 days, and reads 13 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
   {
@@ -306,13 +306,40 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-27T16:10:00-05:00",
+   "at": "2026-12-27T20:12:00-05:00",
    "missing": [],
    "mode": "coins",
    "of": 2,
    "read": 2,
    "stale": [],
    "stocks_dated": "2026-12-24"
+  },
+  {
+   "kind": "showtime",
+   "n": 1,
+   "date": "2027-01-06",
+   "date_text": "Jan 6–9",
+   "name": "CES 2027 in Las Vegas",
+   "touches": "NVIDIA, gaming",
+   "short": "The year's biggest tech show; NVIDIA holds events there",
+   "text": "CES runs Jan 6 to 9 in Las Vegas, with press events from Jan 4. NVIDIA lists its own CES events for those days, and chip and gaming news from the show can move NVIDIA and other tech stocks.",
+   "link": "https://www.nvidia.com/en-us/events/ces/"
+  },
+  {
+   "kind": "showtime",
+   "n": 2,
+   "date": "2027-01-27",
+   "name": "Fed rate decision",
+   "touches": "stocks, Bitcoin",
+   "short": "First Fed rate call of 2027; can swing stocks, gold and Bitcoin",
+   "text": "The Fed meets Jan 26 and 27 and announces its rate decision on the 27th. A surprise either way can move the stock market, gold and Bitcoin in a day.",
+   "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
+  },
+  {
+   "kind": "idea",
+   "n": 0,
+   "short": "Market buys: 0 of 5 right at 30 days. Wait for the score to turn up?",
+   "text": "All five market buys judged so far fell over their 30 days (Bitcoin -30.9%, Coinbase -33.3% and -9.7%, NVIDIA -3.3%, Google -1.4%). Idea: list a market buy only once its score has risen 5 points off its low, not on the cold reading itself, and test that rule on the 3-year history before using it."
   }
  ]
 }
