@@ -3,30 +3,40 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Mon, Dec 28 · data as of 4:34 PM ET · stocks at Monday's close"
+   "text": "Tue, Dec 29 · data as of 8:42 AM ET · stocks at Monday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Stocks fell on news of a US strike on Cuba and chip limits on China; Bitcoin fell 1.8% to $48,736."
+   "text": "Bitcoin slipped 0.9% overnight to $48,112 as crypto Fear & Greed fell to 12, its 46th day in a row under 20."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin fell 1.8% to $48,736; the S&P 500 fund fell 0.2%.",
-   "text": "Bitcoin fell 1.8% to $48,736 and Solana 1.4% to $59.41. On their first day back, US stocks fell: the S&P 500 fund (VOO) 0.2% to $679.22, Tesla 2.0% and Coinbase 3.6%. Investors reacted to a US strike on Cuba and a bill that tightens US AI chip exports to China. Crypto Fear & Greed held at 13, a 45th day under 20."
+   "short": "Bitcoin fell 0.9% to $48,112; Solana rose 0.7% to $59.43.",
+   "text": "Bitcoin fell 0.9% overnight to $48,112, down 19.2% in 30 days, while Solana rose 0.7% to $59.43. Stocks have not traded since Monday, when Coinbase fell 3.6% and Tesla and Constellation 2.0% each. Crypto Fear & Greed fell to 12, its 46th day in a row under 20; since 2018 only one run, 61 days in 2022, lasted longer."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "Bitcoin's 1.8% fall was 1.5 times a usual day; it still scores 14.",
-   "text": "NVIDIA scores 13, colder than on 93% of days in 3 years; Bitcoin, at 14, is colder than on 87%, Solana, at 17, on 91%. Bitcoin's 1.8% fall was 1.5 times a usual day. Coinbase, down 3.6%, scores 19. Amazon scores 71, 4% under its record."
+   "short": "Bitcoin scores 12, colder than on 89% of days in 3 years.",
+   "text": "Bitcoin, at 12, is colder than on 89% of days in 3 years and sits 61% under its record; NVIDIA, at 13, is colder than on 93%. Amazon, at 71, is the hottest market, 4% under its record. Pokémon sealed rose to 62, a High reading, and N64 & GameCube to 59; both rest on prices from the last day or two, as PriceCharting asked for a human check today."
   },
   {
    "kind": "para",
    "n": 3,
-   "short": "Game picks: Turok up 26.6%; the 5 market buys are 0 for 5 at 30 days.",
-   "text": "Collectible scores hold: Pokémon sealed 61, N64 & GameCube 58. Of last week's game picks, Turok rose 26.6% and Gauntlet Legends 15.4%; Pokemon Channel fell 9.1%. The market buys stand at 0 of 5 right after 30 days. 8 of 10 moon shots beat the S&P 500 since spotted."
+   "short": "Sweep: Transformers Beast Wars Transmetals (N64) up 33.8% to $110.39.",
+   "text": "In PriceCharting's movers, Transformers Beast Wars Transmetals (N64) rose 33.8% to $110.39, and the Pokémon White Flare booster bundle display box rose 12.8% to $1,420.65."
+  },
+  {
+   "kind": "cold",
+   "group": "markets",
+   "id": "btc",
+   "name": "Bitcoin · score 12",
+   "short": "Colder than on 89% of days in 3 years",
+   "text": "The price is 61% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
+   "auto": true,
+   "n": 1
   },
   {
    "kind": "cold",
@@ -35,16 +45,6 @@
    "name": "NVIDIA · score 13",
    "short": "Colder than on 93% of days in 3 years",
    "text": "The price is 41% under its record close of $239, set Oct 6, 2026. It has been this cold (score under 20) 29 times before since 2000, and a month later the price was higher 19 of those times. On any day, that happens 59% of the time.",
-   "auto": true,
-   "n": 1
-  },
-  {
-   "kind": "cold",
-   "group": "markets",
-   "id": "btc",
-   "name": "Bitcoin · score 14",
-   "short": "Colder than on 87% of days in 3 years",
-   "text": "The price is 61% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
    "auto": true,
    "n": 2
   },
@@ -64,7 +64,7 @@
    "id": "pokemon-snap:cib",
    "name": "Pokemon Snap (N64, boxed) · $84.50",
    "short": "Usually $107 · score 5 · 81% rose next month · resale room $2",
-   "text": "PriceCharting has it at $84.50, 21% under its 12-month average of $106.96, after falling 20% in a month. In 49 months of tests, games scoring 0 to 5 rose the next month 81% of the time; any game, 49%. It sells about 1 a day. Sold again at its usual price, about $2 would be left after eBay's 13.6% fee and $6 postage.",
+   "text": "PriceCharting has it at $84.50, 21% under its 12-month average of $106.96, after falling 20% in a month. In 49 months of tests, games scoring 0 to 5 rose the next month 81% of the time; any game, 49%. It sells about 3 a week. Sold again at its usual price, about $2 would be left after eBay's 13.6% fee and $6 postage.",
    "auto": true,
    "n": 2
   },
@@ -112,8 +112,8 @@
    "kind": "dot",
    "n": 1,
    "name": "Second-longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 45 days, longest since 2022.",
-   "text": "It has read under 20 every day since Nov 14, 45 days, and reads 13 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
+   "short": "Crypto Fear & Greed has stayed under 20 for 46 days, longest since 2022.",
+   "text": "It has read under 20 every day since Nov 14, 46 days, and reads 12 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
   {
@@ -121,7 +121,7 @@
    "n": 2,
    "name": "Constellation climbs back",
    "short": "Constellation rose 21.7% in ten sessions, the S&P 500 fund 4.7%.",
-   "text": "From $225.93 on Dec 11 to $275.06 at today's close: Constellation up 21.7%, after a $281.66 peak on Dec 23. The S&P 500 fund (VOO) went from $648.43 to $679.22 (checked on the stored closes).",
+   "text": "From $225.93 on Dec 11 to $275.06 at Monday's close: Constellation up 21.7%, after a $281.66 peak on Dec 23. The S&P 500 fund (VOO) went from $648.43 to $679.22 (checked on the stored closes).",
    "since": "Dec 17, 2026"
   },
   {
@@ -325,19 +325,13 @@
    "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
   },
   {
-   "kind": "idea",
-   "n": 0,
-   "short": "Market buys: 0 of 5 right at 30 days. Wait for the score to turn up?",
-   "text": "All five market buys judged so far fell over their 30 days (Bitcoin -30.9%, Coinbase -33.3% and -9.7%, NVIDIA -3.3%, Google -1.4%). Idea: list a market buy only once its score has risen 5 points off its low, not on the cold reading itself, and test that rule on the 3-year history before using it."
-  },
-  {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-28T16:11:00-05:00",
+   "at": "2026-12-28T20:12:00-05:00",
    "missing": [],
-   "mode": "full",
-   "of": 13,
-   "read": 13,
+   "mode": "coins",
+   "of": 2,
+   "read": 2,
    "stale": [],
    "stocks_dated": "2026-12-28"
   }
