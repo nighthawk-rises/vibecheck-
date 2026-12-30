@@ -3,30 +3,30 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Tue, Dec 29 · data as of 4:34 PM ET · stocks at Tuesday's close"
+   "text": "Wed, Dec 30 · data as of 8:43 AM ET · stocks at Tuesday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Tech led US stocks lower at the close, with Google down 1.6% and NVIDIA 1.2%; Bitcoin was $47,959 and crypto Fear & Greed read 12."
+   "text": "Bitcoin rose 0.8% to $48,599 overnight, but crypto Fear & Greed fell to 10, its 47th day in a row under 20."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "S&P 500 fell 0.3%; Bitcoin was $47,959 as stocks closed.",
-   "text": "US stocks closed lower: the S&P 500 fell 0.3%, the Nasdaq 0.6% and the Dow 0.1%, as big tech and chip stocks slid and the 10-year yield stayed above 5%. Google fell 1.6%, Coinbase 1.7% and NVIDIA 1.2%; Constellation rose 1.4%. Bitcoin was $47,959, down 1.3% in a day."
+   "short": "Bitcoin rose 0.8% to $48,599; Fear & Greed fell 2 points to 10.",
+   "text": "Bitcoin rose 0.8% to $48,599 and Solana 1.4% to $60.24, yet the crypto Fear & Greed gauge fell 2 points to 10. Bitcoin keeps failing to hold $50,000; news sites point to a US strike on Cuba, 34,358 Bitcoin moved from Mt. Gox-linked wallets on Dec 28, and US Bitcoin funds on pace for their first year of net outflows. Over $225 million in crypto bets were wiped out in a day. The Fed's December minutes come out at 2 PM today; stocks show Tuesday's close."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "NVIDIA scores 11, colder than on 94% of days in 3 years.",
-   "text": "NVIDIA scores 11, colder than on 94% of days in 3 years; Bitcoin scores 12, colder than on 89% and 62% under its record. Google fell to 22, Low, and Coinbase to 17, Very low. Amazon, at 71, is the hottest market."
+   "short": "Bitcoin scores 14, colder than on 87% of days in 3 years.",
+   "text": "Bitcoin scores 14, colder than on 87% of days in 3 years and 61% under its record. NVIDIA, at 11, is still the coldest, colder than on 94% of days. Solana rose to 20 and now rates Low, not Very low. Amazon, at 71, is the hottest market, 4% under its record."
   },
   {
    "kind": "para",
    "n": 3,
-   "short": "N64 & GameCube scores 59, hotter than 26 of the last 36 month ends.",
-   "text": "Collectibles keep this morning's PriceCharting prices. N64 & GameCube scores 59, hotter than 26 of the last 36 month ends. Pokémon sealed scores 62, High, yet colder than 25 of the last 36 month ends."
+   "short": "PriceCharting blocked reads; games and boxes keep yesterday's prices.",
+   "text": "PriceCharting turned away automatic reads this morning, both its price lists and each item's own page, so games and boxes keep yesterday's prices. N64 & GameCube scores 58 and Pokémon sealed 61, each a point lower."
   },
   {
    "kind": "cold",
@@ -42,9 +42,9 @@
    "kind": "cold",
    "group": "markets",
    "id": "btc",
-   "name": "Bitcoin · score 12",
-   "short": "Colder than on 89% of days in 3 years",
-   "text": "The price is 62% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
+   "name": "Bitcoin · score 14",
+   "short": "Colder than on 87% of days in 3 years",
+   "text": "The price is 61% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
    "auto": true,
    "n": 2
   },
@@ -54,7 +54,7 @@
    "id": "pokemon-channel:cib",
    "name": "Pokemon Channel (GameCube, boxed) · $60.00",
    "short": "Usually $84 · score 0 · 81% rose next month · resale room $6",
-   "text": "PriceCharting has it at $60.00, 29% under its 12-month average of $84.15, after falling 25% in a month. In 49 months of tests, games scoring 0 to 5 rose the next month 81% of the time; any game, 49%. It sells about 1 a day. Sold again at its usual price, about $6 would be left after eBay's 13.6% fee and $6 postage.",
+   "text": "PriceCharting has it at $60.00, 29% under its 12-month average of $84.15, after falling 28% in a month. In 49 months of tests, games scoring 0 to 5 rose the next month 81% of the time; any game, 49%. It sells about 1 a day. Sold again at its usual price, about $6 would be left after eBay's 13.6% fee and $6 postage.",
    "auto": true,
    "n": 1
   },
@@ -64,7 +64,7 @@
    "id": "pokemon-snap:cib",
    "name": "Pokemon Snap (N64, boxed) · $84.50",
    "short": "Usually $107 · score 5 · 81% rose next month · resale room $2",
-   "text": "PriceCharting has it at $84.50, 21% under its 12-month average of $106.96, after falling 20% in a month. In 49 months of tests, games scoring 0 to 5 rose the next month 81% of the time; any game, 49%. It sells about 3 a week. Sold again at its usual price, about $2 would be left after eBay's 13.6% fee and $6 postage.",
+   "text": "PriceCharting has it at $84.50, 21% under its 12-month average of $106.96, after falling 15% in a month. In 49 months of tests, games scoring 0 to 5 rose the next month 81% of the time; any game, 49%. It sells about 3 a week. Sold again at its usual price, about $2 would be left after eBay's 13.6% fee and $6 postage.",
    "auto": true,
    "n": 2
   },
@@ -94,7 +94,7 @@
    "id": "animal-crossing:cib",
    "name": "Animal Crossing (GameCube, boxed) · $91.36",
    "short": "Usually $70 · score 100 · 76% fell next month",
-   "text": "PriceCharting has it at $91.36, 31% over its 12-month average of $69.79, after rising 31% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 2 a day.",
+   "text": "PriceCharting has it at $91.36, 31% over its 12-month average of $69.79, after rising 30% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 2 a day.",
    "auto": true,
    "n": 2
   },
@@ -112,8 +112,8 @@
    "kind": "dot",
    "n": 1,
    "name": "Second-longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 46 days, longest since 2022.",
-   "text": "It has read under 20 every day since Nov 14, 46 days, and reads 12 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
+   "short": "Crypto Fear & Greed has stayed under 20 for 47 days, longest since 2022.",
+   "text": "It has read under 20 every day since Nov 14, 47 days, and reads 10 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
   {
@@ -327,11 +327,11 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-29T16:12-05:00",
+   "at": "2026-12-29T20:10:19-05:00",
    "missing": [],
-   "mode": "full",
-   "of": 13,
-   "read": 13,
+   "mode": "coins",
+   "of": 2,
+   "read": 2,
    "stale": [],
    "stocks_dated": "2026-12-29"
   }
