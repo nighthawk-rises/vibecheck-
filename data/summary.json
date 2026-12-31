@@ -3,40 +3,50 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Thu, Dec 31 · data as of 8:42 AM ET · stocks at Wednesday's close"
+   "text": "Thu, Dec 31 · data as of 4:34 PM ET · stocks at Thursday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Bitcoin rose 4.2% to $50,804 as developers neared a deal on a quantum-security fix and bets against it were forced shut."
+   "text": "Stocks fell 0.9% on the year's last day as oil jumped 6.9% and a new US tariff lifted copper 10%."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "Bitcoin rose 4.2% to $50,804, its first reading over $50,000 since Dec 2.",
-   "text": "Bitcoin rose 4.2% to $50,804 and Solana 3.6% to $62.56. On Dec 30 developers revised Waystone, a proposed quantum-security upgrade, toward a rival plan, and about $343M of bets against Bitcoin were forced shut in a day (CoinGlass). US spot Bitcoin funds took in $53.2M on Dec 30. Fear & Greed rose 9 points to 19, still Extreme Fear. Stocks show Wednesday's close."
+   "short": "The S&P 500 fund fell 0.9% as oil rose 6.9% and copper rose 10%.",
+   "text": "The S&P 500 fund (VOO) fell 0.9% to $665.01. Brent oil rose 6.9% to $90.17 after a New York Times report that US officials discussed military options in Iran. The 10-year Treasury yield rose to 5.21% from 5.06%. The copper fund CPER rose 10.1% after Trump set a 15% tariff on refined copper imports from Jan 1. Bitcoin fell from $50,804 this morning to $49,394."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "Bitcoin's move was 3.2 times a usual day; its score rose to 20, out of Very low.",
-   "text": "Bitcoin's 4.2% move was 3.2 times a usual day. Its score rose to 20 and now rates Low, colder than on 84% of days in 3 years and 59% under its record. Fear & Greed has stayed under 20 for 48 days. NVIDIA, at 10, is still the coldest market, colder than on 95% of days."
+   "short": "Bitcoin's score fell to 17, Very low: colder than on 85% of days in 3 years.",
+   "text": "Bitcoin's score fell to 17 and rates Very low again: colder than on 85% of days in 3 years, 60% under its record. Fear & Greed has stayed under 20 for 48 days. NVIDIA, at 9, is still the coldest market, colder than on 95% of days."
   },
   {
    "kind": "para",
    "n": 3,
-   "short": "PriceCharting blocked every read; games and boxes keep yesterday's prices.",
-   "text": "PriceCharting asked for a human check on its price lists and on each item's own page, so all 312 games and boxes keep yesterday's prices and both scores, 58 and 61, are held. Its movers list shows Transformers Beast Wars Transmetals (N64) up 33.8% to $110.39."
+   "short": "Games and boxes keep their last prices; both scores stay held.",
+   "text": "PriceCharting blocked the reads this morning, so games and boxes keep their last prices and both scores, 58 and 61, stay held from Dec 30. This evening's update does not re-read them."
   },
   {
    "kind": "cold",
    "group": "markets",
    "id": "nvda",
-   "name": "NVIDIA · score 10",
+   "name": "NVIDIA · score 9",
    "short": "Colder than on 95% of days in 3 years",
-   "text": "The price is 43% under its record close of $239, set Oct 6, 2026. It has been this cold (score under 20) 29 times before since 2000, and a month later the price was higher 19 of those times. On any day, that happens 59% of the time.",
+   "text": "The price is 44% under its record close of $239, set Oct 6, 2026. It has been this cold (score under 10) 13 times before since 2000, and a month later the price was higher 9 of those times. On any day, that happens 59% of the time.",
    "auto": true,
    "n": 1
+  },
+  {
+   "kind": "cold",
+   "group": "markets",
+   "id": "btc",
+   "name": "Bitcoin · score 17",
+   "short": "Colder than on 85% of days in 3 years",
+   "text": "The price is 60% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
+   "auto": true,
+   "n": 2
   },
   {
    "kind": "dot",
@@ -50,8 +60,8 @@
    "kind": "dot",
    "n": 2,
    "name": "Constellation climbs back",
-   "short": "Constellation rose 19.9% in 12 sessions, the S&P 500 fund 3.5%.",
-   "text": "From $225.93 on Dec 11 to $270.99 at Wednesday's close: Constellation up 19.9%, after a $281.66 peak on Dec 23 and a 2.8% drop today. The S&P 500 fund (VOO) went from $648.43 to $670.86 (checked on the stored closes).",
+   "short": "Constellation rose 18.3% in 13 sessions, the S&P 500 fund 2.6%.",
+   "text": "From $225.93 on Dec 11 to $267.20 at today's close: Constellation up 18.3%, after a $281.66 peak on Dec 23 and a 1.4% drop today. The S&P 500 fund (VOO) went from $648.43 to $665.01 (checked on the stored closes).",
    "since": "Dec 17, 2026"
   },
   {
@@ -68,8 +78,8 @@
    "name": "Intuit",
    "ticker": "INTU",
    "link": "https://robinhood.com/us/en/stocks/INTU/",
-   "price": 275.7,
-   "price_date": "2026-12-30",
+   "price": 274.99,
+   "price_date": "2026-12-31",
    "high": 807.39,
    "high_date": "2025-07",
    "text": "Q1 beat; selling Mailchimp for $3.68B to fund buybacks",
@@ -85,8 +95,8 @@
    "name": "PDD Holdings",
    "ticker": "PDD",
    "link": "https://robinhood.com/us/en/stocks/PDD/",
-   "price": 86.02,
-   "price_date": "2026-12-30",
+   "price": 86.48,
+   "price_date": "2026-12-31",
    "high": 157.57,
    "high_date": "2024-05",
    "text": "Q3 operating profit up 25%; EPS $3.14 beat $2.71; cheap on earnings",
@@ -102,8 +112,8 @@
    "name": "Netflix",
    "ticker": "NFLX",
    "link": "https://robinhood.com/us/en/stocks/NFLX/",
-   "price": 62.28,
-   "price_date": "2026-12-30",
+   "price": 62.34,
+   "price_date": "2026-12-31",
    "high": 134.12,
    "high_date": "2025-06",
    "text": "Q3 sales up 12%, buying back stock fast, 54% under its 2025 high",
@@ -119,14 +129,14 @@
    "name": "AppLovin",
    "ticker": "APP",
    "link": "https://robinhood.com/us/en/stocks/APP/",
-   "price": 495.14,
-   "price_date": "2026-12-30",
+   "price": 493.24,
+   "price_date": "2026-12-31",
    "high": 745.61,
    "high_date": "2025-09",
    "text": "Q3 sales up 55%, 34% under its 2025 high",
-   "risk": "SEC data probe report, class action; up 117% since spotted",
+   "risk": "SEC data probe report, class action; up 116% since spotted",
    "more_for": "Q3 2026 revenue rose 55% to $2.18B, beating the $2.07B estimate, and EPS of $4.30 beat $4.03. Free cash flow was $1.4B in the quarter, and several banks raised targets (RBC $520, Evercore $540, Goldman $445).",
-   "more_against": "The stock is up 117% since it was first listed here at $228.50, so a good part of the gain may already be in. A shareholder class action is open, and short-seller claims about its data use, plus a 2025 report of an SEC probe, still hang over it.",
+   "more_against": "The stock is up 116% since it was first listed here at $228.50, so a good part of the gain may already be in. A shareholder class action is open, and short-seller claims about its data use, plus a 2025 report of an SEC probe, still hang over it.",
    "since": "Oct 31, 2026",
    "spot_price": 228.5
   },
@@ -136,11 +146,11 @@
    "name": "Reddit",
    "ticker": "RDDT",
    "link": "https://robinhood.com/us/en/stocks/RDDT/",
-   "price": 107.59,
-   "price_date": "2026-12-30",
+   "price": 104.87,
+   "price_date": "2026-12-31",
    "high": 270.71,
    "high_date": "2025-09",
-   "text": "Sales up 62%, about 15x forward earnings, 60% under its 2025 high",
+   "text": "Sales up 62%, about 15x forward earnings, 61% under its 2025 high",
    "risk": "US daily users fell 2%; Google AI answers send it less traffic",
    "more_for": "Q3 2026 revenue rose 53% to $895M and net income rose 74% to $283M. Trailing revenue is up 62%, and the stock trades near 19x trailing and 15x forward earnings. Weekly active users still grew 16% and revenue per user rose 36%.",
    "more_against": "US daily active users fell 2%, the first drop since its 2024 listing, and Reddit warned daily users could fall a low-double-digit percent in Q4 if search referrals keep shrinking. Q4 sales guidance of $1.00B-$1.03B missed the ~$1.05B estimate. Several analysts downgraded it after a 30% one-day drop on Oct 30.",
@@ -153,8 +163,8 @@
    "name": "Alnylam Pharmaceuticals",
    "ticker": "ALNY",
    "link": "https://robinhood.com/us/en/stocks/ALNY/",
-   "price": 172.91,
-   "price_date": "2026-12-30",
+   "price": 170.58,
+   "price_date": "2026-12-31",
    "high": 491.22,
    "high_date": "2025-10",
    "text": "Product sales up 52%, new $1B buyback, 65% below its 2025 high",
@@ -170,8 +180,8 @@
    "name": "Boston Scientific",
    "ticker": "BSX",
    "link": "https://robinhood.com/us/en/stocks/BSX/",
-   "price": 45.33,
-   "price_date": "2026-12-30",
+   "price": 45.9,
+   "price_date": "2026-12-31",
    "high": 108.14,
    "high_date": "2025-09",
    "text": "About 15x forward earnings, 58% below its 2025 high",
@@ -187,8 +197,8 @@
    "name": "Oracle",
    "ticker": "ORCL",
    "link": "https://robinhood.com/us/en/stocks/ORCL/",
-   "price": 113.42,
-   "price_date": "2026-12-30",
+   "price": 111.04,
+   "price_date": "2026-12-31",
    "high": 328.33,
    "high_date": "2025-09",
    "text": "Sales up 38%, cloud up 80%, about 14x this year's guided profit",
@@ -204,8 +214,8 @@
    "name": "Mineralys Therapeutics",
    "ticker": "MLYS",
    "link": "https://robinhood.com/us/en/stocks/MLYS/",
-   "price": 12.63,
-   "price_date": "2026-12-30",
+   "price": 12.485,
+   "price_date": "2026-12-31",
    "high": 47.33,
    "high_date": "2025-11",
    "next": "Launch early Jan 2027",
@@ -222,8 +232,8 @@
    "name": "Summit Therapeutics",
    "ticker": "SMMT",
    "link": "https://robinhood.com/us/en/stocks/SMMT/",
-   "price": 21.25,
-   "price_date": "2026-12-30",
+   "price": 21.43,
+   "price_date": "2026-12-31",
    "high": 36.91,
    "high_date": "2025-04",
    "text": "Phase III win over Keytruda in squamous lung cancer",
@@ -255,21 +265,21 @@
    "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
   },
   {
-   "kind": "watch",
-   "n": 0,
-   "at": "2026-12-30T20:11:00-05:00",
-   "missing": [],
-   "mode": "coins",
-   "of": 2,
-   "read": 2,
-   "stale": [],
-   "stocks_dated": "2026-12-30"
-  },
-  {
    "kind": "alert",
    "n": 1,
    "section": "baskets",
    "text": "PriceCharting blocked all reads, so every game and box price is from Dec 30 and both scores are held."
+  },
+  {
+   "kind": "watch",
+   "n": 0,
+   "at": "2026-12-31T16:12:00-05:00",
+   "missing": [],
+   "mode": "full",
+   "of": 13,
+   "read": 13,
+   "stale": [],
+   "stocks_dated": "2026-12-31"
   }
  ]
 }
