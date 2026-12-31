@@ -3,30 +3,30 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Wed, Dec 30 · data as of 4:35 PM ET · stocks at Wednesday's close"
+   "text": "Thu, Dec 31 · data as of 8:42 AM ET · stocks at Wednesday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Stocks fell for a third day as Fed minutes pointed to more rate hikes; Bitcoin rose 1.7% to $48,910."
+   "text": "Bitcoin rose 4.2% to $50,804 as developers neared a deal on a quantum-security fix and bets against it were forced shut."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "S&P 500 fund fell 0.9% on Fed hike signals; Bitcoin rose 1.7% to $48,910.",
-   "text": "The S&P 500 fund (VOO) fell 0.9%, the Dow 1.0% and the Nasdaq 0.8%, a third drop in a row. Fed minutes showed all officials backed December's rate hike and almost all expect more; traders put 85% odds on a January hike. Bitcoin rose 1.7% to $48,910 and Solana fell 0.1% to $59.26. Fear & Greed held at 10."
+   "short": "Bitcoin rose 4.2% to $50,804, its first reading over $50,000 since Dec 2.",
+   "text": "Bitcoin rose 4.2% to $50,804 and Solana 3.6% to $62.56. On Dec 30 developers revised Waystone, a proposed quantum-security upgrade, toward a rival plan, and about $343M of bets against Bitcoin were forced shut in a day (CoinGlass). US spot Bitcoin funds took in $53.2M on Dec 30. Fear & Greed rose 9 points to 19, still Extreme Fear. Stocks show Wednesday's close."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "NVIDIA fell 2.5%, colder than on 95% of days in 3 years.",
-   "text": "NVIDIA fell 2.5%, 1.6 times a usual day, and scores 10: colder than on 95% of days in 3 years. Bitcoin scores 15, colder than on 86% of days. Google fell to 19 and now rates Very low. Amazon, at 66, is the hottest, 4% under its record."
+   "short": "Bitcoin's move was 3.2 times a usual day; its score rose to 20, out of Very low.",
+   "text": "Bitcoin's 4.2% move was 3.2 times a usual day. Its score rose to 20 and now rates Low, colder than on 84% of days in 3 years and 59% under its record. Fear & Greed has stayed under 20 for 48 days. NVIDIA, at 10, is still the coldest market, colder than on 95% of days."
   },
   {
    "kind": "para",
    "n": 3,
-   "short": "Games and boxes keep yesterday's prices; scores 58 and 61.",
-   "text": "PriceCharting blocked this morning's reads, so games and boxes still show yesterday's prices. N64 & GameCube scores 58 and Pokémon sealed 61, each a point lower on the day."
+   "short": "PriceCharting blocked every read; games and boxes keep yesterday's prices.",
+   "text": "PriceCharting asked for a human check on its price lists and on each item's own page, so all 312 games and boxes keep yesterday's prices and both scores, 58 and 61, are held. Its movers list shows Transformers Beast Wars Transmetals (N64) up 33.8% to $110.39."
   },
   {
    "kind": "cold",
@@ -39,81 +39,11 @@
    "n": 1
   },
   {
-   "kind": "cold",
-   "group": "markets",
-   "id": "btc",
-   "name": "Bitcoin · score 15",
-   "short": "Colder than on 86% of days in 3 years",
-   "text": "The price is 61% under its record close of $124,753, set Oct 6, 2025. It has been this cold (score under 20) 13 times before since 2013, and a month later the price was higher 9 of those times. On any day, that happens 56% of the time.",
-   "auto": true,
-   "n": 2
-  },
-  {
-   "kind": "buy",
-   "group": "collectibles",
-   "id": "pokemon-channel:cib",
-   "name": "Pokemon Channel (GameCube, boxed) · $60.00",
-   "short": "Usually $84 · score 0 · 81% rose next month · resale room $6",
-   "text": "PriceCharting has it at $60.00, 29% under its 12-month average of $84.15, after falling 28% in a month. In 49 months of tests, games scoring 0 to 5 rose the next month 81% of the time; any game, 49%. It sells about 1 a day. Sold again at its usual price, about $6 would be left after eBay's 13.6% fee and $6 postage.",
-   "auto": true,
-   "n": 1
-  },
-  {
-   "kind": "buy",
-   "group": "collectibles",
-   "id": "pokemon-snap:cib",
-   "name": "Pokemon Snap (N64, boxed) · $84.50",
-   "short": "Usually $107 · score 5 · 81% rose next month · resale room $2",
-   "text": "PriceCharting has it at $84.50, 21% under its 12-month average of $106.96, after falling 15% in a month. In 49 months of tests, games scoring 0 to 5 rose the next month 81% of the time; any game, 49%. It sells about 3 a week. Sold again at its usual price, about $2 would be left after eBay's 13.6% fee and $6 postage.",
-   "auto": true,
-   "n": 2
-  },
-  {
-   "kind": "buy",
-   "group": "collectibles",
-   "id": "banjo-tooie:cib",
-   "name": "Banjo-Tooie (N64, boxed) · $96.00",
-   "short": "Usually $128 · score 6 · 76% rose next month · resale room $8",
-   "text": "PriceCharting has it at $96.00, 25% under its 12-month average of $128.00, after falling 7% in a month. In 49 months of tests, games scoring 5 to 10 rose the next month 76% of the time; any game, 49%. It sells about 3 a week. Sold again at its usual price, about $8 would be left after eBay's 13.6% fee and $6 postage.",
-   "auto": true,
-   "n": 3
-  },
-  {
-   "kind": "sell",
-   "group": "collectibles",
-   "id": "the-simpsons-hit-and-run:cib",
-   "name": "The Simpsons Hit and Run (GameCube, boxed) · $122.48",
-   "short": "Usually $86 · score 100 · 76% fell next month",
-   "text": "PriceCharting has it at $122.48, 42% over its 12-month average of $86.31, after rising 53% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 2 a day.",
-   "auto": true,
-   "n": 1
-  },
-  {
-   "kind": "sell",
-   "group": "collectibles",
-   "id": "animal-crossing:cib",
-   "name": "Animal Crossing (GameCube, boxed) · $91.36",
-   "short": "Usually $70 · score 100 · 76% fell next month",
-   "text": "PriceCharting has it at $91.36, 31% over its 12-month average of $69.79, after rising 30% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 2 a day.",
-   "auto": true,
-   "n": 2
-  },
-  {
-   "kind": "sell",
-   "group": "collectibles",
-   "id": "resident-evil:loose",
-   "name": "Resident Evil (GameCube, loose) · $40.00",
-   "short": "Usually $26 · score 100 · 76% fell next month",
-   "text": "PriceCharting has it at $40.00, 54% over its 12-month average of $26.02, after rising 16% in a month. In 49 months of tests, games scoring 90 to 100 fell the next month 76% of the time; any game, 49%. It sells about 3 a week.",
-   "auto": true,
-   "n": 3
-  },
-  {
    "kind": "dot",
    "n": 1,
    "name": "Second-longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 47 days, longest since 2022.",
-   "text": "It has read under 20 every day since Nov 14, 47 days, and reads 10 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
+   "short": "Crypto Fear & Greed has stayed under 20 for 48 days, longest since 2022.",
+   "text": "It has read under 20 every day since Nov 14, 48 days, and reads 19 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
   {
@@ -327,13 +257,19 @@
   {
    "kind": "watch",
    "n": 0,
-   "at": "2026-12-30T16:11:00-05:00",
+   "at": "2026-12-30T20:11:00-05:00",
    "missing": [],
-   "mode": "full",
-   "of": 13,
-   "read": 13,
+   "mode": "coins",
+   "of": 2,
+   "read": 2,
    "stale": [],
    "stocks_dated": "2026-12-30"
+  },
+  {
+   "kind": "alert",
+   "n": 1,
+   "section": "baskets",
+   "text": "PriceCharting blocked all reads, so every game and box price is from Dec 30 and both scores are held."
   }
  ]
 }
