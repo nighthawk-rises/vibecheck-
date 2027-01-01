@@ -5,31 +5,31 @@
    "name": "Bitcoin",
    "group": "Crypto",
    "unit": "usd",
-   "value": 49394,
-   "asof": "2026-12-31",
-   "chg1d": 1.2,
-   "chg30d": -18.6,
-   "chg1y": -43.6,
+   "value": 49494,
+   "asof": "2027-01-01",
+   "chg1d": -2.7,
+   "chg30d": -17.1,
+   "chg1y": -44.2,
    "chg1y_label": "1Y",
-   "chg5y": 6.7,
-   "chg10y": 5025.2,
+   "chg5y": 6.9,
+   "chg10y": 5035.6,
    "heat": 17,
    "rating": "Very low",
    "rank": 1,
    "basis": "own 3 years",
    "rsi": 48,
    "c_range": 13,
-   "ma_gap": -27.5,
+   "ma_gap": -27.3,
    "ma_days": 200,
-   "p_rsi": 52,
-   "p_gap": 16,
-   "p_r30": 23,
-   "off_high": -60.4,
+   "p_rsi": 53,
+   "p_gap": 17,
+   "p_r30": 26,
+   "off_high": -60.3,
    "usual_day": 1.2,
    "past": "60% under its record · a usual day moves 1.2%",
    "share": "Colder than on 85% of days in 3 years",
    "facts": {
-    "off_high": -60.4,
+    "off_high": -60.3,
     "high": 124753,
     "high_date": "2025-10-06",
     "usual_day": 1.2,
@@ -46,11 +46,11 @@
     {
      "to": "Low",
      "side": "over",
-     "price": 50598
+     "price": 50468
     }
    ],
    "source": "Coinbase",
-   "prev_heat": 15,
+   "prev_heat": 17,
    "prev_rating": "Very low"
   },
   {
@@ -58,52 +58,52 @@
    "name": "Solana",
    "group": "Crypto",
    "unit": "usd",
-   "value": 59.93,
-   "asof": "2026-12-31",
-   "chg1d": 1.5,
-   "chg30d": -18.2,
+   "value": 60.99,
+   "asof": "2027-01-01",
+   "chg1d": -2.6,
+   "chg30d": -15.7,
    "chg1y": -51.9,
    "chg1y_label": "1Y",
    "chg5y": null,
    "chg10y": null,
-   "heat": 19,
-   "rating": "Very low",
-   "rank": 1,
+   "heat": 23,
+   "rating": "Low",
+   "rank": 2,
    "basis": "own 3 years",
-   "rsi": 46,
-   "c_range": 6,
-   "ma_gap": -29.4,
+   "rsi": 49,
+   "c_range": 7,
+   "ma_gap": -28.1,
    "ma_days": 200,
-   "p_rsi": 50,
-   "p_gap": 35,
-   "p_r30": 25,
-   "off_high": -77.1,
+   "p_rsi": 60,
+   "p_gap": 38,
+   "p_r30": 30,
+   "off_high": -76.7,
    "usual_day": 1.7,
    "past": "77% under its record · a usual day moves 1.7%",
-   "share": "Colder than on 88% of days in 3 years",
+   "share": "Colder than on 86% of days in 3 years",
    "facts": {
-    "off_high": -77.1,
+    "off_high": -76.7,
     "high": 261.87,
     "high_date": "2025-01-18",
     "usual_day": 1.7,
     "side": "cold",
-    "share": 88,
-    "share_since": null,
-    "line": 20,
-    "spells": 5,
-    "spells_up": 2,
-    "spells_since": 2022,
-    "any_up": 51
+    "share": 86,
+    "share_since": null
    },
    "flips": [
     {
-     "to": "Low",
+     "to": "Very low",
+     "side": "under",
+     "price": 59.93
+    },
+    {
+     "to": "Normal",
      "side": "over",
-     "price": 59.98
+     "price": 70.92
     }
    ],
    "source": "Coinbase",
-   "prev_heat": 17,
+   "prev_heat": 19,
    "prev_rating": "Very low"
   },
   {
@@ -112,10 +112,10 @@
    "group": "Crypto",
    "unit": "pts",
    "value": 19,
-   "asof": "2026-12-31",
-   "chg1d": 9,
+   "asof": "2027-01-01",
+   "chg1d": 0,
    "chg30d": 7,
-   "chg1y": -2,
+   "chg1y": -1,
    "chg1y_label": "1Y",
    "heat": 19,
    "rating": "Very low",
@@ -124,7 +124,7 @@
    "basis": "official",
    "past": "More fear than on 87% of days since Feb 2018",
    "source": "alternative.me",
-   "prev_heat": 10,
+   "prev_heat": 19,
    "prev_rating": "Very low"
   },
   {
@@ -177,7 +177,7 @@
     }
    ],
    "source": "Stock Analysis",
-   "prev_heat": 48,
+   "prev_heat": 50,
    "prev_rating": "Normal"
   },
   {
@@ -227,7 +227,7 @@
     }
    ],
    "source": "Stock Analysis",
-   "prev_heat": 52,
+   "prev_heat": 54,
    "prev_rating": "Normal"
   },
   {
@@ -334,7 +334,7 @@
     }
    ],
    "source": "Stock Analysis",
-   "prev_heat": 66,
+   "prev_heat": 61,
    "prev_rating": "High"
   },
   {
@@ -387,7 +387,7 @@
     }
    ],
    "source": "Stock Analysis",
-   "prev_heat": 15,
+   "prev_heat": 16,
    "prev_rating": "Very low"
   },
   {
@@ -440,7 +440,7 @@
     }
    ],
    "source": "Stock Analysis",
-   "prev_heat": 10,
+   "prev_heat": 9,
    "prev_rating": "Very low"
   },
   {
@@ -493,7 +493,7 @@
     }
    ],
    "source": "Stock Analysis",
-   "prev_heat": 44,
+   "prev_heat": 40,
    "prev_rating": "Normal"
   },
   {
@@ -502,7 +502,7 @@
    "group": "Collectibles",
    "unit": "score",
    "value": 58,
-   "asof": "2026-12-31",
+   "asof": "2027-01-01",
    "chg1d": 0,
    "chg30d": 13,
    "chg1y": -16,
@@ -521,7 +521,7 @@
    "med_mult": null,
    "n_items": 0,
    "per_day": null,
-   "past": "Hotter than 25 of the last 36 month ends",
+   "past": "Hotter than 24 of the last 36 month ends",
    "source": "PriceCharting",
    "prev_heat": 58,
    "prev_rating": "Normal"
@@ -532,9 +532,9 @@
    "group": "Collectibles",
    "unit": "score",
    "value": 61,
-   "asof": "2026-12-31",
+   "asof": "2027-01-01",
    "chg1d": 0,
-   "chg30d": 14,
+   "chg30d": 12,
    "chg1y": -12,
    "chg1y_label": "1Y",
    "heat": 61,

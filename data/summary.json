@@ -3,30 +3,30 @@
   {
    "kind": "asof",
    "n": 0,
-   "text": "Thu, Dec 31 · data as of 4:34 PM ET · stocks at Thursday's close"
+   "text": "Fri, Jan 1 · data as of 8:42 AM ET · stocks at Thursday's close"
   },
   {
    "kind": "headline",
    "n": 0,
-   "text": "Stocks fell 0.9% on the year's last day as oil jumped 6.9% and a new US tariff lifted copper 10%."
+   "text": "Markets shut for New Year's Day; 2026 ended with the S&P 500 fund up 6.0% and Bitcoin down 43.6%."
   },
   {
    "kind": "para",
    "n": 1,
-   "short": "The S&P 500 fund fell 0.9% as oil rose 6.9% and copper rose 10%.",
-   "text": "The S&P 500 fund (VOO) fell 0.9% to $665.01. Brent oil rose 6.9% to $90.17 after a New York Times report that US officials discussed military options in Iran. The 10-year Treasury yield rose to 5.21% from 5.06%. The copper fund CPER rose 10.1% after Trump set a 15% tariff on refined copper imports from Jan 1. Bitcoin fell from $50,804 this morning to $49,394."
+   "short": "In 2026 the S&P 500 fund rose 6.0%; Bitcoin fell 43.6%, silver 41.0%.",
+   "text": "Markets are closed for New Year's Day, so stocks and funds keep Thursday's close. Over 2026 the S&P 500 fund (VOO) rose 6.0%, while Bitcoin fell 43.6%, Solana 51.9%, silver (SLV) 41.0% and gold (GLD) 17.5%. Of the page's stocks that traded all year, only Amazon rose, up 17.0%; Coinbase fell most, 58.2%. SpaceX is up 12.8% since its listing."
   },
   {
    "kind": "para",
    "n": 2,
-   "short": "Bitcoin's score fell to 17, Very low: colder than on 85% of days in 3 years.",
-   "text": "Bitcoin's score fell to 17 and rates Very low again: colder than on 85% of days in 3 years, 60% under its record. Fear & Greed has stayed under 20 for 48 days. NVIDIA, at 9, is still the coldest market, colder than on 95% of days."
+   "short": "Bitcoin fell 2.7% in a day; Fear & Greed under 20 for 49 days.",
+   "text": "Bitcoin fell 2.7% in a day to $49,494, 60% under its record and colder than on 85% of days in 3 years. Crypto Fear & Greed reads 19 and has stayed under 20 for 49 days in a row; since 2018 only the 61-day run of 2022 lasted longer. NVIDIA, at 9, is still the coldest market, colder than on 95% of days."
   },
   {
    "kind": "para",
    "n": 3,
    "short": "Games and boxes keep their last prices; both scores stay held.",
-   "text": "PriceCharting blocked the reads this morning, so games and boxes keep their last prices and both scores, 58 and 61, stay held from Dec 30. This evening's update does not re-read them."
+   "text": "PriceCharting blocked the reads again, so games and boxes keep their last prices and both scores, 58 and 61, stay held from Dec 30."
   },
   {
    "kind": "cold",
@@ -52,8 +52,8 @@
    "kind": "dot",
    "n": 1,
    "name": "Second-longest run of deep fear",
-   "short": "Crypto Fear & Greed has stayed under 20 for 48 days, longest since 2022.",
-   "text": "It has read under 20 every day since Nov 14, 48 days, and reads 19 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
+   "short": "Crypto Fear & Greed has stayed under 20 for 49 days, longest since 2022.",
+   "text": "It has read under 20 every day since Nov 14, 49 days, and reads 19 today. Since 2018 only one run was longer: 61 days, from May 8 to Jul 7, 2022 (checked on the stored daily readings).",
    "since": "Dec 5, 2026"
   },
   {
@@ -61,7 +61,7 @@
    "n": 2,
    "name": "Constellation climbs back",
    "short": "Constellation rose 18.3% in 13 sessions, the S&P 500 fund 2.6%.",
-   "text": "From $225.93 on Dec 11 to $267.20 at today's close: Constellation up 18.3%, after a $281.66 peak on Dec 23 and a 1.4% drop today. The S&P 500 fund (VOO) went from $648.43 to $665.01 (checked on the stored closes).",
+   "text": "From $225.93 on Dec 11 to $267.20 at Thursday's close: Constellation up 18.3%, after a $281.66 peak on Dec 23 and a 1.4% drop Thursday. The S&P 500 fund (VOO) went from $648.43 to $665.01 (checked on the stored closes).",
    "since": "Dec 17, 2026"
   },
   {
@@ -265,21 +265,21 @@
    "link": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261112a.htm"
   },
   {
+   "kind": "watch",
+   "n": 0,
+   "at": "2026-12-31T20:11:00-05:00",
+   "missing": [],
+   "mode": "coins",
+   "of": 2,
+   "read": 2,
+   "stale": [],
+   "stocks_dated": "2026-12-31"
+  },
+  {
    "kind": "alert",
    "n": 1,
    "section": "baskets",
-   "text": "PriceCharting blocked all reads, so every game and box price is from Dec 30 and both scores are held."
-  },
-  {
-   "kind": "watch",
-   "n": 0,
-   "at": "2026-12-31T16:12:00-05:00",
-   "missing": [],
-   "mode": "full",
-   "of": 13,
-   "read": 13,
-   "stale": [],
-   "stocks_dated": "2026-12-31"
+   "text": "PriceCharting blocked all reads again, so every game and box price is from Dec 30 and both scores are held."
   }
  ]
 }

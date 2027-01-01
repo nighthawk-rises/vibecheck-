@@ -3,9 +3,9 @@
   {
    "id": "stocks-vlow",
    "reading": "Very low (under 20)",
-   "n": 113,
-   "avg": 5.3,
-   "rose": 62,
+   "n": 114,
+   "avg": 5.2,
+   "rose": 61,
    "signal": "Market score",
    "title": "Market score",
    "block": "stocks",
@@ -13,7 +13,7 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 1,
-   "tested": "Jul 2000 to Nov 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
+   "tested": "Jul 2000 to Dec 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
    "note": "In the tests, prices were higher a month later about as often as after any other day: a low score doesn't mean a rise is near."
   },
   {
@@ -29,7 +29,7 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 2,
-   "tested": "Jul 2000 to Nov 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
+   "tested": "Jul 2000 to Dec 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
    "note": "In the tests, about an ordinary month followed."
   },
   {
@@ -45,7 +45,7 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 3,
-   "tested": "Jul 2000 to Nov 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
+   "tested": "Jul 2000 to Dec 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
    "note": "In the tests, about an ordinary month followed."
   },
   {
@@ -61,7 +61,7 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 4,
-   "tested": "Jul 2000 to Nov 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
+   "tested": "Jul 2000 to Dec 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
    "note": "In the tests, prices rose a little more often than usual over the next month."
   },
   {
@@ -77,7 +77,7 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 5,
-   "tested": "Jul 2000 to Nov 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
+   "tested": "Jul 2000 to Dec 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
    "note": "In the tests, about an ordinary month followed: a high score doesn't mean a fall is near."
   },
   {
@@ -93,7 +93,7 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 6,
-   "tested": "Jul 2000 to Nov 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
+   "tested": "Jul 2000 to Dec 2026, for Bitcoin, Solana, Tesla, Google, Amazon, Coinbase, NVIDIA and Constellation. A market counts once each time its score enters a band, after 45 days or more away from it. Move over the next 30 days.",
    "verdict": "No band said which way prices went next: a month later they were higher about as often after a cold reading as after a hot one. The score says how a market feels next to its own past, not where it goes."
   },
   {
@@ -200,7 +200,7 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 13,
-   "tested": "Feb 2018 to Nov 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
+   "tested": "Feb 2018 to Dec 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
    "note": "In the tests, Bitcoin was lower a month after deep fear began more often than higher, but only a few such spells are on record."
   },
   {
@@ -216,7 +216,7 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 14,
-   "tested": "Feb 2018 to Nov 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
+   "tested": "Feb 2018 to Dec 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
    "note": "In the tests, Bitcoin rose a little more often than usual over the next month, on few cases."
   },
   {
@@ -232,7 +232,7 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 15,
-   "tested": "Feb 2018 to Nov 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
+   "tested": "Feb 2018 to Dec 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
    "note": "In the tests, about an ordinary month followed for Bitcoin."
   },
   {
@@ -248,7 +248,7 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 16,
-   "tested": "Feb 2018 to Nov 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
+   "tested": "Feb 2018 to Dec 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
    "note": "In the tests, Bitcoin rose a little more often than usual over the next month, on few cases."
   },
   {
@@ -264,14 +264,14 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 17,
-   "tested": "Feb 2018 to Nov 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
+   "tested": "Feb 2018 to Dec 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
    "note": "Too few readings this high in the tests to say."
   },
   {
    "id": "fng-any",
    "reading": "Any day",
    "n": null,
-   "avg": 3.5,
+   "avg": 3.4,
    "rose": 53,
    "signal": "Fear & Greed, for Bitcoin",
    "title": "Fear & Greed, for Bitcoin",
@@ -280,19 +280,19 @@
    "unit": "Times",
    "horizon": "next 30 days",
    "order": 18,
-   "tested": "Feb 2018 to Nov 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
+   "tested": "Feb 2018 to Dec 2026. Counted once each time the index enters a band, after 45 days or more away from it. Bitcoin's move over the next 30 days.",
    "verdict": "Since 2018, Bitcoin was lower more often than higher a month after deep fear began. That rests on few spells, so take it as a hint, not a rule."
   },
   {
    "id": "games-buy",
    "reading": "Score 30 or under",
-   "n": 2712,
+   "n": 2753,
    "avg": 6.8,
    "rose": 69,
-   "n3": 2652,
+   "n3": 2680,
    "avg3": 9.3,
    "rose3": 71,
-   "n6": 2563,
+   "n6": 2593,
    "avg6": 11.7,
    "rose6": 73,
    "signal": "Single N64 and GameCube games",
@@ -302,18 +302,18 @@
    "unit": "Game-months",
    "horizon": "next month",
    "order": 19,
-   "tested": "Month ends, Oct 2022 to Oct 2026, loose and boxed copies of the basket's 136 games. Move over the next 1, 3 and 6 months."
+   "tested": "Month ends, Oct 2022 to Nov 2026, loose and boxed copies of the basket's 136 games. Move over the next 1, 3 and 6 months."
   },
   {
    "id": "games-sell",
    "reading": "Score 70 or over",
-   "n": 3290,
+   "n": 3334,
    "avg": -3.9,
    "rose": 31,
-   "n3": 3144,
+   "n3": 3232,
    "avg3": -4.2,
-   "rose3": 33,
-   "n6": 2900,
+   "rose3": 32,
+   "n6": 2981,
    "avg6": -4.8,
    "rose6": 33,
    "signal": "Single N64 and GameCube games",
@@ -323,18 +323,18 @@
    "unit": "Game-months",
    "horizon": "next month",
    "order": 20,
-   "tested": "Month ends, Oct 2022 to Oct 2026, loose and boxed copies of the basket's 136 games. Move over the next 1, 3 and 6 months."
+   "tested": "Month ends, Oct 2022 to Nov 2026, loose and boxed copies of the basket's 136 games. Move over the next 1, 3 and 6 months."
   },
   {
    "id": "games-any",
    "reading": "Any month",
-   "n": 13314,
+   "n": 13586,
    "avg": 0.9,
-   "rose": 49,
-   "n3": 12770,
+   "rose": 50,
+   "n3": 13042,
    "avg3": 1.9,
    "rose3": 51,
-   "n6": 11954,
+   "n6": 12226,
    "avg6": 3.2,
    "rose6": 53,
    "signal": "Single N64 and GameCube games",
@@ -344,18 +344,18 @@
    "unit": "Game-months",
    "horizon": "next month",
    "order": 21,
-   "tested": "Month ends, Oct 2022 to Oct 2026, loose and boxed copies of the basket's 136 games. Move over the next 1, 3 and 6 months.",
+   "tested": "Month ends, Oct 2022 to Nov 2026, loose and boxed copies of the basket's 136 games. Move over the next 1, 3 and 6 months.",
    "verdict": "The clearest pattern found, and it held on the bigger set of 136 games: games far under their usual price rose about seven times in ten over the next one, three and six months, and stretched ones fell about two times in three. On PriceCharting's full history back to 2007 it held in every five-year stretch."
   },
   {
    "id": "boxes-buy",
    "reading": "Score 30 or under",
-   "n": 63,
-   "avg": 9.1,
-   "rose": 78,
-   "n3": 58,
-   "avg3": 13.7,
-   "rose3": 78,
+   "n": 69,
+   "avg": 9.6,
+   "rose": 75,
+   "n3": 60,
+   "avg3": 13.1,
+   "rose3": 77,
    "n6": 55,
    "avg6": 25.0,
    "rose6": 87,
@@ -366,20 +366,20 @@
    "unit": "Box-months",
    "horizon": "next month",
    "order": 22,
-   "tested": "Month ends, May 2022 to Oct 2026, the basket's Pokémon boxes. Move over the next 1, 3 and 6 months."
+   "tested": "Month ends, May 2022 to Nov 2026, the basket's Pokémon boxes. Move over the next 1, 3 and 6 months."
   },
   {
    "id": "boxes-sell",
    "reading": "Score 70 or over",
-   "n": 607,
+   "n": 612,
    "avg": 3.7,
    "rose": 61,
-   "n3": 592,
-   "avg3": 12.5,
-   "rose3": 71,
-   "n6": 542,
-   "avg6": 28.7,
-   "rose6": 84,
+   "n3": 602,
+   "avg3": 12.2,
+   "rose3": 70,
+   "n6": 564,
+   "avg6": 27.5,
+   "rose6": 82,
    "signal": "Single Pokémon boxes",
    "title": "Single Pokémon boxes",
    "block": "boxes",
@@ -387,20 +387,20 @@
    "unit": "Box-months",
    "horizon": "next month",
    "order": 23,
-   "tested": "Month ends, May 2022 to Oct 2026, the basket's Pokémon boxes. Move over the next 1, 3 and 6 months."
+   "tested": "Month ends, May 2022 to Nov 2026, the basket's Pokémon boxes. Move over the next 1, 3 and 6 months."
   },
   {
    "id": "boxes-any",
    "reading": "Any month",
-   "n": 1032,
+   "n": 1067,
    "avg": 3.7,
-   "rose": 62,
-   "n3": 964,
-   "avg3": 12.0,
+   "rose": 63,
+   "n3": 998,
+   "avg3": 11.6,
    "rose3": 71,
-   "n6": 867,
-   "avg6": 28.1,
-   "rose6": 84,
+   "n6": 898,
+   "avg6": 27.0,
+   "rose6": 82,
    "signal": "Single Pokémon boxes",
    "title": "Single Pokémon boxes",
    "block": "boxes",
@@ -408,7 +408,7 @@
    "unit": "Box-months",
    "horizon": "next month",
    "order": 24,
-   "tested": "Month ends, May 2022 to Oct 2026, the basket's Pokémon boxes. Move over the next 1, 3 and 6 months.",
+   "tested": "Month ends, May 2022 to Nov 2026, the basket's Pokémon boxes. Move over the next 1, 3 and 6 months.",
    "verdict": "No edge worth a pick. Boxes far under their usual price had a better first month than usual, on 63 cases, but over three and six months boxes rose about the same whatever their score: sealed Pokémon mostly rose in these years. So the page makes no box picks."
   }
  ]
