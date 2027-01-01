@@ -1856,8 +1856,8 @@
    "age": 48,
    "score": 13.0,
    "entry": 67197,
-   "now": 49494,
-   "since_pct": -26.3,
+   "now": 47917,
+   "since_pct": -28.7,
    "d30_pct": -30.9,
    "judge_days": 30,
    "due": "2026-12-14",
@@ -2392,7 +2392,7 @@
    "hit_pct": 0,
    "chance_pct": 55,
    "avg_verdict": -15.7,
-   "avg_since": -9.4
+   "avg_since": -9.7
   },
   {
    "kind": "tally",
